@@ -24,7 +24,8 @@
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
       "bytes": 2173088,
-      "sha256": "96d73f5c99ff3497d51803b60edea81f4d8993e1e866dffcbcf1ce0966761559"
+      "sha256": "96d73f5c99ff3497d51803b60edea81f4d8993e1e866dffcbcf1ce0966761559",
+      "coverScale": 1.2
     },
     {
       "id": "for-sale",
