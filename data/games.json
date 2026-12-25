@@ -1,1 +1,30 @@
-{"version":1,"games":[]}
+{
+  "version": 1,
+  "games": [
+    {
+      "id": "scout",
+      "nameKo": "스카우트",
+      "nameEn": "SCOUT",
+      "version": "2.0.4",
+      "players": {
+        "min": 2,
+        "max": 5
+      },
+      "leaguePlayers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "modes": [
+        "competitive",
+        "auto"
+      ],
+      "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.webp",
+      "protocolVersion": 1,
+      "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
+      "bytes": 2173088,
+      "sha256": "96d73f5c99ff3497d51803b60edea81f4d8993e1e866dffcbcf1ce0966761559"
+    }
+  ]
+}
