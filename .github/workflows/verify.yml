@@ -1,9 +1,12 @@
 name: BAS2 verification
 on:
-  push:
+  pull_request:
     branches: [main]
     paths:
       - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'icons/**'
       - 'src/**'
       - 'data/**'
       - 'tests/**'

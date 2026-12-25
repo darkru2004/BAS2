@@ -33,3 +33,15 @@ test('connection sends START only to correct READY sender and ACK after durable 
   await pending;assert.equal(stored,1);assert.equal(posted[1].m.type,'ACK');assert.equal(posted[1].origin,'https://example.com');
  }finally{delete globalThis.document;delete globalThis.window;delete globalThis.location;}
 });
+
+test('PWA manifest has independent identity and valid launcher icons',async()=>{
+ const manifest=JSON.parse(await readFile(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
+ assert.equal(manifest.id,'./');assert.equal(manifest.scope,'./');assert.equal(manifest.display,'standalone');
+ assert(manifest.icons.some(i=>i.purpose==='maskable'));
+ for(const icon of manifest.icons){
+  const bytes=await readFile(new URL('../'+icon.src,import.meta.url));
+  assert.equal(bytes.subarray(1,4).toString(),'PNG');
+  const [w,h]=icon.sizes.split('x').map(Number);assert.equal(bytes.readUInt32BE(16),w);assert.equal(bytes.readUInt32BE(20),h);
+ }
+ const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');assert(sw.includes("bas2-shell-")&&sw.includes("__BAS2_BUILD__")&&!sw.includes("BAG1"));
+});

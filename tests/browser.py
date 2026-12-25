@@ -6,7 +6,20 @@ import json, tempfile, sys, os
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent.parent
 class Silent(SimpleHTTPRequestHandler):
+    build="test-a"
     def log_message(self,*args): pass
+    def do_GET(self):
+        if self.path.split("?")[0]=="/sw.js":
+            body=(root/"sw.js").read_text().replace("__BAS2_BUILD__",type(self).build).encode()
+            self.send_response(200)
+            self.send_header("Content-Type","text/javascript")
+            self.send_header("Cache-Control","no-store")
+            self.send_header("Content-Length",str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        return super().do_GET()
+
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Silent,directory=str(root)))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
@@ -17,7 +30,7 @@ def init_page(ctx):
     return p
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None,headless=True,args=['--no-sandbox'])
-    ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True)
+    ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers='block')
     p=init_page(ctx);p.goto(base);p.get_by_text('아직 등록된 게임이 없습니다').wait_for()
     assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
     p.screenshot(path='/tmp/bas2-library.png')
@@ -35,7 +48,7 @@ with sync_playwright() as pw:
     p.get_by_role('button',name='닫기').click()
     p.get_by_role('link',name='캐릭터').click();p.locator('#char-search').fill('');p.screenshot(path='/tmp/bas2-characters.png',full_page=False)
     ctx.close()
-    ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True)
+    ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers='block')
     p=init_page(ctx)
     fixture={"id":"connection-fixture","nameKo":"연결 검증 전용","nameEn":"Fixture","version":"0.0.1","players":{"min":2,"max":4},"leaguePlayers":[2,4],"modes":["competitive","auto"],"cover":base+"/cover.webp","entry":base+"/tests/fixtures/index.html","protocolVersion":1}
     p.route('**/data/games.json',lambda route: route.fulfill(json={"version":1,"games":[fixture]}))
@@ -56,7 +69,32 @@ with sync_playwright() as pw:
     p.wait_for_timeout(300)
     assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
     p.screenshot(path='/tmp/bas2-league.png')
+    ctx.close()
+    # Real service worker install, offline reload, cache isolation and update gating.
+    ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True)
+    p=init_page(ctx);p.goto(base);p.get_by_text('아직 등록된 게임이 없습니다').wait_for()
+    p.wait_for_function("navigator.serviceWorker.controller !== null")
+    assert p.evaluate("async () => (await navigator.serviceWorker.getRegistration()).scope") == base+"/"
+    p.evaluate("async () => {const c=await caches.open('boardarchive-s1-test');await c.put('/s1-test',new Response('keep'));await fetch('/tests/fixtures/index.html')}")
+    assert p.evaluate("""async () => {const c=await caches.open('bas2-shell-test-a');return !(await c.match('/tests/fixtures/index.html'))&&(await caches.keys()).includes('boardarchive-s1-test')}""")
+    ctx.set_offline(True);p.reload(wait_until='domcontentloaded');p.get_by_text('아직 등록된 게임이 없습니다').wait_for()
+    p.get_by_text('오프라인 · 본체만 사용 가능').wait_for()
+    p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명 활동').wait_for()
+    Silent.build="test-b"
+    ctx.set_offline(False)
+    p.evaluate("async () => (await navigator.serviceWorker.getRegistration()).update()")
+    p.locator('#update-banner').wait_for()
+    p.evaluate("document.documentElement.dataset.baBusy='1'")
+    p.locator('#apply-update').click();p.get_by_text('진행 중인 경기를 끝낸 후 업데이트하세요.').wait_for()
+    assert p.evaluate("async () => (await navigator.serviceWorker.getRegistration()).waiting !== null")
+    p.evaluate("delete document.documentElement.dataset.baBusy")
+    with p.expect_navigation(wait_until='domcontentloaded'):p.locator('#apply-update').click()
+    p.get_by_text('50명 활동').wait_for()
+    p.wait_for_function("async () => (await caches.keys()).includes('bas2-shell-test-b') && !(await caches.keys()).includes('bas2-shell-test-a')")
+    assert p.evaluate("async () => (await caches.keys()).includes('boardarchive-s1-test')")
+    p.get_by_role('button',name='아카이브 설정').click();p.get_by_text('앱 설치 및 오프라인').wait_for()
+    p.get_by_text('본체 오프라인 준비 완료',exact=False).wait_for()
     browser.close()
 server.shutdown()
 assert not errors, errors
-print('Browser verification passed: empty catalog, 4 tabs, 50 active characters, search, backup, real iframe START/RESULT/ACK, duplicate result idempotence, reload, league automatic matches.')
+print('Browser verification passed: empty catalog, 4 tabs, 50 active characters, search, backup, real iframe START/RESULT/ACK, duplicate result idempotence, reload, league automatic matches, PWA offline reload, cache isolation and update gating.')

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Board Archive Season 2",
+  "short_name": "BAS2",
+  "description": "독립 보드게임과 캐릭터 슈퍼리그",
+  "lang": "ko",
+  "start_url": "./#library",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#13151c",
+  "theme_color": "#14161d",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

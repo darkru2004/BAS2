@@ -2,6 +2,7 @@ import {HUMAN,TRAITS,uid,shuffle,rng,validateCharacters,validImage,catalogEntry,
 import {readState,mutate,portraits,savePortraits,removePortrait,exportBackup,mergeBackup,initialState} from './storage.mjs';
 import {connectGame} from './connection.mjs';
 import {scanImageBackup} from './image-import.mjs';
+import {initPwa,mountPwaSettings} from './pwa.mjs';
 const $=s=>document.querySelector(s),main=$('#main'),modal=$('#modal'),mb=$('#modal-body');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeColor=x=>/^#[a-f0-9]{6}$/i.test(x||'')?x:'#69594b';
@@ -46,7 +47,7 @@ function renderLibrary(){
  $('#game-search').oninput=e=>{libQuery=e.target.value;render(true);};$('#game-sort').onchange=e=>{libSort=e.target.value;render();};main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{libFilter=b.dataset.filter;render();});
  main.querySelectorAll('.game-cover img').forEach(img=>{img.onerror=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};});
  main.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openGame(gameOf(b.dataset.game)));
- main.querySelectorAll('[data-direct]').forEach(b=>b.onclick=()=>window.open(gameOf(b.dataset.direct).entry,'_blank','noopener'));
+ main.querySelectorAll('[data-direct]').forEach(b=>b.onclick=()=>navigator.onLine===false?toast('게임은 인터넷 연결 후 실행할 수 있습니다.'):window.open(gameOf(b.dataset.direct).entry,'_blank','noopener'));
  for(const [sel,key,field] of [['[data-fav]','favorites','fav'],['[data-hide]','hidden','hide']])main.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{try{await update(s=>{const id=b.dataset[field],set=new Set(s.settings[key]);set.has(id)?set.delete(id):set.add(id);s.settings[key]=[...set];});render();}catch(e){toast(e.message);}});
  const reload=$('#reload');if(reload)reload.onclick=()=>location.reload();
 }
@@ -67,7 +68,7 @@ function openCharacter(c){if(!c)return;const rel=(c.relations||[]).map(r=>({...r
 }
 function addPortrait(c){return {...c,portrait:null};}
 function liveMatch(m){return {...m,players:m.players.map(p=>p.character?{...p,character:{...p.character,portrait:art.get(p.character.id)||null}}:p)};}
-function openGame(g){if(!g)return;const counts=g.supportedPlayers;let kind=g.modes.includes('competitive')?'competitive':g.modes.includes('coop')?'coop':'solo';let count=kind==='solo'?1:(counts.includes(4)?4:counts[0]);let picked=[];
+function openGame(g){if(!g)return;if(navigator.onLine===false){toast('오프라인에서는 아카이브 본체만 사용할 수 있습니다. 연결 후 게임을 실행하세요.');return;}const counts=g.supportedPlayers;let kind=g.modes.includes('competitive')?'competitive':g.modes.includes('coop')?'coop':'solo';let count=kind==='solo'?1:(counts.includes(4)?4:counts[0]);let picked=[];
  const saved=state.pending.filter(m=>!m.seasonId&&m.gameId===g.id);
  const availableKinds=g.modes.filter(v=>['competitive','coop','solo'].includes(v));
  function form(){
@@ -94,8 +95,8 @@ async function persistResult(m,result){await update(s=>{
  s.pending=s.pending.filter(x=>x.id!==m.id);
  });}
 async function runMatch(m){
- if(!m||activeController||autoController)throw Error('이미 실행 중인 경기가 있습니다.');const game=gameOf(m.gameId);if(!game||game.version!==m.gameVersion||game.entry!==m.entry)throw Error('현재 등록된 게임 및 버전만 실행 가능합니다.');const ctrl=new AbortController();activeController=ctrl;
- try{await update(s=>{if(s.records.some(r=>r.id===m.id))throw Error('이미 완료된 경기입니다.');if(!s.pending.some(x=>x.id===m.id))s.pending.push(m);if(!m.seasonId)s.settings.recent[m.gameId]=new Date().toISOString();});cancelModal();const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=m.gameName;$('#game-close').onclick=()=>{if(confirm('경기를 나갈까요? 저장된 진행은 동일 경기에서 다시 시작할 수 있습니다.'))ctrl.abort();};await connectGame({match:liveMatch(m),container:$('#game-frame'),onStatus:x=>$('#game-status').textContent=x,signal:ctrl.signal,onResult:r=>persistResult(m,r)});toast('경기 결과 저장 완료');}catch(e){toast(e.message);}finally{activeController=null;$('#game-overlay').hidden=true;$('#game-frame').replaceChildren();render();}
+ if(navigator.onLine===false)throw Error('게임은 인터넷 연결 후 실행할 수 있습니다.');if(!m||activeController||autoController)throw Error('이미 실행 중인 경기가 있습니다.');const game=gameOf(m.gameId);if(!game||game.version!==m.gameVersion||game.entry!==m.entry)throw Error('현재 등록된 게임 및 버전만 실행 가능합니다.');const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy="1";
+ try{await update(s=>{if(s.records.some(r=>r.id===m.id))throw Error('이미 완료된 경기입니다.');if(!s.pending.some(x=>x.id===m.id))s.pending.push(m);if(!m.seasonId)s.settings.recent[m.gameId]=new Date().toISOString();});cancelModal();const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=m.gameName;$('#game-close').onclick=()=>{if(confirm('경기를 나갈까요? 저장된 진행은 동일 경기에서 다시 시작할 수 있습니다.'))ctrl.abort();};await connectGame({match:liveMatch(m),container:$('#game-frame'),onStatus:x=>$('#game-status').textContent=x,signal:ctrl.signal,onResult:r=>persistResult(m,r)});toast('경기 결과 저장 완료');}catch(e){toast(e.message);}finally{activeController=null;delete document.documentElement.dataset.baBusy;$('#game-overlay').hidden=true;$('#game-frame').replaceChildren();render();}
 }
 function seasonForm(){const eligible=games.filter(g=>g.leaguePlayers.length);if(!eligible.length)return;let game=eligible[0];
  function form(){showModal('슈퍼리그 시작','<div class="form"><label>게임'+selection('season-game',eligible.map(g=>[g.id,g.nameKo]),game.id)+'</label><label>경기 인원'+selection('season-n',game.leaguePlayers.map(n=>[n,n+'인전']),game.leaguePlayers.includes(4)?4:game.leaguePlayers[0])+'</label><label class="checkline"><input id="season-human" type="checkbox" checked> 내가 참가하기</label><p class="form-help">AI 참가자 포함 총 50명 · 기존 완료 시즌 성적 또는 레벨에 따른 5개 포트</p><button class="primary" id="new-season">시즌 생성</button><p id="season-error" class="form-error"></p></div>');$('#season-game').onchange=e=>{game=gameOf(e.target.value);form();};$('#new-season').onclick=async()=>{try{const n=Number($('#season-n').value),human=$('#season-human').checked;const prior=state.seasons.filter(s=>s.gameId===game.id&&s.n===n&&s.stage==='complete').sort((a,b)=>b.completedAt.localeCompare(a.completedAt))[0];let s=createSeason({game,characters,n,human,prior});await update(x=>x.seasons.push(s));seasonId=s.id;cancelModal();render();toast('시즌 생성 완료');}catch(e){$('#season-error').textContent=e.message;}};}
@@ -125,13 +126,13 @@ function renderLeague(){
  if($('#stop-auto'))$('#stop-auto').onclick=()=>autoController?.abort();
 }
 async function runAuto(id){
- if(autoController||activeController)return;const ctrl=new AbortController();autoController=ctrl;render();let done=0;
+ if(navigator.onLine===false){toast('자동 경기는 인터넷 연결 후 실행할 수 있습니다.');return;}if(autoController||activeController)return;const ctrl=new AbortController();autoController=ctrl;document.documentElement.dataset.baBusy="1";render();let done=0;
  try{while(!ctrl.signal.aborted){const s=seasonOf(id);const f=pendingRound(s).find(m=>!m.ids.includes(HUMAN));if(!f)break;const m=matchForSeason(s,f,true);
    // Automatic jobs do not require in-progress game saves, but preserve IDs and seeds in season schedule.
    await connectGame({match:liveMatch(m),container:document.body,auto:true,signal:ctrl.signal,onResult:r=>persistResult(m,r),onStatus:x=>{const e=$('#auto-progress');if(e)e.textContent='자동 경기 '+(done+1)+' · '+x;}});
    done++;if(done%4===0)await new Promise(r=>setTimeout(r,20));
   }if(!ctrl.signal.aborted)toast(done+'경기 자동 진행 완료');
- }catch(e){toast(e.message);}finally{autoController=null;render();}
+ }catch(e){toast(e.message);}finally{autoController=null;delete document.documentElement.dataset.baBusy;render();}
 }
 function renderRecords(){
  const all=state.records,hasHuman=r=>r.players?.some(p=>p.type==='human'),mine=all.filter(hasHuman),league=all.filter(r=>r.seasonId),wins=mine.reduce((v,r)=>{const p=r.players.find(p=>p.type==='human'),a=r.ranking?.find(x=>x.seat===p.seat);return v+(a?.rank===1?1:r.result?.outcome==='win'?1:0);},0);
@@ -142,10 +143,11 @@ function renderRecords(){
  main.querySelectorAll('[data-rfilter]').forEach(b=>b.onclick=()=>{recordFilter=b.dataset.rfilter;render();});main.querySelectorAll('[data-pending]').forEach(b=>b.onclick=()=>runMatch(state.pending.find(x=>x.id===b.dataset.pending)).catch(e=>toast(e.message)));
 }
 function download(name,text){const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-function openSettings(){showModal('아카이브 설정',
+function openSettings(){showModal('아카이브 설정','<section id="pwa-settings" class="setting"></section>'+
  '<section class="setting"><h3>기록 백업</h3><p>전적·리그·라이브러리 설정을 JSON으로 저장합니다. 이미지는 이 백업에 포함되지 않습니다.</p><p class="subheading">마지막 백업: '+(state.settings.lastBackup?esc(stamp(state.settings.lastBackup)):'없음')+'</p><button id="export" class="primary">백업 내보내기</button><button id="import">백업 가져오기</button><input id="backup-file" type="file" accept=".json,application/json" hidden></section>'+
  '<section class="setting"><h3>S1 캐릭터 이미지 이전</h3><p>S1 이미지 백업(assets.json 또는 boardarchive-images)을 선택하면 게임 이미지나 사운드는 제외하고 캐릭터 초상화만 가져옵니다. 기존 S2 데이터는 유지됩니다.</p><button id="import-art">캐릭터 이미지 백업 선택</button><input id="art-file" type="file" accept=".json,application/json" hidden><p id="art-progress" class="subheading"></p></section>'+
- '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.1.0 · 연결 검증 이전 단계</p><p>Google Drive 직접 동기화와 멀티플레이는 이후 단계에서 연동합니다.</p></section>');
+ '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.2.0 · PWA</p><p>Google Drive 직접 동기화와 멀티플레이는 이후 단계에서 연동합니다.</p></section>');
+ mountPwaSettings($('#pwa-settings'));
  $('#export').onclick=async()=>{try{await update(s=>{s.settings.lastBackup=new Date().toISOString();});download('BAS2-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(exportBackup(state)));openSettings();toast('백업 파일 생성 완료');}catch(e){toast(e.message);}};
  $('#import').onclick=()=>$('#backup-file').click();$('#backup-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>100*1024*1024)throw Error('S2 데이터 백업이 너무 큽니다.');const b=JSON.parse(await f.text());await update(s=>Object.assign(s,mergeBackup(s,b)));render();openSettings();toast('백업 병합 완료');}catch(e){toast(e.message);}};
  $('#import-art').onclick=()=>$('#art-file').click();$('#art-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const progress=$('#art-progress'),button=$('#import-art');button.disabled=true;const ids=new Set(characters.map(c=>c.id)),selected=new Map(),preferred=new Set();try{
@@ -153,4 +155,4 @@ function openSettings(){showModal('아카이브 설정',
   if(!selected.size)throw Error('캐릭터 이미지가 발견되지 않았습니다.');await savePortraits(selected);for(const [id,src] of selected)art.set(id,src);render();progress.textContent=selected.size+'명 이미지 가져오기 완료';toast(selected.size+'명 초상화 이전 완료');
  }catch(e){progress.textContent=e.message;toast(e.message);}finally{button.disabled=false;}};
 }
-$('#settings').onclick=openSettings;window.addEventListener('hashchange',nav);init();
+$('#settings').onclick=openSettings;window.addEventListener('hashchange',nav);initPwa();init();
