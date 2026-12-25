@@ -7,7 +7,7 @@ const scope=new URL(self.registration.scope);
 const files=[
  './','./index.html','./manifest.webmanifest',
  './src/style.css','./src/app.mjs','./src/pwa.mjs','./src/core.mjs',
- './src/storage.mjs','./src/connection.mjs',
+ './src/storage.mjs','./src/connection.mjs','./src/network.mjs','./src/network-ui.mjs','./src/online-link.mjs',
  './data/characters.json','./data/games.json','./data/character-art/index.json',
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'
 ];
@@ -69,3 +69,4 @@ self.addEventListener('fetch',event=>{
  }else{if(url.searchParams.has('v')&&[...url.searchParams.keys()].every(k=>k==='v'))url.search='';if(!allowed.has(url.href)){const name=url.pathname.slice(portraitPath.length);if(url.pathname.startsWith(portraitPath)&&/^[a-z0-9-]+\.json$/.test(name)&&!url.search){event.respondWith(characterArt(event.request,url));}return;}}
  event.respondWith(shell(event.request,url));
 });
+

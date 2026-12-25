@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/core.test.mjs
+      - run: node --test tests/core.test.mjs tests/network.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -48,3 +48,4 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
