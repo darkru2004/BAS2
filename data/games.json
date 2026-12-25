@@ -25,6 +25,31 @@
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
       "bytes": 2173088,
       "sha256": "96d73f5c99ff3497d51803b60edea81f4d8993e1e866dffcbcf1ce0966761559"
+    },
+    {
+      "id": "for-sale",
+      "nameKo": "포 세일",
+      "nameEn": "For Sale",
+      "version": "1.0.2",
+      "players": {
+        "min": 3,
+        "max": 6
+      },
+      "leaguePlayers": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "modes": [
+        "competitive",
+        "auto"
+      ],
+      "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.webp",
+      "protocolVersion": 1,
+      "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
+      "bytes": 2834882,
+      "sha256": "7c47ca505fba466dd8776632ffaa394d94cbad6bea8756cd9317454fa256aef8"
     }
   ]
 }
