@@ -51,6 +51,31 @@
       "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
       "bytes": 2834882,
       "sha256": "7c47ca505fba466dd8776632ffaa394d94cbad6bea8756cd9317454fa256aef8"
+    },
+    {
+      "id": "century-spice-road",
+      "nameKo": "센추리: 향신료의 길",
+      "nameEn": "Century: Spice Road",
+      "version": "2.2.0",
+      "players": {
+        "min": 2,
+        "max": 5
+      },
+      "leaguePlayers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "modes": [
+        "competitive",
+        "auto"
+      ],
+      "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.webp",
+      "protocolVersion": 1,
+      "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
+      "bytes": 2732876,
+      "sha256": "ac202003760ad3b7f8e4d5c10a41b1ebb0546eae578f026ba9914984d9a61a18"
     }
   ]
 }
