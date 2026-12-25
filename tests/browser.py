@@ -37,7 +37,26 @@ with sync_playwright() as pw:
     p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명 활동').wait_for()
     assert p.locator('[data-character]').count()==50
     p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth > 0")
-    p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth === 288")
+    p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth === 384")
+    # Every legacy neutral portrait must reach the bottom of the same-size 3:4 canvas.
+    legacy=json.loads((root/'data/character-art/index.json').read_text())['framing']
+    for id in legacy:
+        card=p.locator(f'[data-character="{id}"]')
+        card.scroll_into_view_if_needed()
+        portrait=card.locator('img')
+        portrait.wait_for()
+        portrait.evaluate("im=>im.decode()")
+        assert portrait.evaluate('''(im)=>{
+            if(im.naturalWidth!==384||im.naturalHeight!==512)return false;
+            const cv=document.createElement('canvas');cv.width=384;cv.height=512;
+            const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);
+            const row=ctx.getImageData(0,511,384,1).data;
+            return Array.from(row).filter((a,i)=>i%4===3&&a>=32).length>30;
+        }'''), id
+    # The already-normalized artwork is not re-framed.
+    card=p.locator('[data-character="walter"]');card.scroll_into_view_if_needed()
+    card.locator('img').wait_for()
+    assert card.locator('img').get_attribute('src')==json.loads((root/'data/character-art/walter.json').read_text())['images']['neutral']
     p.locator('#char-search').fill('사마의');assert p.locator('[data-character]').count()==1
     p.locator('[data-character]').click();p.get_by_role('heading',name='사마의').wait_for()
     p.wait_for_function("document.querySelector('.detail-portrait img')?.naturalWidth===384")

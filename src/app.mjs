@@ -75,10 +75,21 @@ async function displayArt(id,mood,src){
     const im=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=src;});
     const w=im.naturalWidth,h=im.naturalHeight,source=document.createElement('canvas');source.width=w;source.height=h;
     const ctx=source.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);const rgba=ctx.getImageData(0,0,w,h).data;
-    let top=h,bottom=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rgba[(y*w+x)*4+3]>=32){top=Math.min(top,y);bottom=Math.max(bottom,y);}
-    if(bottom<0){top=0;bottom=h-1;}
-    const W=288,H=384,scale=W/w*anchor.zoom,x=W*.5-anchor.x*w*scale,baseY=H*.34-anchor.y*h*scale;
-    const y=baseY+Math.min(H*.11,Math.max(0,4-(baseY+top*scale),H-(baseY+(bottom+1)*scale)));
+    let left=w,right=-1,top=h,bottom=-1;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rgba[(y*w+x)*4+3]>=32){
+      left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+    }
+    if(bottom<0){left=0;right=w-1;top=0;bottom=h-1;}
+    // Match the newer 3:4 artwork: fill the card to its bottom, keep the face near
+    // the upper two fifths, and cap zoom so hats, hair and long ears remain visible.
+    // All measurements are based on the supplied eye anchor and the original alpha bounds.
+    const W=384,H=512,base=H+3,headroom=10;
+    const b=bottom+1,eyeY=Math.min(b-1,Math.max(top,anchor.y*h));
+    const headLimit=(base-headroom)/Math.max(1,b-top);
+    const eyeScale=(base-H*.39)/Math.max(1,b-eyeY)*anchor.zoom;
+    const shoulderScale=W/Math.max(1,right-left+1);
+    const scale=Math.max(.01,Math.min(headLimit,Math.max(eyeScale,shoulderScale)));
+    const x=W*.5-anchor.x*w*scale,y=base-b*scale;
     const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const out=canvas.getContext('2d');out.imageSmoothingQuality='high';out.drawImage(im,x,y,w*scale,h*scale);
     return canvas.toDataURL('image/webp',.9);
    }catch{return src;}
@@ -209,7 +220,7 @@ function download(name,text){const url=URL.createObjectURL(new Blob([text],{type
 function openSettings(){showModal('아카이브 설정','<section id="pwa-settings" class="setting"></section>'+
  '<section class="setting"><h3>기록 백업</h3><p>전적·리그·라이브러리 설정을 JSON으로 저장합니다. 이미지는 이 백업에 포함되지 않습니다.</p><p class="subheading">마지막 백업: '+(state.settings.lastBackup?esc(stamp(state.settings.lastBackup)):'없음')+'</p><button id="export" class="primary">백업 내보내기</button><button id="import">백업 가져오기</button><input id="backup-file" type="file" accept=".json,application/json" hidden></section>'+
  '<section class="setting"><h3>S1 캐릭터 이미지 이전</h3><p>S1 이미지 백업(assets.json 또는 boardarchive-images)을 선택하면 게임 이미지나 사운드는 제외하고 캐릭터 초상화만 가져옵니다. 가져온 이미지는 기본 일러스트보다 우선합니다. 기존 S2 데이터는 유지됩니다.</p><button id="import-art">캐릭터 이미지 백업 선택</button><input id="art-file" type="file" accept=".json,application/json" hidden><p id="art-progress" class="subheading"></p></section>'+
- '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.3.0 · PWA</p><p>Google Drive 직접 동기화와 멀티플레이는 이후 단계에서 연동합니다.</p></section>');
+ '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.3.1 · PWA</p><p>Google Drive 직접 동기화와 멀티플레이는 이후 단계에서 연동합니다.</p></section>');
  mountPwaSettings($('#pwa-settings'));
  $('#export').onclick=async()=>{try{await update(s=>{s.settings.lastBackup=new Date().toISOString();});download('BAS2-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(exportBackup(state)));openSettings();toast('백업 파일 생성 완료');}catch(e){toast(e.message);}};
  $('#import').onclick=()=>$('#backup-file').click();$('#backup-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>100*1024*1024)throw Error('S2 데이터 백업이 너무 큽니다.');const b=JSON.parse(await f.text());await update(s=>Object.assign(s,mergeBackup(s,b)));render();openSettings();toast('백업 병합 완료');}catch(e){toast(e.message);}};
