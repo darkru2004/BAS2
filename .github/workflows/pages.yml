@@ -40,7 +40,7 @@ jobs:
       - run: |
           mkdir -p _site
           cp -r index.html manifest.webmanifest sw.js src data icons _site/
-          sed -i "s/__BAS2_BUILD__/${GITHUB_SHA}/g" _site/sw.js
+          sed -i "s/__BAS2_BUILD__/${GITHUB_SHA}/g" _site/sw.js _site/index.html _site/src/*.mjs
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

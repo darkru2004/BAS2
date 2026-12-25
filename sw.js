@@ -1,7 +1,8 @@
 // Build commit is substituted in the Pages staging artifact so every deployment has a versioned shell.
 // Never pre-cache or runtime-cache independent games, external sites, or S1 assets.
 const PREFIX='bas2-shell-';
-const CACHE=PREFIX+'__BAS2_BUILD__';
+const BUILD='__BAS2_BUILD__';
+const CACHE=PREFIX+BUILD;
 const scope=new URL(self.registration.scope);
 const files=[
  './','./index.html','./manifest.webmanifest',
@@ -16,7 +17,7 @@ const root=new URL('./',scope).href;
 const catalog=new URL('./data/games.json',scope).href;
 
 self.addEventListener('install',event=>{
- event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(files.map(p=>new Request(new URL(p,scope),{cache:'reload'})));})());
+ event.waitUntil((async()=>{const cache=await caches.open(CACHE);const entries=await Promise.all(files.map(async p=>{const canonical=new URL(p,scope),fresh=new URL(canonical);fresh.searchParams.set('v',BUILD);const response=await fetch(new Request(fresh,{cache:'reload'}));if(!response.ok)throw Error('Offline shell fetch failed: '+canonical.pathname);return [canonical.href,response];}));await Promise.all(entries.map(([key,response])=>cache.put(key,response)));})());
 });
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE)await caches.delete(name);await self.clients.claim();})());
@@ -54,6 +55,6 @@ self.addEventListener('fetch',event=>{
  if(event.request.mode==='navigate'){
   url.search='';
   if(url.href!==root&&url.href!==home)return;
- }else if(!allowed.has(url.href))return;
+ }else{if(url.searchParams.has('v')&&[...url.searchParams.keys()].every(k=>k==='v'))url.search='';if(!allowed.has(url.href))return;}
  event.respondWith(shell(event.request,url));
 });

@@ -1,8 +1,8 @@
-import {HUMAN,TRAITS,uid,shuffle,rng,validateCharacters,validImage,catalogEntry,makeMatch,createSeason,regularStandings,pendingRound,stageName,standings,acceptLeague,label} from './core.mjs';
-import {readState,mutate,portraits,savePortraits,removePortrait,exportBackup,mergeBackup,initialState} from './storage.mjs';
-import {connectGame} from './connection.mjs';
-import {scanImageBackup} from './image-import.mjs';
-import {initPwa,mountPwaSettings} from './pwa.mjs';
+import {HUMAN,TRAITS,uid,shuffle,rng,validateCharacters,validImage,catalogEntry,makeMatch,createSeason,regularStandings,pendingRound,stageName,standings,acceptLeague,label} from './core.mjs?v=__BAS2_BUILD__';
+import {readState,mutate,portraits,savePortraits,removePortrait,exportBackup,mergeBackup,initialState} from './storage.mjs?v=__BAS2_BUILD__';
+import {connectGame} from './connection.mjs?v=__BAS2_BUILD__';
+import {scanImageBackup} from './image-import.mjs?v=__BAS2_BUILD__';
+import {initPwa,mountPwaSettings} from './pwa.mjs?v=__BAS2_BUILD__';
 const $=s=>document.querySelector(s),main=$('#main'),modal=$('#modal'),mb=$('#modal-body');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeColor=x=>/^#[a-f0-9]{6}$/i.test(x||'')?x:'#69594b';
@@ -146,7 +146,7 @@ function download(name,text){const url=URL.createObjectURL(new Blob([text],{type
 function openSettings(){showModal('아카이브 설정','<section id="pwa-settings" class="setting"></section>'+
  '<section class="setting"><h3>기록 백업</h3><p>전적·리그·라이브러리 설정을 JSON으로 저장합니다. 이미지는 이 백업에 포함되지 않습니다.</p><p class="subheading">마지막 백업: '+(state.settings.lastBackup?esc(stamp(state.settings.lastBackup)):'없음')+'</p><button id="export" class="primary">백업 내보내기</button><button id="import">백업 가져오기</button><input id="backup-file" type="file" accept=".json,application/json" hidden></section>'+
  '<section class="setting"><h3>S1 캐릭터 이미지 이전</h3><p>S1 이미지 백업(assets.json 또는 boardarchive-images)을 선택하면 게임 이미지나 사운드는 제외하고 캐릭터 초상화만 가져옵니다. 기존 S2 데이터는 유지됩니다.</p><button id="import-art">캐릭터 이미지 백업 선택</button><input id="art-file" type="file" accept=".json,application/json" hidden><p id="art-progress" class="subheading"></p></section>'+
- '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.2.0 · PWA</p><p>Google Drive 직접 동기화와 멀티플레이는 이후 단계에서 연동합니다.</p></section>');
+ '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.2.1 · PWA</p><p>Google Drive 직접 동기화와 멀티플레이는 이후 단계에서 연동합니다.</p></section>');
  mountPwaSettings($('#pwa-settings'));
  $('#export').onclick=async()=>{try{await update(s=>{s.settings.lastBackup=new Date().toISOString();});download('BAS2-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(exportBackup(state)));openSettings();toast('백업 파일 생성 완료');}catch(e){toast(e.message);}};
  $('#import').onclick=()=>$('#backup-file').click();$('#backup-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>100*1024*1024)throw Error('S2 데이터 백업이 너무 큽니다.');const b=JSON.parse(await f.text());await update(s=>Object.assign(s,mergeBackup(s,b)));render();openSettings();toast('백업 병합 완료');}catch(e){toast(e.message);}};

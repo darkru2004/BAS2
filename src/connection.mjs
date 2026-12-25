@@ -1,4 +1,4 @@
-import {PROTOCOL,startPayload,normalizeResult} from './core.mjs';
+import {PROTOCOL,startPayload,normalizeResult} from './core.mjs?v=__BAS2_BUILD__';
 
 export function connectGame({match,container,onStatus=()=>{},onResult,auto=false,signal}){
  const origin=new URL(match.entry,location.href).origin;
