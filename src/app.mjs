@@ -162,11 +162,14 @@ async function persistResult(m,result){await update(s=>{
  s.records.push({...result,id:m.id,gameName:m.gameName,players:participants,seasonId:m.seasonId,createdAt:m.createdAt,completedAt:new Date().toISOString()});
  s.pending=s.pending.filter(x=>x.id!==m.id);
  });}
-const gameOverlay=$('#game-overlay'),gameFullscreen=$('#game-fullscreen');
-function syncGameFullscreen(){const full=document.fullscreenElement===gameOverlay;gameFullscreen.textContent=full?'원래화면':'전체화면';gameFullscreen.setAttribute('aria-pressed',String(full));gameFullscreen.setAttribute('aria-label',full?'전체화면 해제':'전체화면');gameFullscreen.title=full?'전체화면 해제':'전체화면';}
-async function leaveGameFullscreen(){if(document.fullscreenElement===gameOverlay&&document.exitFullscreen){try{await document.exitFullscreen();}catch(e){}}syncGameFullscreen();}
-gameFullscreen.onclick=async()=>{if(document.fullscreenElement===gameOverlay){await leaveGameFullscreen();return;}if(!gameOverlay.requestFullscreen||document.fullscreenEnabled===false){toast('이 브라우저는 전체화면을 지원하지 않습니다.');return;}try{await gameOverlay.requestFullscreen();syncGameFullscreen();}catch(e){toast('전체화면으로 전환할 수 없습니다.');}};
+const gameOverlay=$('#game-overlay'),gameFullscreen=$('#game-fullscreen'),gameRestore=$('#game-restore');
+let gameFillFallback=false;
+function syncGameFullscreen(){const full=document.fullscreenElement===gameOverlay||gameFillFallback;gameOverlay.classList.toggle('game-full-view',full);gameRestore.hidden=!full;gameFullscreen.setAttribute('aria-pressed',String(full));}
+async function leaveGameFullscreen(){gameFillFallback=false;if(document.fullscreenElement===gameOverlay&&document.exitFullscreen){try{await document.exitFullscreen();}catch(e){}}syncGameFullscreen();}
+gameFullscreen.onclick=async()=>{if(gameOverlay.hidden)return;if(gameOverlay.classList.contains('game-full-view')){await leaveGameFullscreen();return;}try{if(gameOverlay.requestFullscreen&&document.fullscreenEnabled!==false){await gameOverlay.requestFullscreen();}else gameFillFallback=true;}catch(e){gameFillFallback=true;}syncGameFullscreen();};
+gameRestore.onclick=leaveGameFullscreen;
 document.addEventListener('fullscreenchange',syncGameFullscreen);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gameFillFallback){e.preventDefault();leaveGameFullscreen();}});
 async function runMatch(m){
  if(navigator.onLine===false)throw Error('게임은 인터넷 연결 후 실행할 수 있습니다.');if(!m||activeController||autoController)throw Error('이미 실행 중인 경기가 있습니다.');const game=gameOf(m.gameId);if(!game||game.version!==m.gameVersion||game.entry!==m.entry)throw Error('현재 등록된 게임 및 버전만 실행 가능합니다.');const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy="1";
  try{await update(s=>{if(s.records.some(r=>r.id===m.id))throw Error('이미 완료된 경기입니다.');if(!s.pending.some(x=>x.id===m.id))s.pending.push(m);if(!m.seasonId)s.settings.recent[m.gameId]=new Date().toISOString();});cancelModal();const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=m.gameName;$('#game-close').onclick=()=>{if(confirm('경기를 나갈까요? 저장된 진행은 동일 경기에서 다시 시작할 수 있습니다.'))ctrl.abort();};await connectGame({match:await liveMatch(m),container:$('#game-frame'),onStatus:x=>$('#game-status').textContent=x,signal:ctrl.signal,onResult:r=>persistResult(m,r)});toast('경기 결과 저장 완료');}catch(e){toast(e.message);}finally{await leaveGameFullscreen();activeController=null;delete document.documentElement.dataset.baBusy;$('#game-overlay').hidden=true;$('#game-frame').replaceChildren();render();}
