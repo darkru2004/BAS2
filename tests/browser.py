@@ -36,8 +36,16 @@ with sync_playwright() as pw:
     p.screenshot(path='/tmp/bas2-library.png')
     p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명 활동').wait_for()
     assert p.locator('[data-character]').count()==50
+    p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth > 0")
+    p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth === 288")
     p.locator('#char-search').fill('사마의');assert p.locator('[data-character]').count()==1
     p.locator('[data-character]').click();p.get_by_role('heading',name='사마의').wait_for()
+    p.wait_for_function("document.querySelector('.detail-portrait img')?.naturalWidth===384")
+    assert p.locator('[data-expression]').count()==5
+    neutral=p.locator('.detail-portrait img').get_attribute('src')
+    p.get_by_role('button',name='기쁨',exact=True).click()
+    p.wait_for_function("(src)=>document.querySelector('.detail-portrait img')?.src!==src",arg=neutral)
+    assert p.locator('[data-expression=happy]').get_attribute('aria-pressed')=='true'
     p.screenshot(path='/tmp/bas2-character.png');p.get_by_role('button',name='닫기').click()
     p.get_by_role('link',name='리그').click();p.get_by_text('진행 중인 리그가 없습니다').wait_for()
     p.get_by_role('link',name='기록').click();p.get_by_text('기록이 없습니다').wait_for()
@@ -54,7 +62,10 @@ with sync_playwright() as pw:
     p.route('**/data/games.json',lambda route: route.fulfill(json={"version":1,"games":[fixture]}))
     p.goto(base);p.locator('[data-game="connection-fixture"]').first.wait_for()
     p.locator('[data-fav="connection-fixture"]').click();p.locator('[data-filter="favorites"]').click();assert p.locator('.game-card').count()==1
-    p.locator('[data-game="connection-fixture"]').first.click();p.locator('#game-count').select_option('2');p.get_by_role('button',name='경기 시작').click()
+    p.locator('[data-game="connection-fixture"]').first.click();p.locator('#game-count').select_option('2');p.locator('#opponent-0').select_option('rapi');p.get_by_role('button',name='경기 시작').click()
+    game_frame=p.frame_locator('#game-frame iframe')
+    game_frame.locator('#finish:not([disabled])').wait_for()
+    assert game_frame.locator('body').evaluate("()=>current.players[1].character.portrait.startsWith('data:image/webp;base64,') && Object.keys(current.players[1].character.expressions).length===5")
     p.frame_locator('#game-frame iframe').get_by_role('button',name='Finish fixture').click()
     p.locator('#game-overlay').wait_for(state='hidden')
     p.get_by_role('link',name='기록').click();p.locator('.record-row').wait_for()
@@ -77,9 +88,13 @@ with sync_playwright() as pw:
     assert p.evaluate("async () => (await navigator.serviceWorker.getRegistration()).scope") == base+"/"
     p.evaluate("async () => {const c=await caches.open('boardarchive-s1-test');await c.put('/s1-test',new Response('keep'));await fetch('/tests/fixtures/index.html')}")
     assert p.evaluate("""async () => {const c=await caches.open('bas2-shell-test-a');return !(await c.match('/tests/fixtures/index.html'))&&(await caches.keys()).includes('boardarchive-s1-test')}""")
+    p.get_by_role('link',name='캐릭터').click();p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth > 0")
+    p.wait_for_function("async ()=>{const c=await caches.open('bas2-shell-test-a-art');return !!(await c.match('/data/character-art/rapi.json'))}")
+    p.get_by_role('link',name='라이브러리').click()
     ctx.set_offline(True);p.reload(wait_until='domcontentloaded');p.get_by_text('아직 등록된 게임이 없습니다').wait_for()
     p.get_by_text('오프라인 · 본체만 사용 가능').wait_for()
     p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명 활동').wait_for()
+    p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth > 0")
     Silent.build="test-b"
     ctx.set_offline(False)
     p.evaluate("async () => (await navigator.serviceWorker.getRegistration()).update()")

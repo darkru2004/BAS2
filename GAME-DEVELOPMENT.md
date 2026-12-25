@@ -44,7 +44,7 @@ iframe 안의 게임과 부모 아카이브 간 표준 postMessage. 앱 전용 �
 - ACK: 아카이브 → 게임. payload {matchId}. 결과 영구 저장 성공 후만 전송. 게임은 ACK 전에 완료 결과를 보존하고 재전송할 수 있다. 같은 경기 결과는 아카이브에서 한 번만 반영.
 - 선택 ERROR: 게임 → 아카이브. payload {matchId, code, message}. 실패, 취소, 중단을 정상 완료 결과로 위조하지 않는다.
 
-START의 players: 각 {seat, type:"human" 또는 "ai", character}. ai의 character는 {id, name, portrait, skill, traits:{aggression,risk,patience,bluff}, lines, relations}. portrait는 전달된 이미지 데이터 또는 허용 주소(실패 시 게임 내 기본 이미지 사용), lines는 이벤트마다 문자열 배열. 인간 캐릭터는 null 가능. 선택 필드는 누락되어도 안전한 기본값으로 처리한다.
+START의 players: 각 {seat, type:"human" 또는 "ai", character}. ai의 character는 {id, name, portrait, skill, traits:{aggression,risk,patience,bluff}, lines, relations}. portrait는 전달된 기본 이미지 데이터 또는 허용 주소(실패 시 게임 내 기본 이미지 사용), lines는 이벤트마다 문자열 배열. 일반 플레이에서는 선택 필드 expressions에 5개 표정(neutral, happy, thinking, surprised, defeated)의 이미지 데이터가 포함될 수 있다. 미제공 표정은 portrait 또는 게임 내 기본 이미지로 대체한다. 자동 경기에는 이미지 데이터가 생략되며 portrait는 null일 수 있다. 전달되는 이미지는 해당 경기에서 바로 사용할 수 있으며 별도 런타임 SDK나 아카이브 파일 요청은 필요 없다. 인간 캐릭터는 null 가능. 선택 필드는 누락되어도 안전한 기본값으로 처리한다.
 - 참가자와 난이도는 각 캐릭터의 skill 1~10에 따르며 성향 0~10의 의미는 아래 참조. 게임은 리그 여부나 아카이브의 순위 계산을 알 필요 없다.
 - 일반 실행과 auto 모두 동일한 규칙과 AI를 사용한다. 게임 내 RNG는 시드를 활용하여 같은 상태/입력에서 재현 가능하게 설계한다. 대사·이펙트용 난수는 결과 RNG와 분리한다.
 - 자동 경기는 모든 참가자가 AI일 때 화면·사운드·연출 없이 실제 경기 진행 후 RESULT를 전송한다. 리그 지원을 표방할 때 필수이며, 그 외 게임은 지원하지 않아도 된다.
