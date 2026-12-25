@@ -15,8 +15,8 @@ function pair(){
  return rooms;
 }
 test('host-only start and bidirectional seat-authenticated relay',async()=>{
- const [a,b]=pair(),h=new NetworkSession(a,game),g=new NetworkSession(b,game),flush=()=>new Promise(r=>setTimeout(r,0));
+ const [a,b]=pair(),h=new NetworkSession(a,game,{name:'방장'}),g=new NetworkSession(b,game,{name:'손님'}),flush=()=>new Promise(r=>setTimeout(r,0));
  try{await flush();assert.equal(h.canStart,true);assert.equal(g.canStart,false);const match={matchId:'m',gameId:'sample',gameVersion:'1',mode:'multiplayer',seed:2,players:[0,1].map(seat=>({seat,type:'human',character:null}))};
- await h.start(match);await flush();assert.equal(g.match.matchId,'m');const got=[];g.on((k,p)=>{if(k==='message')got.push(p)});h.on((k,p)=>{if(k==='message')got.push(p)});h.send(1,{x:1});g.send(0,{x:2});await flush();assert.deepEqual(got,[{from:0,data:{x:1}},{from:1,data:{x:2}}]);assert.throws(()=>g.send(1,{}));}finally{h.close();g.close();}
+ await h.start(match);await flush();assert.equal(g.match.matchId,'m');assert.deepEqual(g.match.players.map(p=>p.profile.name),['방장','손님']);const got=[];g.on((k,p)=>{if(k==='message')got.push(p)});h.on((k,p)=>{if(k==='message')got.push(p)});h.send(1,{x:1});g.send(0,{x:2});await flush();assert.deepEqual(got,[{from:0,data:{x:1}},{from:1,data:{x:2}}]);assert.throws(()=>g.send(1,{}));}finally{h.close();g.close();}
 });
 test('incompatible version cannot start',async()=>{const [a,b]=pair(),h=new NetworkSession(a,game),g=new NetworkSession(b,{...game,version:'2'});try{await new Promise(r=>setTimeout(r,0));assert.equal(h.canStart,false);}finally{h.close();g.close();}});

@@ -8,6 +8,14 @@ const isId=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(v);
 const validInt=(x,l,h)=>Number.isInteger(x)&&x>=l&&x<=h;
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 export function validImage(x){return typeof x==='string'&&x.length<=24*1024*1024&&/^data:image\/(?:webp|png|jpeg|gif);base64,[A-Za-z0-9+/=]+$/.test(x);}
+// Human profiles are independent of AI character identity and skill.
+export function normalizeProfile(p,{online=false,fallback='나'}={}){
+ const clean=v=>Array.from(String(v??'').replace(/[<>&"'`\u0000-\u001f\u007f]/g,'').trim()).slice(0,16).join('');
+ const image=(v,max)=>typeof v==='string'&&v.length<=max&&/^data:image\/(?:webp|png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(v)?v:null;
+ const name=clean(p?.name)||clean(fallback)||'나';
+ return {name,portrait:image(online?(p?.onlinePortrait??p?.portrait):p?.portrait,online?12000:180000)};
+}
+export function gameFrameURL(entry,uiRevision){const u=new URL(entry);if(Number.isInteger(uiRevision)&&uiRevision>0)u.searchParams.set('ui',String(uiRevision));return u.href;}
 export function validateCharacters(data){const ids=new Set();return (data?.characters||[]).filter(c=>{if(!isId(c.id)||ids.has(c.id)||typeof c.name!=='string'||!validInt(c.skill,1,10)||!TRAITS.every(([k])=>validInt(c.traits?.[k],0,10)))return false;ids.add(c.id);return true;});}
 export function catalogEntry(g,base){
  if(!obj(g)||!isId(g.id)||typeof g.nameKo!=='string'||!g.nameKo.trim()||typeof g.version!=='string'||g.protocolVersion!==1||!Array.isArray(g.modes)||!validInt(g.players?.min,1,16)||!validInt(g.players?.max,g.players.min,16))return null;
@@ -33,7 +41,7 @@ export function normalizeResult(payload,match){
  return {...base,result:{outcome:r.outcome,score:r.score}};
 }
 export function makeMatch(game,players,{id=uid(),seed=(Math.random()*2**32)>>>0,mode='play',competition=true,seasonId=null}={}){
- return {id,gameId:game.id,gameName:game.nameKo,gameVersion:game.version,entry:game.entry,mode,seed:seed>>>0,competition,seasonId,players:players.map((p,seat)=>({seat,type:p.id===HUMAN?'human':'ai',character:p.id===HUMAN?null:p})),createdAt:new Date().toISOString()};
+ return {id,gameId:game.id,gameName:game.nameKo,gameVersion:game.version,entry:game.entry,mode,seed:seed>>>0,competition,seasonId,players:players.map((p,seat)=>({seat,type:p.id===HUMAN?'human':'ai',character:p.id===HUMAN?null:p,...(p.id===HUMAN&&p.profile?{profile:normalizeProfile(p.profile)}:{})})),createdAt:new Date().toISOString()};
 }
 export function startPayload(m){return {matchId:m.id,gameId:m.gameId,gameVersion:m.gameVersion,mode:m.mode,seed:m.seed,players:m.players,...(m.options?{options:m.options}:{})};}
 export const rankPoints=(n,rank,tie=1)=>n-rank-(tie-1)/2;

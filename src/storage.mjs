@@ -1,5 +1,6 @@
+import {normalizeProfile} from './core.mjs?v=__BAS2_BUILD__';
 const DB='board-archive-s2',VERSION=1;
-export const initialState=()=>({version:1,settings:{favorites:[],hidden:[],recent:{},lastBackup:null},records:[],pending:[],seasons:[]});
+export const initialState=()=>({version:1,settings:{favorites:[],hidden:[],recent:{},lastBackup:null,profile:null},records:[],pending:[],seasons:[]});
 let dbPromise;
 function db(){return dbPromise??=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('state'))d.createObjectStore('state');};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('다른 탭의 아카이브를 닫아 주세요.'));});}
 async function transact(store,mode,run){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction(store,mode);let value,failed;const set=v=>value=v;const fail=e=>{failed=e;try{t.abort();}catch{}};t.oncomplete=()=>resolve(value);t.onerror=()=>reject(failed||t.error||Error('저장 오류'));t.onabort=()=>reject(failed||t.error||Error('저장이 중단됐습니다.'));try{run(t.objectStore(store),set,fail);}catch(e){fail(e);}});}
@@ -20,5 +21,7 @@ export function mergeBackup(current,backup){
  const records=merge(current.records,d.records),seasons=mergeSeasons(current.seasons,d.seasons),finished=new Set(records.map(r=>r.id));
  const pending=merge(current.pending.filter(m=>!finished.has(m.id)),d.pending.filter(m=>!finished.has(m.id)));
  const recent={...current.settings.recent};for(const [k,v] of Object.entries(d.settings.recent)){if(typeof v==='string'&&(!recent[k]||recent[k]<v))recent[k]=v;}
- return {...current,records,seasons,pending,settings:{...current.settings,favorites:[...new Set([...current.settings.favorites,...d.settings.favorites])],hidden:[...new Set([...current.settings.hidden,...d.settings.hidden])],recent,lastBackup:new Date().toISOString()}};
+ const oldProfile=current.settings.profile,incoming=d.settings.profile;
+ const profile=incoming&&typeof incoming.updatedAt==='string'&&(!oldProfile||incoming.updatedAt>(oldProfile.updatedAt||''))?{...normalizeProfile(incoming),onlinePortrait:normalizeProfile(incoming,{online:true}).portrait,updatedAt:incoming.updatedAt}:oldProfile??null;
+ return {...current,records,seasons,pending,settings:{...current.settings,profile,favorites:[...new Set([...current.settings.favorites,...d.settings.favorites])],hidden:[...new Set([...current.settings.hidden,...d.settings.hidden])],recent,lastBackup:new Date().toISOString()}};
 }

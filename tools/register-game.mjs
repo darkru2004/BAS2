@@ -17,7 +17,7 @@ if(!entry)throw Error('게임 등록 정보 오류');
 const files=[];async function walk(p){for(const e of (await readdir(p,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){if(e.name==='.git'||e.name==='node_modules')throw Error('납품 폴더에 개발용 디렉터리가 포함됐습니다: '+e.name);const path=join(p,e.name);if(e.isSymbolicLink())throw Error('심볼릭 링크 금지');if(e.isDirectory())await walk(path);else if(e.isFile())files.push(path);else throw Error('지원하지 않는 파일');}}
 await walk(root);let bytes=0;const hash=createHash('sha256');for(const p of files){const st=await stat(p);if(st.size>100*1024*1024)throw Error('일반 Git 파일 크기 한계 초과: '+relative(root,p));bytes+=st.size;const data=await readFile(p);hash.update(relative(root,p).replaceAll(sep,'/'));hash.update('\0');hash.update(createHash('sha256').update(data).digest());}
 const reg=new URL('../data/games.json',import.meta.url);const catalog=JSON.parse(await readFile(reg,'utf8'));const previous=catalog.games.find(g=>g.id===meta.id);
-if(previous&&previous.version===meta.version)throw Error('동일 버전으로 교체할 수 없습니다. 버전을 증가시키세요.');
+if(previous&&previous.version===meta.version&&!(Number.isInteger(meta.uiRevision)&&meta.uiRevision>(previous.uiRevision||0)))throw Error('게임 버전 또는 표시 전용 uiRevision을 증가시키세요.');
 const prefix=base.pathname.split('/').slice(0,-2).join('/')+'/';const archiveBytes=catalog.games.filter(g=>g.id!==meta.id&&new URL(g.entry).origin===base.origin&&new URL(g.entry).pathname.startsWith(prefix)).reduce((s,g)=>s+(g.bytes||0),0);
 if(archiveBytes+bytes>=850000000)throw Error('보관소 운영 기준 850MB 초과. 다른 보관소를 지정하세요.');
 const item={...meta,entry:entry.entry,cover:entry.cover,bytes,sha256:hash.digest('hex')};

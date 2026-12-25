@@ -24,10 +24,11 @@
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 2177432,
-      "sha256": "08d14423f240a2c50a1d39e39670b1ba727fad77ddc20916ea9f14c4195e8fff",
+      "bytes": 2180415,
+      "sha256": "c8e92c400caa9777c9bc4e6bda599fa78cb388a5cc9fbf4bfb6c14d5473578ba",
       "coverScale": 1.2,
-      "networkVersion": 1
+      "networkVersion": 1,
+      "uiRevision": 1
     },
     {
       "id": "for-sale",
@@ -52,9 +53,10 @@
       "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
-      "bytes": 2839884,
-      "sha256": "e66102e6c8ad3ab403bc67fc71c64ee2005b5e15581cc0b3cf5a0e2c111d966b",
-      "networkVersion": 1
+      "bytes": 2842304,
+      "sha256": "96e421eea28f1b1d01df3fc4ee5e6f57575f96f61d62a9af76182343b7436592",
+      "networkVersion": 1,
+      "uiRevision": 1
     },
     {
       "id": "century-spice-road",
@@ -79,9 +81,10 @@
       "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
-      "bytes": 2738080,
-      "sha256": "3f9aa369ebbb6c32231c89fc2615571b2fa70a6558f6d1fb4280154f5426588f",
-      "networkVersion": 1
+      "bytes": 2740706,
+      "sha256": "280fde3ab8128e3d7d0e19aed12127efbfc467f5ed741778256f18627b24f49f",
+      "networkVersion": 1,
+      "uiRevision": 1
     },
     {
       "id": "jaipur",
@@ -104,8 +107,9 @@
       "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 2538803,
-      "sha256": "3f5fe70ff8f0c2717b7b07a8afc454f357725c610df02665df2e4dea402721f2"
+      "bytes": 2541142,
+      "sha256": "9afb633a2acc185ec706ea19541ffc25655558cf136094962dbca062f556088c",
+      "uiRevision": 1
     }
   ]
 }

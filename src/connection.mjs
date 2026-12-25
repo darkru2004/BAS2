@@ -1,4 +1,4 @@
-import {PROTOCOL,startPayload,normalizeResult} from './core.mjs?v=__BAS2_BUILD__';
+import {PROTOCOL,startPayload,normalizeResult,gameFrameURL} from './core.mjs?v=__BAS2_BUILD__';
 
 export function connectGame({match,container,onStatus=()=>{},onResult,auto=false,signal}){
  const origin=new URL(match.entry,location.href).origin;
@@ -30,6 +30,6 @@ export function connectGame({match,container,onStatus=()=>{},onResult,auto=false
    }).catch(e=>finish(e));
   }
   if(signal?.aborted){finish(Error('경기 시작이 취소되었습니다.'));return;}
-  window.addEventListener('message',receive);signal?.addEventListener('abort',abort,{once:true});frame.src=match.entry;readyTimeout();container.append(frame);onStatus('게임 연결 중');
+  window.addEventListener('message',receive);signal?.addEventListener('abort',abort,{once:true});frame.src=gameFrameURL(match.entry,match.uiRevision);readyTimeout();container.append(frame);onStatus('게임 연결 중');
  });
 }
