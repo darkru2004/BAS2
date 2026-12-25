@@ -5,7 +5,7 @@
       "id": "scout",
       "nameKo": "스카우트",
       "nameEn": "SCOUT",
-      "version": "2.0.4",
+      "version": "2.1.0",
       "players": {
         "min": 2,
         "max": 5
@@ -18,20 +18,22 @@
       ],
       "modes": [
         "competitive",
-        "auto"
+        "auto",
+        "multiplayer"
       ],
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 2173088,
-      "sha256": "96d73f5c99ff3497d51803b60edea81f4d8993e1e866dffcbcf1ce0966761559",
-      "coverScale": 1.2
+      "bytes": 2177432,
+      "sha256": "08d14423f240a2c50a1d39e39670b1ba727fad77ddc20916ea9f14c4195e8fff",
+      "coverScale": 1.2,
+      "networkVersion": 1
     },
     {
       "id": "for-sale",
       "nameKo": "포 세일",
       "nameEn": "For Sale",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "players": {
         "min": 3,
         "max": 6
@@ -44,19 +46,21 @@
       ],
       "modes": [
         "competitive",
-        "auto"
+        "auto",
+        "multiplayer"
       ],
       "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
-      "bytes": 2834882,
-      "sha256": "7c47ca505fba466dd8776632ffaa394d94cbad6bea8756cd9317454fa256aef8"
+      "bytes": 2839884,
+      "sha256": "e66102e6c8ad3ab403bc67fc71c64ee2005b5e15581cc0b3cf5a0e2c111d966b",
+      "networkVersion": 1
     },
     {
       "id": "century-spice-road",
       "nameKo": "센추리: 향신료의 길",
       "nameEn": "Century: Spice Road",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "players": {
         "min": 2,
         "max": 5
@@ -69,13 +73,15 @@
       ],
       "modes": [
         "competitive",
-        "auto"
+        "auto",
+        "multiplayer"
       ],
       "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
-      "bytes": 2732876,
-      "sha256": "ac202003760ad3b7f8e4d5c10a41b1ebb0546eae578f026ba9914984d9a61a18"
+      "bytes": 2738080,
+      "sha256": "3f9aa369ebbb6c32231c89fc2615571b2fa70a6558f6d1fb4280154f5426588f",
+      "networkVersion": 1
     }
   ]
 }
