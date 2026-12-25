@@ -110,6 +110,31 @@
       "bytes": 2541142,
       "sha256": "9afb633a2acc185ec706ea19541ffc25655558cf136094962dbca062f556088c",
       "uiRevision": 1
+    },
+    {
+      "id": "exploding-kittens",
+      "nameKo": "폭발 고양이",
+      "nameEn": "Exploding Kittens",
+      "version": "2.0.2",
+      "players": {
+        "min": 2,
+        "max": 4
+      },
+      "leaguePlayers": [
+        2,
+        4
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "cover": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/cover.webp",
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
+      "bytes": 2856979,
+      "sha256": "8bd3614186bc9d9dda572eae2c6b5af051e726723c854f591b18875d44410ab3"
     }
   ]
 }
