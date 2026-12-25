@@ -82,6 +82,30 @@
       "bytes": 2738080,
       "sha256": "3f9aa369ebbb6c32231c89fc2615571b2fa70a6558f6d1fb4280154f5426588f",
       "networkVersion": 1
+    },
+    {
+      "id": "jaipur",
+      "nameKo": "자이푸르",
+      "nameEn": "Jaipur",
+      "version": "1.0.2",
+      "players": {
+        "min": 2,
+        "max": 2
+      },
+      "leaguePlayers": [
+        2
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "networkVersion": 1,
+      "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.webp",
+      "protocolVersion": 1,
+      "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
+      "bytes": 2538803,
+      "sha256": "3f5fe70ff8f0c2717b7b07a8afc454f357725c610df02665df2e4dea402721f2"
     }
   ]
 }
