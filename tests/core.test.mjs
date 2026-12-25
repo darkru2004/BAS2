@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {validateCharacters,catalogEntry,createSeason,regularStandings,pendingRound,acceptLeague,normalizeResult,makeMatch,HUMAN,rankPoints} from '../src/core.mjs';
+import {scanImageBackup} from '../src/image-import.mjs';
+import {initialState,mergeBackup,exportBackup} from '../src/storage.mjs';
+const chars=validateCharacters(JSON.parse(await readFile(new URL('../data/characters.json',import.meta.url),'utf8')));
+const game={id:'test-fixture',nameKo:'검증',version:'0.0.1',modes:['competitive','auto'],leaguePlayers:[2,3,4,5,6,7,8,9,10],entry:'https://example.com/index.html'};
+test('54 S1 characters / 50 active',()=>{assert.equal(chars.length,54);assert.equal(chars.filter(c=>c.status!=='retired').length,50);});
+test('all supported league sizes can complete a season',()=>{for(let n=2;n<=10;n++){let s=createSeason({game,characters:chars,n,seed:42,human:true,id:'season-'+n});assert.equal(s.order.length,50);assert(s.order.includes(HUMAN));if(n===4){assert.equal(s.matches.length,100);assert.equal(s.report.played,8);assert.equal(s.report.repeat,0);assert.equal(s.report.maxSeatDiff,0);}let c=0;while(s.stage!=='complete'){const f=pendingRound(s)[0];assert(f);const result={ranking:f.ids.map((id,seat)=>({seat,rank:(seat+f.round)%n+1,score:seat}))};assert.equal(acceptLeague(s,f.id,result),true);assert.equal(acceptLeague(s,f.id,result),false);assert(++c<500);}assert(s.championId);assert(regularStandings(s).every(r=>r.played===s.report.played));}});
+test('strict result validation and tied ranks',()=>{const m=makeMatch(game,[{id:HUMAN},chars[0],chars[1]],{id:'m'});const p={matchId:'m',gameId:game.id,gameVersion:game.version,status:'completed',durationMs:5,ranking:[{seat:0,rank:1,score:3},{seat:1,rank:1,score:3},{seat:2,rank:3,score:2}]};assert.equal(normalizeResult(p,m).ranking.length,3);assert.equal(rankPoints(3,1,2),1.5);assert.throws(()=>normalizeResult({...p,ranking:[{seat:0,rank:1,score:3},{seat:1,rank:1,score:3},{seat:2,rank:2,score:2}]},m));assert.throws(()=>normalizeResult({...p,matchId:'other'},m));});
+test('catalog only accepts compatible games and valid URLs',()=>{const g={...game,nameEn:'Fixture',protocolVersion:1,players:{min:2,max:3},cover:'https://example.com/cover.webp'};assert.deepEqual(catalogEntry(g,'https://example.com/BAS2/').leaguePlayers,[2,3]);assert.equal(catalogEntry({...g,entry:'javascript:alert(1)'},'https://example.com/BAS2/'),null);});
+test('streamed portrait backup read',async()=>{const seen=[];const b=new Blob([JSON.stringify({format:'boardarchive-images',schemaVersion:1,data:{portraits:{rapi:{dataUrl:'test'},'standing:rapi:neutral':{dataUrl:'test2'}}}})]);assert.equal(await scanImageBackup(b,{onImage:k=>seen.push(k)}),2);assert.deepEqual(seen,['rapi','standing:rapi:neutral']);});
+test('backup merge deduplicates and rejects divergent record',()=>{const a=initialState(),b=initialState();a.records.push({id:'one',gameId:'test',x:1});b.records.push({id:'one',gameId:'test',x:1});assert.equal(mergeBackup(a,exportBackup(b)).records.length,1);b.records[0].x=2;assert.throws(()=>mergeBackup(a,exportBackup(b)));});
+
+test('connection sends START only to correct READY sender and ACK after durable result',async()=>{
+ const {connectGame}=await import('../src/connection.mjs');
+ const win=new EventTarget();
+ let frame,posted=[],stored=0;
+ globalThis.window=win;globalThis.location={href:'https://example.com/BAS2/'};
+ globalThis.document={createElement(){frame={contentWindow:{postMessage(m,origin){posted.push({m,origin});}},remove(){},set src(x){this.url=x;}};return frame;}};
+ const m=makeMatch(game,[{id:HUMAN},chars[0]],{id:'conn'});
+ const send=(type,payload,source=frame.contentWindow,origin='https://example.com')=>{const e=new Event('message');Object.defineProperties(e,{source:{value:source},origin:{value:origin},data:{value:{type,protocolVersion:1,payload}}});win.dispatchEvent(e);};
+ try{
+  const pending=connectGame({match:m,container:{append(){}},onResult:async()=>{stored++;await new Promise(r=>setTimeout(r,10));}});
+  send('READY',{gameId:game.id,gameVersion:game.version},{});
+  send('READY',{gameId:game.id,gameVersion:game.version},frame.contentWindow,'https://other.example');
+  assert.equal(posted.length,0);
+  send('READY',{gameId:game.id,gameVersion:game.version});
+  assert.equal(posted[0].m.type,'START');
+  const result={matchId:m.id,gameId:m.gameId,gameVersion:m.gameVersion,status:'completed',durationMs:1,ranking:[{seat:0,rank:1,score:1},{seat:1,rank:2,score:0}]};
+  send('RESULT',result);send('RESULT',result);assert.equal(posted.length,1);
+  await pending;assert.equal(stored,1);assert.equal(posted[1].m.type,'ACK');assert.equal(posted[1].origin,'https://example.com');
+ }finally{delete globalThis.document;delete globalThis.window;delete globalThis.location;}
+});

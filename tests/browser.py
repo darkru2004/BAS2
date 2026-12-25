@@ -1,0 +1,62 @@
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from pathlib import Path
+from threading import Thread
+import json, tempfile, sys, os
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parent.parent
+class Silent(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Silent,directory=str(root)))
+Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}"
+errors=[]
+def init_page(ctx):
+    p=ctx.new_page()
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    return p
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None,headless=True,args=['--no-sandbox'])
+    ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True)
+    p=init_page(ctx);p.goto(base);p.get_by_text('아직 등록된 게임이 없습니다').wait_for()
+    assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
+    p.screenshot(path='/tmp/bas2-library.png')
+    p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명 활동').wait_for()
+    assert p.locator('[data-character]').count()==50
+    p.locator('#char-search').fill('사마의');assert p.locator('[data-character]').count()==1
+    p.locator('[data-character]').click();p.get_by_role('heading',name='사마의').wait_for()
+    p.screenshot(path='/tmp/bas2-character.png');p.get_by_role('button',name='닫기').click()
+    p.get_by_role('link',name='리그').click();p.get_by_text('진행 중인 리그가 없습니다').wait_for()
+    p.get_by_role('link',name='기록').click();p.get_by_text('기록이 없습니다').wait_for()
+    p.get_by_role('button',name='아카이브 설정').click()
+    p.get_by_role('button',name='백업 내보내기').wait_for()
+    with p.expect_download() as dl: p.get_by_role('button',name='백업 내보내기').click()
+    assert dl.value.suggested_filename.startswith('BAS2-backup-')
+    p.get_by_role('button',name='닫기').click()
+    p.get_by_role('link',name='캐릭터').click();p.locator('#char-search').fill('');p.screenshot(path='/tmp/bas2-characters.png',full_page=False)
+    ctx.close()
+    ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True)
+    p=init_page(ctx)
+    fixture={"id":"connection-fixture","nameKo":"연결 검증 전용","nameEn":"Fixture","version":"0.0.1","players":{"min":2,"max":4},"leaguePlayers":[2,4],"modes":["competitive","auto"],"cover":base+"/cover.webp","entry":base+"/tests/fixtures/index.html","protocolVersion":1}
+    p.route('**/data/games.json',lambda route: route.fulfill(json={"version":1,"games":[fixture]}))
+    p.goto(base);p.locator('[data-game="connection-fixture"]').first.wait_for()
+    p.locator('[data-fav="connection-fixture"]').click();p.locator('[data-filter="favorites"]').click();assert p.locator('.game-card').count()==1
+    p.locator('[data-game="connection-fixture"]').first.click();p.locator('#game-count').select_option('2');p.get_by_role('button',name='경기 시작').click()
+    p.frame_locator('#game-frame iframe').get_by_role('button',name='Finish fixture').click()
+    p.locator('#game-overlay').wait_for(state='hidden')
+    p.get_by_role('link',name='기록').click();p.locator('.record-row').wait_for()
+    assert p.locator('.record-row').count()==1
+    assert p.evaluate("localStorage.getItem('fixture-ack')") is not None
+    p.reload();p.locator('.record-row').wait_for();assert p.locator('.record-row').count()==1
+    p.get_by_role('link',name='리그').click();p.get_by_role('button',name='새 시즌').click();p.locator('#season-n').select_option('4');p.get_by_role('button',name='시즌 생성').click()
+    p.get_by_text('정규리그 순위표').wait_for()
+    p.get_by_role('button',name='AI 경기 진행').click()
+    p.wait_for_function("async () => await new Promise(resolve=>{const q=indexedDB.open('board-archive-s2');q.onsuccess=()=>{const r=q.result.transaction('state').objectStore('state').get('main');r.onsuccess=()=>resolve(r.result.records.length>2)}})")
+    if p.locator('#stop-auto').count():p.locator('#stop-auto').click()
+    p.wait_for_timeout(300)
+    assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
+    p.screenshot(path='/tmp/bas2-league.png')
+    browser.close()
+server.shutdown()
+assert not errors, errors
+print('Browser verification passed: empty catalog, 4 tabs, 50 active characters, search, backup, real iframe START/RESULT/ACK, duplicate result idempotence, reload, league automatic matches.')

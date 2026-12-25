@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161d"><title>Board Archive — Season 2</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+<header class="topbar"><a href="#library" class="brand" aria-label="Board Archive"><span class="monogram">BA</span><span class="brandtext">BOARD ARCHIVE<small>SEASON 2</small></span></a><button id="settings" class="iconbutton" aria-label="아카이브 설정" title="아카이브 설정">⚙</button></header>
+<main id="main" tabindex="-1"><p class="muted">라이브러리를 불러오는 중…</p></main>
+<nav class="bottom-nav" aria-label="주 메뉴">
+<a href="#library" data-tab="library"><span class="nav-icon">▤</span>라이브러리</a>
+<a href="#characters" data-tab="characters"><span class="nav-icon">♙</span>캐릭터</a>
+<a href="#league" data-tab="league"><span class="nav-icon">♜</span>리그</a>
+<a href="#records" data-tab="records"><span class="nav-icon">▥</span>기록</a>
+</nav>
+</div>
+<dialog id="modal"><div id="modal-body"></div></dialog>
+<section id="game-overlay" hidden aria-label="실행 중인 게임"><header><strong id="game-title"></strong><span id="game-status" role="status"></span><button id="game-close">나가기</button></header><div id="game-frame"></div></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="src/app.mjs"></script>
+</body></html>

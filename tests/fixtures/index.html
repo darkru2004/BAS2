@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Connection fixture</title></head><body>
+<button id="finish" disabled>Finish fixture</button>
+<script>
+let current=null,origin=null;const parentOrigin=location.origin;
+function post(type,payload){parent.postMessage({type,protocolVersion:1,payload},parentOrigin)}
+function finish(){if(!current)return;const players=current.players;const sorted=players.map(p=>({seat:p.seat,score:((current.seed+Math.imul(p.seat+1,2654435761))>>>0)%99991})).sort((a,b)=>b.score-a.score);const ranking=sorted.map((p,i)=>({...p,rank:i+1}));const result={matchId:current.matchId,gameId:current.gameId,gameVersion:current.gameVersion,status:"completed",ranking,durationMs:30};post("RESULT",result);post("RESULT",result);}
+window.addEventListener("message",e=>{if(e.source!==parent||e.origin!==parentOrigin||e.data?.protocolVersion!==1)return;const m=e.data;
+if(m.type==="START"){if(current?.matchId===m.payload.matchId)return;current=m.payload;document.querySelector("#finish").disabled=false;if(current.mode==="auto")setTimeout(finish,5);}
+if(m.type==="ACK"&&m.payload.matchId===current?.matchId)localStorage.setItem("fixture-ack",current.matchId);
+});
+document.querySelector("#finish").onclick=finish;post("READY",{gameId:"connection-fixture",gameVersion:"0.0.1"});
+</script></body></html>
