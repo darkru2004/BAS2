@@ -34,8 +34,10 @@ with sync_playwright() as pw:
     p=init_page(ctx);p.goto(base);p.get_by_text('아직 등록된 게임이 없습니다').wait_for()
     assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
     p.screenshot(path='/tmp/bas2-library.png')
-    p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명 활동').wait_for()
+    p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명').wait_for()
     assert p.locator('[data-character]').count()==50
+    assert p.locator('[data-charsort]').count()==2
+    assert not p.get_by_role('button',name='은퇴',exact=True).count()
     p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth > 0")
     p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth === 384")
     # Every legacy neutral portrait must reach the bottom of the same-size 3:4 canvas.
@@ -61,6 +63,7 @@ with sync_playwright() as pw:
     p.locator('[data-character]').click();p.get_by_role('heading',name='사마의').wait_for()
     p.wait_for_function("document.querySelector('.detail-portrait img')?.naturalWidth===384")
     assert p.locator('[data-expression]').count()==5
+    assert not p.locator('#portrait-upload').count()
     neutral=p.locator('.detail-portrait img').get_attribute('src')
     p.get_by_role('button',name='기쁨',exact=True).click()
     p.wait_for_function("(src)=>document.querySelector('.detail-portrait img')?.src!==src",arg=neutral)
@@ -70,6 +73,8 @@ with sync_playwright() as pw:
     p.get_by_role('link',name='기록').click();p.get_by_text('기록이 없습니다').wait_for()
     p.get_by_role('button',name='아카이브 설정').click()
     p.get_by_role('button',name='백업 내보내기').wait_for()
+    assert not p.locator('#import-art').count()
+    assert not p.get_by_text('S1 캐릭터 이미지 이전').count()
     with p.expect_download() as dl: p.get_by_role('button',name='백업 내보내기').click()
     assert dl.value.suggested_filename.startswith('BAS2-backup-')
     p.get_by_role('button',name='닫기').click()
@@ -112,7 +117,7 @@ with sync_playwright() as pw:
     p.get_by_role('link',name='라이브러리').click()
     ctx.set_offline(True);p.reload(wait_until='domcontentloaded');p.get_by_text('아직 등록된 게임이 없습니다').wait_for()
     p.get_by_text('오프라인 · 본체만 사용 가능').wait_for()
-    p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명 활동').wait_for()
+    p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명').wait_for()
     p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth > 0")
     Silent.build="test-b"
     ctx.set_offline(False)
@@ -123,7 +128,7 @@ with sync_playwright() as pw:
     assert p.evaluate("async () => (await navigator.serviceWorker.getRegistration()).waiting !== null")
     p.evaluate("delete document.documentElement.dataset.baBusy")
     with p.expect_navigation(wait_until='domcontentloaded'):p.locator('#apply-update').click()
-    p.get_by_text('50명 활동').wait_for()
+    p.get_by_text('50명').wait_for()
     p.wait_for_function("async () => (await caches.keys()).includes('bas2-shell-test-b') && !(await caches.keys()).includes('bas2-shell-test-a')")
     assert p.evaluate("async () => (await caches.keys()).includes('boardarchive-s1-test')")
     p.get_by_role('button',name='아카이브 설정').click();p.get_by_text('앱 설치 및 오프라인').wait_for()

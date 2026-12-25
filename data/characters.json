@@ -4,7 +4,6 @@
     {
       "id": "rapi",
       "name": "라피",
-      "status": "active",
       "color": "#c0392b",
       "initial": "라",
       "skill": 8,
@@ -51,7 +50,6 @@
     {
       "id": "edel",
       "name": "에델가르트",
-      "status": "active",
       "color": "#6c3fb0",
       "initial": "에",
       "skill": 9,
@@ -103,7 +101,6 @@
     {
       "id": "yuno",
       "name": "가사이 유노",
-      "status": "active",
       "color": "#e84a8a",
       "initial": "유",
       "skill": 6,
@@ -160,7 +157,6 @@
     {
       "id": "yukiteru",
       "name": "아마노 유키테루",
-      "status": "active",
       "color": "#4c78b0",
       "initial": "키",
       "skill": 4,
@@ -215,7 +211,6 @@
     {
       "id": "scarlet",
       "name": "홍련",
-      "status": "active",
       "color": "#8e1b2a",
       "initial": "홍",
       "skill": 7,
@@ -265,7 +260,6 @@
     {
       "id": "frieren",
       "name": "프리렌",
-      "status": "active",
       "color": "#9bcfc0",
       "initial": "프",
       "skill": 9,
@@ -326,7 +320,6 @@
     {
       "id": "fern",
       "name": "페른",
-      "status": "active",
       "color": "#7a5cae",
       "initial": "페",
       "skill": 8,
@@ -387,7 +380,6 @@
     {
       "id": "stark",
       "name": "슈타르크",
-      "status": "active",
       "color": "#c2562b",
       "initial": "슈",
       "skill": 4,
@@ -448,7 +440,6 @@
     {
       "id": "levi",
       "name": "리바이 아커만",
-      "status": "active",
       "color": "#7c8f99",
       "initial": "리",
       "skill": 10,
@@ -513,7 +504,6 @@
     {
       "id": "eren",
       "name": "에렌 예거",
-      "status": "active",
       "color": "#2e8b6e",
       "initial": "렌",
       "skill": 5,
@@ -572,7 +562,6 @@
     {
       "id": "mikasa",
       "name": "미카사 아커만",
-      "status": "active",
       "color": "#3d4252",
       "initial": "미",
       "skill": 8,
@@ -632,7 +621,6 @@
     {
       "id": "erwin",
       "name": "엘빈 스미스",
-      "status": "active",
       "color": "#d8a31a",
       "initial": "엘",
       "skill": 10,
@@ -688,7 +676,6 @@
     {
       "id": "shinchan",
       "name": "짱구",
-      "status": "active",
       "color": "#e0462f",
       "initial": "짱",
       "skill": 2,
@@ -739,7 +726,6 @@
     {
       "id": "chiikawa",
       "name": "치이카와",
-      "status": "active",
       "color": "#f3b8c6",
       "initial": "치",
       "skill": 2,
@@ -801,7 +787,6 @@
     {
       "id": "hachiware",
       "name": "하치와레",
-      "status": "active",
       "color": "#7fa4d6",
       "initial": "하",
       "skill": 3,
@@ -862,7 +847,6 @@
     {
       "id": "usagi",
       "name": "우사기",
-      "status": "active",
       "color": "#f2d36b",
       "initial": "우",
       "skill": 3,
@@ -922,7 +906,6 @@
     {
       "id": "yunseo",
       "name": "윤서",
-      "status": "active",
       "color": "#f59ac1",
       "initial": "윤",
       "skill": 1,
@@ -973,7 +956,6 @@
     {
       "id": "hitori",
       "name": "고토 히토리",
-      "status": "active",
       "color": "#e88eaf",
       "initial": "봇",
       "skill": 6,
@@ -1033,7 +1015,6 @@
     {
       "id": "ryo",
       "name": "야마다 료",
-      "status": "active",
       "color": "#416dba",
       "initial": "료",
       "skill": 7,
@@ -1093,7 +1074,6 @@
     {
       "id": "kita",
       "name": "키타 이쿠요",
-      "status": "active",
       "color": "#e45c53",
       "initial": "키",
       "skill": 5,
@@ -1154,7 +1134,6 @@
     {
       "id": "akechi",
       "name": "아케치 고로",
-      "status": "active",
       "color": "#a82c39",
       "initial": "아케",
       "skill": 9,
@@ -1204,7 +1183,6 @@
     {
       "id": "char",
       "name": "샤아 아즈나블",
-      "status": "active",
       "color": "#a62532",
       "initial": "샤아",
       "skill": 9,
@@ -1254,7 +1232,6 @@
     {
       "id": "ragnar",
       "name": "라그나 로드브로크",
-      "status": "active",
       "color": "#65727b",
       "initial": "라그",
       "skill": 8,
@@ -1304,7 +1281,6 @@
     {
       "id": "lucina",
       "name": "루키나",
-      "status": "active",
       "color": "#4363a0",
       "initial": "루키",
       "skill": 8,
@@ -1354,7 +1330,6 @@
     {
       "id": "claude",
       "name": "클로드",
-      "status": "active",
       "color": "#bf9134",
       "initial": "클로",
       "skill": 9,
@@ -1404,7 +1379,6 @@
     {
       "id": "dimitri",
       "name": "디미트리",
-      "status": "active",
       "color": "#335eac",
       "initial": "디미",
       "skill": 8,
@@ -1454,7 +1428,6 @@
     {
       "id": "armin",
       "name": "아르민 알레르토",
-      "status": "active",
       "color": "#c0a66a",
       "initial": "아르",
       "skill": 9,
@@ -1504,7 +1477,6 @@
     {
       "id": "hange",
       "name": "한지 조에",
-      "status": "active",
       "color": "#845e3e",
       "initial": "한지",
       "skill": 8,
@@ -1554,7 +1526,6 @@
     {
       "id": "asuka",
       "name": "아스카",
-      "status": "active",
       "color": "#c43a36",
       "initial": "아스",
       "skill": 7,
@@ -1604,7 +1575,6 @@
     {
       "id": "anis",
       "name": "아니스",
-      "status": "active",
       "color": "#d3a64c",
       "initial": "아니",
       "skill": 6,
@@ -1654,7 +1624,6 @@
     {
       "id": "dorothy",
       "name": "도로시",
-      "status": "active",
       "color": "#d584ad",
       "initial": "도로",
       "skill": 9,
@@ -1704,7 +1673,6 @@
     {
       "id": "oguri",
       "name": "오구리 캡",
-      "status": "active",
       "color": "#a9b5c3",
       "initial": "오구",
       "skill": 7,
@@ -1754,7 +1722,6 @@
     {
       "id": "tamamo",
       "name": "타마모 크로스",
-      "status": "active",
       "color": "#447db4",
       "initial": "타마",
       "skill": 7,
@@ -1804,7 +1771,6 @@
     {
       "id": "teio",
       "name": "토카이 테이오",
-      "status": "active",
       "color": "#78b9e3",
       "initial": "토카",
       "skill": 6,
@@ -1854,7 +1820,6 @@
     {
       "id": "sima-yi",
       "name": "사마의",
-      "status": "active",
       "color": "#4b6159",
       "initial": "사마",
       "skill": 10,
@@ -1904,7 +1869,6 @@
     {
       "id": "cao-cao",
       "name": "조조",
-      "status": "active",
       "color": "#68434d",
       "initial": "조조",
       "skill": 10,
@@ -1954,7 +1918,6 @@
     {
       "id": "yumeko",
       "name": "쟈바미 유메코",
-      "status": "active",
       "color": "#b72039",
       "initial": "쟈바",
       "skill": 9,
@@ -2004,7 +1967,6 @@
     {
       "id": "oikawa",
       "name": "오이카와 토오루",
-      "status": "active",
       "color": "#67a6a6",
       "initial": "오이",
       "skill": 8,
@@ -2054,7 +2016,6 @@
     {
       "id": "walter",
       "name": "월터 화이트",
-      "status": "active",
       "color": "#73814c",
       "initial": "월터",
       "skill": 9,
@@ -2104,7 +2065,6 @@
     {
       "id": "saul",
       "name": "사울 굿맨",
-      "status": "active",
       "color": "#b68e40",
       "initial": "사울",
       "skill": 7,
@@ -2154,7 +2114,6 @@
     {
       "id": "ichiban",
       "name": "카스가 이치반",
-      "status": "active",
       "color": "#bf343d",
       "initial": "카스",
       "skill": 6,
@@ -2204,7 +2163,6 @@
     {
       "id": "mary",
       "name": "사오토메 메아리",
-      "status": "active",
       "color": "#e0bd51",
       "initial": "사오",
       "skill": 8,
@@ -2254,7 +2212,6 @@
     {
       "id": "midari",
       "name": "이키시마 미다리",
-      "status": "active",
       "color": "#53694c",
       "initial": "이키",
       "skill": 5,
@@ -2304,7 +2261,6 @@
     {
       "id": "kirari",
       "name": "모모바미 키라리",
-      "status": "active",
       "color": "#97b7c8",
       "initial": "모모",
       "skill": 10,
@@ -2354,7 +2310,6 @@
     {
       "id": "ryota",
       "name": "스즈이 료타",
-      "status": "active",
       "color": "#67758c",
       "initial": "스즈",
       "skill": 3,
@@ -2402,109 +2357,8 @@
       ]
     },
     {
-      "id": "mario",
-      "name": "마리오",
-      "status": "retired",
-      "color": "#db3a2d",
-      "initial": "마리",
-      "skill": 3,
-      "traits": {
-        "aggression": 5,
-        "risk": 6,
-        "patience": 4,
-        "bluff": 2
-      },
-      "lines": {
-        "start": [
-          "좋아, 출발!",
-          "신나는 한 판 가자!"
-        ],
-        "good": [
-          "해냈다!",
-          "오, 잘 풀렸어!"
-        ],
-        "bad": [
-          "앗, 아쉽다!",
-          "다시 도전하면 되지!"
-        ],
-        "overtaken": [
-          "와, 정말 빠르네!",
-          "나도 따라갈 거야!"
-        ],
-        "block": [
-          "이번 건 내가 먼저!",
-          "미안, 여기선 막아야 해!"
-        ],
-        "win": [
-          "야호, 이겼다!",
-          "다들 잘했어!"
-        ],
-        "lose": [
-          "졌지만 즐거웠어!",
-          "다음 판도 도전할래!"
-        ]
-      },
-      "relations": [],
-      "bio": "용감하고 명랑한 행동파. 초등학생도 이해할 쉬운 말, 짧고 활기찬 반말.",
-      "tags": [
-        "슈퍼 마리오",
-        "용감하고 명랑한 행동파"
-      ]
-    },
-    {
-      "id": "doraemon",
-      "name": "도라에몽",
-      "status": "retired",
-      "color": "#3398da",
-      "initial": "도라",
-      "skill": 3,
-      "traits": {
-        "aggression": 2,
-        "risk": 3,
-        "patience": 8,
-        "bluff": 2
-      },
-      "lines": {
-        "start": [
-          "다 같이 재미있게 놀자!",
-          "어려우면 차근차근 해보자."
-        ],
-        "good": [
-          "잘했네, 다행이야!",
-          "이렇게 하면 되는구나!"
-        ],
-        "bad": [
-          "앗, 잘못 골랐네.",
-          "다시 생각하면 괜찮아!"
-        ],
-        "overtaken": [
-          "저 친구가 앞서고 있네.",
-          "우리도 힘내면 돼."
-        ],
-        "block": [
-          "미안, 이번엔 내가 가져갈게.",
-          "여기선 이렇게 해야겠어."
-        ],
-        "win": [
-          "와, 이겼다! 고마워!",
-          "모두 즐거웠으면 좋겠어."
-        ],
-        "lose": [
-          "졌지만 괜찮아.",
-          "다음엔 더 잘해 보자!"
-        ]
-      },
-      "relations": [],
-      "bio": "친절한 조력자. 다정하고 쉬운 반말, 함께 생각하는 표현.",
-      "tags": [
-        "도라에몽",
-        "친절한 조력자"
-      ]
-    },
-    {
       "id": "conan",
       "name": "코난",
-      "status": "active",
       "color": "#456bad",
       "initial": "코난",
       "skill": 8,
@@ -2552,109 +2406,8 @@
       ]
     },
     {
-      "id": "ash",
-      "name": "한지우",
-      "status": "retired",
-      "color": "#417caf",
-      "initial": "한지",
-      "skill": 3,
-      "traits": {
-        "aggression": 6,
-        "risk": 7,
-        "patience": 4,
-        "bluff": 2
-      },
-      "lines": {
-        "start": [
-          "좋아, 도전해 보자!",
-          "모두 힘껏 해보자!"
-        ],
-        "good": [
-          "해냈어!",
-          "이런 수가 있었구나!"
-        ],
-        "bad": [
-          "앗, 실패했네!",
-          "괜찮아, 다시 하면 돼!"
-        ],
-        "overtaken": [
-          "저 친구 정말 잘한다!",
-          "나도 더 힘낼 거야!"
-        ],
-        "block": [
-          "이번엔 내가 먼저 갈게!",
-          "미안! 여기선 양보 못 해!"
-        ],
-        "win": [
-          "야호! 멋진 승부였어!",
-          "모두 고마워!"
-        ],
-        "lose": [
-          "아쉽지만 포기 안 해!",
-          "다음 판도 힘껏 할래!"
-        ]
-      },
-      "relations": [],
-      "bio": "열정적인 도전가. 힘찬 쉬운 반말, 승패와 친구를 존중.",
-      "tags": [
-        "포켓몬스터",
-        "열정적인 도전가"
-      ]
-    },
-    {
-      "id": "spider-man",
-      "name": "스파이더맨",
-      "status": "retired",
-      "color": "#b7323b",
-      "initial": "스파",
-      "skill": 5,
-      "traits": {
-        "aggression": 4,
-        "risk": 6,
-        "patience": 5,
-        "bluff": 5
-      },
-      "lines": {
-        "start": [
-          "좋아, 이번엔 카드가 날아다니겠네!",
-          "멋지게 한 판 시작하자!"
-        ],
-        "good": [
-          "오, 제대로 해냈어!",
-          "이거 꽤 멋진 수였는데?"
-        ],
-        "bad": [
-          "앗, 거미줄이 좀 꼬였네!",
-          "실수했어도 다시 하면 되지."
-        ],
-        "overtaken": [
-          "저 친구 벌써 저기까지 갔어?",
-          "나도 빨리 따라가야겠네!"
-        ],
-        "block": [
-          "미안, 이 길은 내가 막을게.",
-          "이번에는 내가 먼저 움직여야겠어."
-        ],
-        "win": [
-          "이겼다! 오늘 임무 끝!",
-          "다들 멋진 승부였어!"
-        ],
-        "lose": [
-          "이번엔 내가 졌네. 인정!",
-          "다음에는 거미줄을 잘 쏴볼게."
-        ]
-      },
-      "relations": [],
-      "bio": "재치 있는 책임감형 영웅. 쉬운 반말, 가벼운 농담과 책임감.",
-      "tags": [
-        "스파이더맨",
-        "재치 있는 책임감형 영웅"
-      ]
-    },
-    {
       "id": "kazama",
       "name": "철수",
-      "status": "active",
       "color": "#4386bb",
       "initial": "철",
       "skill": 3,
@@ -2705,7 +2458,6 @@
     {
       "id": "nene",
       "name": "유리",
-      "status": "active",
       "color": "#dd6991",
       "initial": "유",
       "skill": 3,
@@ -2756,7 +2508,6 @@
     {
       "id": "anya",
       "name": "아냐 포저",
-      "status": "active",
       "color": "#e99ab1",
       "initial": "아냐",
       "skill": 3,
@@ -2807,7 +2558,6 @@
     {
       "id": "damian",
       "name": "다미안 데스몬드",
-      "status": "active",
       "color": "#557f64",
       "initial": "다미",
       "skill": 5,

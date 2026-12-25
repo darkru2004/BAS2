@@ -1,13 +1,10 @@
 const DB='board-archive-s2',VERSION=1;
 export const initialState=()=>({version:1,settings:{favorites:[],hidden:[],recent:{},lastBackup:null},records:[],pending:[],seasons:[]});
 let dbPromise;
-function db(){return dbPromise??=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,VERSION);req.onupgradeneeded=()=>{const d=req.result;for(const n of ['state','portraits'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n);};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('다른 탭의 아카이브를 닫아 주세요.'));});}
+function db(){return dbPromise??=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('state'))d.createObjectStore('state');};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('다른 탭의 아카이브를 닫아 주세요.'));});}
 async function transact(store,mode,run){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction(store,mode);let value,failed;const set=v=>value=v;const fail=e=>{failed=e;try{t.abort();}catch{}};t.oncomplete=()=>resolve(value);t.onerror=()=>reject(failed||t.error||Error('저장 오류'));t.onabort=()=>reject(failed||t.error||Error('저장이 중단됐습니다.'));try{run(t.objectStore(store),set,fail);}catch(e){fail(e);}});}
 export function readState(){return transact('state','readonly',(s,set)=>{const r=s.get('main');r.onsuccess=()=>set(r.result||initialState());});}
 export function mutate(fn){return transact('state','readwrite',(s,set,fail)=>{const r=s.get('main');r.onsuccess=()=>{try{const state=r.result||initialState();fn(state);s.put(state,'main');set(state);}catch(e){fail(e);}};});}
-export function portraits(){return transact('portraits','readonly',(s,set)=>{const keys=s.getAllKeys(),values=s.getAll();values.onsuccess=()=>set(new Map(keys.result.map((k,i)=>[k,values.result[i]])));});}
-export function savePortraits(map){return transact('portraits','readwrite',(s,set)=>{for(const [k,v] of map)s.put(v,k);set(map.size);});}
-export function removePortrait(id){return transact('portraits','readwrite',s=>s.delete(id));}
 export function exportBackup(state){return {format:'boardarchive-s2',version:1,exportedAt:new Date().toISOString(),data:state};}
 function checkedBackup(x){
  if(x?.format!=='boardarchive-s2'||x.version!==1||x.data?.version!==1)throw Error('S2 백업 파일 형식이 아닙니다.');

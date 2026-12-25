@@ -74,7 +74,7 @@ export function scheduleReport(matches,ids,n){
 }
 export function createSeason({game,characters,n,human=false,seed=(Math.random()*2**32)>>>0,prior=null,id=uid()}){
  if(!game.leaguePlayers.includes(n)||!game.modes.includes('auto')||!game.modes.includes('competitive'))throw Error('이 인원의 리그 미지원');
- const roster=characters.filter(x=>x.status!=='retired').map(c=>structuredClone(c));if(roster.length!==50||new Set(roster.map(c=>c.id)).size!==50)throw Error('활동 캐릭터 50명 필요');
+ const roster=characters.map(c=>structuredClone(c));if(roster.length!==50||new Set(roster.map(c=>c.id)).size!==50)throw Error('캐릭터 50명 필요');
  const rand=rng(seed),ordered=shuffle(roster,rand).sort((a,b)=>b.skill-a.skill);
  if(prior?.stage==='complete'&&prior.gameId===game.id){const prev=new Map(regularStandings(prior).map((r,i)=>[r.id,i]));ordered.sort((a,b)=>(prev.get(a.id)??99)-(prev.get(b.id)??99));}
  const order=ordered.map(c=>c.id);let omitted=null;if(human){const i=20+Math.floor(rand()*10);omitted=order[i];order[i]=HUMAN;}
