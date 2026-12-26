@@ -226,7 +226,7 @@ async function runMatch(m){
 }
 function showNetwork(g,code=''){
  if(activeController||autoController){toast('진행 중 경기를 먼저 종료하세요.');return;}
- openLobby({game:g,code,modal,showModal,toast,profile:normalizeProfile(state.settings.profile,{online:true}),makeStart:(session,game)=>{const m=makeMatch(game,Array.from({length:session.count},()=>({id:HUMAN})),{mode:'multiplayer'});return {matchId:m.id,gameId:m.gameId,gameVersion:m.gameVersion,mode:m.mode,seed:m.seed,players:m.players};},onStart:(session,m)=>g.id===probe.id?runProbe(session):void runNetwork(g,session,m)});
+ openLobby({game:g,code,modal,showModal,toast,profile:normalizeProfile(state.settings.profile,{online:true}),characters,makeStart:(session,game,botIds=[])=>{const m=makeMatch(game,[...Array.from({length:session.count},()=>({id:HUMAN})),...botIds.map(id=>addPortrait(charOf(id)))],{mode:'multiplayer'});return {matchId:m.id,gameId:m.gameId,gameVersion:m.gameVersion,mode:m.mode,seed:m.seed,players:m.players};},onStart:(session,m)=>g.id===probe.id?runProbe(session):void runNetwork(g,session,m)});
 }
 function runProbe(session){
  let received=0;showModal('네트워크 연결 테스트','<div class="form"><p id="probe-status">연결됨 · 좌석 '+(session.seat+1)+'</p><button class="primary" id="probe-send">테스트 신호 보내기</button><p id="probe-received">수신 0회</p></div>');
@@ -236,7 +236,8 @@ function runProbe(session){
 }
 async function runNetwork(g,session,start){
  if(activeController||autoController){session.close();return;}const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy='1';
- const m={...makeMatch(g,start.players.map(p=>({id:HUMAN,profile:p.profile})),{id:start.matchId,seed:start.seed,mode:'multiplayer'}),createdAt:new Date().toISOString()};
+ const m={...makeMatch(g,start.players.map(p=>p.type==='human'?{id:HUMAN,profile:p.profile}:{...p.character,lines:charOf(p.character.id)?.lines||{}}),{id:start.matchId,seed:start.seed,mode:'multiplayer'}),createdAt:new Date().toISOString()};
+ let fullStart;try{fullStart={...start,players:(await liveMatch(m)).players};}catch(e){session.close();activeController=null;delete document.documentElement.dataset.baBusy;toast(e.message);return;}
  const origin=new URL(g.entry).origin,frame=document.createElement('iframe');frame.title=g.nameKo;frame.allow='autoplay; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
  const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=g.nameKo;$('#game-status').textContent='온라인 연결 중';$('#game-close').onclick=()=>{if(confirm('온라인 경기에서 나갈까요?'))ctrl.abort();};
  let ready=false,saving=false,finish,timer,off;
@@ -246,7 +247,7 @@ async function runNetwork(g,session,start){
   finish=(e)=>e?reject(e):resolve();const queue=[];
   const receive=async e=>{
    if(e.source!==frame.contentWindow||e.origin!==origin||e.data?.protocolVersion!==1)return;const {type,payload:p}=e.data;
-   if(type==='READY'&&p?.gameId===g.id&&p.gameVersion===g.version&&p.networkVersion===1){post('START',{...start,network:{version:1,seat:session.seat,hostSeat:0}});if(!ready){ready=true;clearTimeout(timer);status();for(const x of queue)post('NET_RECEIVE',x);queue.length=0;}return;}
+   if(type==='READY'&&p?.gameId===g.id&&p.gameVersion===g.version&&p.networkVersion===1){post('START',{...fullStart,network:{version:1,seat:session.seat,hostSeat:0}});if(!ready){ready=true;clearTimeout(timer);status();for(const x of queue)post('NET_RECEIVE',x);queue.length=0;}return;}
    if(!ready||p?.matchId!==m.id)return;
    if(type==='NET_SEND'){try{session.send(p.to,p.data);}catch(err){post('NET_ERROR',{matchId:m.id,message:err.message});}return;}
    if(type==='RESULT'&&!saving){saving=true;try{if(session.seat===0)await persistResult(m,normalizeNetworkResult(p,m));post('ACK',{matchId:m.id});$('#game-status').textContent='저장 완료 · 결과 확인 후 나가기';$('#game-close').onclick=()=>finish();toast('경기 결과 저장 완료');}catch(err){saving=false;post('NET_ERROR',{matchId:m.id,message:err.message});}}

@@ -119,7 +119,7 @@
       "id": "exploding-kittens",
       "nameKo": "폭발 고양이",
       "nameEn": "Exploding Kittens",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "players": {
         "min": 2,
         "max": 4
@@ -140,7 +140,8 @@
       "bytes": 2860167,
       "sha256": "495db5c5d0cb91f7d88f7dad9f0d0b55e24a9e4b655c2d1368ddb0cb531473c2",
       "spine": "data/spines/exploding-kittens.webp",
-      "uiRevision": 1
+      "uiRevision": 1,
+      "onlineBots": true
     },
     {
       "id": "azul",
