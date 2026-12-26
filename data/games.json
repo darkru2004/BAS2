@@ -261,6 +261,45 @@
       "entry": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/index.html",
       "bytes": 8282097,
       "sha256": "865b085ad6efcb3cf8a60a0d1dc6c99e3bd76ca89d07d3a3a00aaf1e0d73a639"
+    },
+    {
+      "id": "lobo-77",
+      "nameKo": "로보 77",
+      "nameEn": "Lobo 77",
+      "version": "1.0.0",
+      "players": {
+        "min": 2,
+        "max": 8
+      },
+      "leaguePlayers": [
+        2,
+        8
+      ],
+      "onlinePlayers": {
+        "min": 2,
+        "max": 4
+      },
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "networkVersion": 1,
+      "cover": "https://darkru2004.github.io/BAG1/lobo-77/cover.webp",
+      "spine": "https://darkru2004.github.io/BAG1/lobo-77/spine.webp",
+      "protocolVersion": 1,
+      "options": {
+        "quickEnd": {
+          "type": "boolean",
+          "default": false,
+          "label": "빠른 종료 (첫 실제 탈락 시)"
+        }
+      },
+      "relayId": "s2-lobo-77",
+      "s1FrozenRef": "f07157073b7d38f3bbbe1a806d3bb2f57a0bf24e",
+      "entry": "https://darkru2004.github.io/BAG1/lobo-77/index.html",
+      "bytes": 1238992,
+      "sha256": "2423117b7c40282a9826a09289e93a0e67b5728eef1c81a2d3e727f5516a938b"
     }
   ]
 }
