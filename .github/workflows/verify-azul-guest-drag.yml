@@ -1,0 +1,22 @@
+name: Verify Azul guest touch drag and drop
+on:
+  push:
+    branches: [verify-azul-guest-drag]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: darkru2004/BAG1
+          ref: 25e8943dcf01f8718469a5db49e8fe497317d672
+          path: bag-test
+      - run: node azul-drag-hash.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python azul-drag-live.py
