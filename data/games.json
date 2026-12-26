@@ -135,6 +135,40 @@
       "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
       "bytes": 2856979,
       "sha256": "8bd3614186bc9d9dda572eae2c6b5af051e726723c854f591b18875d44410ab3"
+    },
+    {
+      "id": "azul",
+      "nameKo": "아줄",
+      "nameEn": "Azul",
+      "version": "1.0.0",
+      "s1SourceVersion": "0.3.2",
+      "players": {
+        "min": 2,
+        "max": 4
+      },
+      "leaguePlayers": [
+        2,
+        3,
+        4
+      ],
+      "modes": [
+        "competitive",
+        "auto"
+      ],
+      "cover": "https://darkru2004.github.io/BAG1/azul/cover.webp",
+      "protocolVersion": 1,
+      "packaging": "single-html-merged",
+      "engines": [
+        "sdk/src/board-drag.js",
+        "sdk/src/number-motion.js",
+        "sdk/core/render-budget.js",
+        "sdk/src/fxscenes.js",
+        "sdk/src/fx.js"
+      ],
+      "notes": "BAS2 V1.6 postMessage contract (READY/START/RESULT/ACK). S1 art.cover is 1000x1400 portrait; replace with 1024x1024 box cover (860-900px height) before final library registration.",
+      "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
+      "bytes": 4170853,
+      "sha256": "bc80bb2a63adbeca91a07cb5cc81692b84200a92ca67e088bd6a29f35c5acdec"
     }
   ]
 }
