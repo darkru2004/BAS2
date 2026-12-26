@@ -24,11 +24,11 @@
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 2240947,
-      "sha256": "19aa4bd615df0546edeb54fb2a98f57a04a0b0ea1d56d72a2413c774a3f196a8",
+      "bytes": 2329683,
+      "sha256": "f3fdc85e6885f1549832b78327860e3ff1f69561e992f15151ad606b02f0cf98",
       "networkVersion": 1,
       "uiRevision": 3,
-      "spine": "data/spines/scout.webp"
+      "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.webp"
     },
     {
       "id": "for-sale",
@@ -53,11 +53,11 @@
       "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
-      "bytes": 2848132,
-      "sha256": "5bc91b0dd80bf2857186101e1efa173f5bd0dcdefcfcd467b57388e2093d30df",
+      "bytes": 2940342,
+      "sha256": "2fd61b87b1b27d24a76867188b8b0977e37b7c056adf48ec4ee882b9696e8911",
       "networkVersion": 1,
       "uiRevision": 3,
-      "spine": "data/spines/for-sale.webp"
+      "spine": "https://darkru2004.github.io/BAG1/for-sale/assets/spine.webp"
     },
     {
       "id": "century-spice-road",
@@ -82,11 +82,11 @@
       "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
-      "bytes": 2775357,
-      "sha256": "d8f810eb92c94d08a72447422a41e6c3cf3d0a1b01284e2ca703d064beed350c",
+      "bytes": 2872023,
+      "sha256": "24db4b5096d4aa8d0aa1ad98ac688593373f4e5a28040d4592255cdfae0836ad",
       "networkVersion": 1,
       "uiRevision": 3,
-      "spine": "data/spines/century-spice-road.webp"
+      "spine": "https://darkru2004.github.io/BAG1/century-spice-road/assets/spine.webp"
     },
     {
       "id": "jaipur",
@@ -109,10 +109,10 @@
       "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 2545888,
-      "sha256": "4ffefdbf4174007737628352646d29e9f78411cbeb45f56af569d4c569993fb9",
+      "bytes": 2639888,
+      "sha256": "4c5296bc161ec2376c9934b30d2a0fb76f750328bbdef96c821a13af854f8bc7",
       "uiRevision": 2,
-      "spine": "data/spines/jaipur.webp"
+      "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.webp"
     },
     {
       "id": "exploding-kittens",
@@ -136,9 +136,9 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
-      "bytes": 2860364,
-      "sha256": "165457d3d4dc197668e4bdc9a491a45dbe5a90a02a7217b61616015e0622f0a2",
-      "spine": "data/spines/exploding-kittens.webp",
+      "bytes": 2946564,
+      "sha256": "8f684a8c616e8e9878bc950581e01e759d822a44f9bac75493df9e256e35c4d2",
+      "spine": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/spine.webp",
       "uiRevision": 1,
       "onlineBots": true
     },
@@ -175,9 +175,9 @@
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 4194769,
-      "sha256": "4e80c0b35ba58c9dad25ce084d003174482e754f90928634719503f6e5ab5c8c",
-      "spine": "data/spines/azul.webp",
+      "bytes": 4298970,
+      "sha256": "bd6f2988d14c1cfcd5047576589d8f46833dfea843e8d59fe34062f59bfa04dc",
+      "spine": "https://darkru2004.github.io/BAG1/azul/spine.webp",
       "onlineBots": true,
       "uiRevision": 1
     },
@@ -205,9 +205,9 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
-      "bytes": 1819803,
-      "sha256": "9e11e4262de0a5376e4274caee4759d1527a95ff9cebc44d9280bdba6361e6e6",
-      "spine": "data/spines/cartographers.webp",
+      "bytes": 1907987,
+      "sha256": "82ee6be5b128c5ba3bdc1d7c15b37b0af9f22936f27870206374fdc9fccbf5e5",
+      "spine": "https://darkru2004.github.io/BAG1/cartographers/assets/spine.webp",
       "uiRevision": 1
     },
     {
@@ -233,9 +233,9 @@
       "networkVersion": 1,
       "orientation": "portrait",
       "entry": "https://darkru2004.github.io/BAG1/patchwork/index.html",
-      "bytes": 4140836,
-      "sha256": "cb0b7953d1f4bbe870012dbfd2d56b3a23f7e83f763ac2be5cbd108425d1f89a",
-      "spine": "data/spines/patchwork.webp",
+      "bytes": 4238816,
+      "sha256": "e5ad46776d00163ce8d13cce09f2d3c3520b47b8a407c57ecf1d35b1938c5639",
+      "spine": "https://darkru2004.github.io/BAG1/patchwork/assets/spine.webp",
       "uiRevision": 1
     },
     {
@@ -301,8 +301,8 @@
       "relayId": "s2-lobo-77",
       "s1FrozenRef": "f07157073b7d38f3bbbe1a806d3bb2f57a0bf24e",
       "entry": "https://darkru2004.github.io/BAG1/lobo-77/index.html",
-      "bytes": 1238992,
-      "sha256": "2423117b7c40282a9826a09289e93a0e67b5728eef1c81a2d3e727f5516a938b"
+      "bytes": 1212882,
+      "sha256": "6d1e0d0a30d5b39e6ba44b848709681c548ba87bd6d462e845d4c1348d1a9cca"
     }
   ]
 }

@@ -9,7 +9,6 @@ const files=[
  './src/style.css','./src/app.mjs','./src/pwa.mjs','./src/core.mjs',
  './src/storage.mjs','./src/connection.mjs','./src/network.mjs','./src/network-ui.mjs','./src/online-link.mjs',
  './data/characters.json','./data/games.json','./data/character-art/index.json',
- './data/spines/scout.webp','./data/spines/for-sale.webp','./data/spines/century-spice-road.webp','./data/spines/jaipur.webp','./data/spines/exploding-kittens.webp','./data/spines/azul.webp','./data/spines/cartographers.webp','./data/spines/patchwork.webp',
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'
 ];
 const portraitPath=new URL('./data/character-art/',scope).pathname;
