@@ -106,10 +106,19 @@ with sync_playwright() as pw:
     assert game_frame.locator('body').evaluate("()=>current.players[0].profile.name==='프로필 테스트' && current.players[0].profile.portrait.startsWith('data:image/')")
     assert game_frame.locator('body').evaluate("()=>current.players[1].character.portrait.startsWith('data:image/webp;base64,') && Object.keys(current.players[1].character.expressions).length===5")
     p.frame_locator('#game-frame iframe').get_by_role('button',name='Finish fixture').click()
+    p.locator('#game-status').get_by_text('저장 완료 · 결과 확인 후 나가기').wait_for()
+    p.wait_for_timeout(400)
+    assert p.locator('#game-overlay').is_visible()
+    assert p.evaluate("localStorage.getItem('fixture-ack')") is not None
+    dialogs=[]
+    on_dlg=lambda d:(dialogs.append(d.message),d.dismiss())
+    p.on('dialog',on_dlg)
+    p.locator('#game-close').click()
     p.locator('#game-overlay').wait_for(state='hidden')
+    p.remove_listener('dialog',on_dlg)
+    assert not dialogs, f'Unexpected confirm dialog after save: {dialogs}'
     p.get_by_role('link',name='기록').click();p.locator('.record-row').wait_for()
     assert p.locator('.record-row').count()==1
-    assert p.evaluate("localStorage.getItem('fixture-ack')") is not None
     p.reload();p.locator('.record-row').wait_for();assert p.locator('.record-row').count()==1
     p.get_by_role('link',name='리그').click();p.get_by_role('button',name='새 시즌').click();p.locator('#season-n').select_option('4');p.get_by_role('button',name='시즌 생성').click()
     p.get_by_text('정규리그 순위표').wait_for()
