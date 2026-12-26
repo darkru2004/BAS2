@@ -24,11 +24,12 @@
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 2329683,
-      "sha256": "f3fdc85e6885f1549832b78327860e3ff1f69561e992f15151ad606b02f0cf98",
+      "bytes": 2329705,
+      "sha256": "188f7ba5f109f718b267eee76025599846b06da853f494a9a9aea33e462d47af",
       "networkVersion": 1,
-      "uiRevision": 3,
-      "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.webp"
+      "uiRevision": 4,
+      "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.webp",
+      "onlineBots": true
     },
     {
       "id": "for-sale",
@@ -53,11 +54,12 @@
       "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
-      "bytes": 2943248,
-      "sha256": "9270eb4793a135141ae4c7623ad261fc551024c5a11da80683de2ac7fca362d2",
+      "bytes": 2943270,
+      "sha256": "b93f7312da82a4ac862f55caff9d6bb8fde00649ae076bc971a94a8f60beb121",
       "networkVersion": 1,
-      "uiRevision": 4,
-      "spine": "https://darkru2004.github.io/BAG1/for-sale/assets/spine.webp"
+      "uiRevision": 5,
+      "spine": "https://darkru2004.github.io/BAG1/for-sale/assets/spine.webp",
+      "onlineBots": true
     },
     {
       "id": "century-spice-road",
@@ -81,12 +83,13 @@
       ],
       "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.webp",
       "protocolVersion": 1,
-      "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
-      "bytes": 2872023,
-      "sha256": "24db4b5096d4aa8d0aa1ad98ac688593373f4e5a28040d4592255cdfae0836ad",
       "networkVersion": 1,
-      "uiRevision": 3,
-      "spine": "https://darkru2004.github.io/BAG1/century-spice-road/assets/spine.webp"
+      "uiRevision": 4,
+      "spine": "https://darkru2004.github.io/BAG1/century-spice-road/assets/spine.webp",
+      "onlineBots": true,
+      "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
+      "bytes": 2872045,
+      "sha256": "9d62d7381274065c347e4489be988b681c3a3937339f96373e12b778c9fe1781"
     },
     {
       "id": "jaipur",
@@ -205,10 +208,11 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
-      "bytes": 1907987,
-      "sha256": "82ee6be5b128c5ba3bdc1d7c15b37b0af9f22936f27870206374fdc9fccbf5e5",
+      "bytes": 1908009,
+      "sha256": "63e5f0eb83df88526f13caa532f173d2e7599ee535cb64334f1eabd1266a81ff",
       "spine": "https://darkru2004.github.io/BAG1/cartographers/assets/spine.webp",
-      "uiRevision": 1
+      "uiRevision": 1,
+      "onlineBots": true
     },
     {
       "id": "patchwork",
@@ -261,9 +265,10 @@
       "protocolVersion": 1,
       "spine": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/spine.webp",
       "entry": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/index.html",
-      "bytes": 8283091,
-      "sha256": "e5a389688cb8257576ab25a97d4bf3f54f9ada5ec6ba984b1485356c26503ab6",
-      "uiRevision": 1
+      "bytes": 8283113,
+      "sha256": "84a5bc3960810c745f0187a6ca189b42744ccd4f42cd90c0693587cf94f435fd",
+      "uiRevision": 1,
+      "onlineBots": true
     },
     {
       "id": "lobo-77",
@@ -301,8 +306,9 @@
       "relayId": "s2-lobo-77",
       "s1FrozenRef": "f07157073b7d38f3bbbe1a806d3bb2f57a0bf24e",
       "entry": "https://darkru2004.github.io/BAG1/lobo-77/index.html",
-      "bytes": 1212882,
-      "sha256": "6d1e0d0a30d5b39e6ba44b848709681c548ba87bd6d462e845d4c1348d1a9cca"
+      "bytes": 1212905,
+      "sha256": "6654c6289c43e2ede84635f83cfd2e74a855ab3eb5a64347276d2deeeadd2943",
+      "onlineBots": true
     }
   ]
 }
