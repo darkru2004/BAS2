@@ -175,11 +175,11 @@
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 4298970,
-      "sha256": "bd6f2988d14c1cfcd5047576589d8f46833dfea843e8d59fe34062f59bfa04dc",
+      "bytes": 4302161,
+      "sha256": "ab17b930b7004e49d28662e2bccb12d89860444432a20e909da65e053914f63f",
       "spine": "https://darkru2004.github.io/BAG1/azul/spine.webp",
       "onlineBots": true,
-      "uiRevision": 1
+      "uiRevision": 2
     },
     {
       "id": "cartographers",
@@ -233,10 +233,10 @@
       "networkVersion": 1,
       "orientation": "portrait",
       "entry": "https://darkru2004.github.io/BAG1/patchwork/index.html",
-      "bytes": 4238816,
-      "sha256": "e5ad46776d00163ce8d13cce09f2d3c3520b47b8a407c57ecf1d35b1938c5639",
+      "bytes": 4241807,
+      "sha256": "c437af5a6a51487774d6c104f24925fbf8d5502b28e15eea9b71607a3e6c9f85",
       "spine": "https://darkru2004.github.io/BAG1/patchwork/assets/spine.webp",
-      "uiRevision": 1
+      "uiRevision": 2
     },
     {
       "id": "ticket-to-ride-nordic",
