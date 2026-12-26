@@ -28,6 +28,7 @@ function imageDimensions(b){
  return [];
 }
 const [spineW,spineH]=imageDimensions(await readFile(spine));if(spineW!==256||spineH!==1024)throw Error('측면 아트는 정확히 256×1024px(1:4)이어야 합니다.');
+const [coverW,coverH]=imageDimensions(await readFile(cover));if(coverW!==1024||coverH!==1024)throw Error('정면 커버 아트는 정확히 1024×1024px이어야 합니다.');
 
 const index=await realpath(join(root,'index.html'));if(!index.startsWith(root+sep)||!(await stat(index)).isFile())throw Error('index.html이 없습니다.');
 const entry=catalogEntry({...meta,entry:new URL('index.html',base).href,cover:new URL(meta.cover,base).href,spine:new URL(meta.spine,base).href},'https://darkru2004.github.io/BAS2/');

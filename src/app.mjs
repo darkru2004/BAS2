@@ -101,7 +101,7 @@ function renderLibrary(){
 }
 async function loadArt(id){
  if(!artIndex.ids.includes(id))return null;
- if(!artPacks.has(id))artPacks.set(id,fetchJSON('data/character-art/'+id+'.json?v=__BAS2_BUILD__').then(p=>{
+ if(!artPacks.has(id))artPacks.set(id,fetchJSON('data/character-art/'+id+'.json').then(p=>{
    if(p?.id!==id||!p.images||!validImage(p.images.neutral))throw Error('Invalid character art');
    return Object.fromEntries(moods.filter(([m])=>validImage(p.images[m])).map(([m])=>[m,p.images[m]]));
  }).catch(()=>{artPacks.delete(id);return null;}));

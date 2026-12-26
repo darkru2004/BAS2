@@ -13,17 +13,24 @@ const files=[
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'
 ];
 const portraitPath=new URL('./data/character-art/',scope).pathname;
-const artCache=PREFIX+BUILD+'-art';
 const allowed=new Set(files.map(p=>new URL(p,scope).href));
 const home=new URL('./index.html',scope).href;
 const root=new URL('./',scope).href;
 const catalog=new URL('./data/games.json',scope).href;
+async function getArtCacheName(){
+ try{
+  const shellCache=await caches.open(CACHE);
+  const metadata=await shellCache.match(new URL('./data/character-art/index.json',scope).href);
+  const index=metadata?await metadata.json():null;
+  return PREFIX+'art-v'+(index?.version??1);
+ }catch{return PREFIX+'art-v1';}
+}
 
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE);const entries=await Promise.all(files.map(async p=>{const canonical=new URL(p,scope),fresh=new URL(canonical);fresh.searchParams.set('v',BUILD);const response=await fetch(new Request(fresh,{cache:'reload'}));if(!response.ok)throw Error('Offline shell fetch failed: '+canonical.pathname);return [canonical.href,response];}));await Promise.all(entries.map(([key,response])=>cache.put(key,response)));})());
 });
 self.addEventListener('activate',event=>{
- event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE&&name!==artCache)await caches.delete(name);await self.clients.claim();})());
+ event.waitUntil((async()=>{const artCache=await getArtCacheName();for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE&&name!==artCache)await caches.delete(name);await self.clients.claim();})());
 });
 self.addEventListener('message',event=>{
  if(event.data?.type==='BAS2_SKIP_WAITING')self.skipWaiting();
@@ -50,10 +57,11 @@ async function shell(request,url){
  }
  return (await cache.match(url.href))||fetch(request);
 }
-async function characterArt(request,url){
+ async function characterArt(request,url){
  const shellCache=await caches.open(CACHE);const metadata=await shellCache.match(new URL('./data/character-art/index.json',scope).href);
  const index=metadata?await metadata.json():null;const id=url.pathname.slice(portraitPath.length,-5);
  if(!index?.ids?.includes(id))return fetch(request);
+ const artCache=await getArtCacheName();
  const cache=await caches.open(artCache);
  const found=await cache.match(url.href);if(found)return found;
  const response=await fetch(request);if(response.ok)await cache.put(url.href,response.clone());
