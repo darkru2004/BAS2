@@ -25,8 +25,9 @@ def drag(q,fr,cdp,touch):
   fr.locator('.ba-drag-ghost').wait_for(timeout=2500)
   target=fr.locator('.az-me .az-line.az-valid').first
   if not target.count():target=fr.locator('.az-me .az-floor.az-valid').first
-  b=target.bounding_box();tx=b['x']+b['width']/2;ty=b['y']+b['height']/2+(26 if touch else 0)
-  assert 0<tx<390 and 0<ty<844,(b,tx,ty)
+  b=target.bounding_box();tx=b['x']+b['width']/2;cy=b['y']+b['height']/2
+  ty=min(842,cy+26) if touch and b['y']+26<842 else min(842,cy)
+  assert 0<tx<390 and 0<ty<844 and b['y']<844,(b,tx,ty)
   if touch:
    for i in range(1,8):ev('touchMove',x+12+(tx-x-12)*i/7,y+(ty-y)*i/7)
   else:q.mouse.move(tx,ty,steps=8)
