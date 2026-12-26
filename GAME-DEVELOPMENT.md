@@ -1,22 +1,28 @@
-# BA S2 — 독립 게임 개발 및 납품 표준 V2.5
+# BA S2 — 독립 게임 개발 및 납품 표준 V2.6
 
 개정일: 2026-12-27 · 신규/수정 게임 개발 담당용 단일 계약. 아카이브 내부 코드를 읽거나 S1 문서를 학습할 필요 없다.
 
 **최신 규격 원본:** [BAS2 main의 GAME-DEVELOPMENT.md](https://github.com/darkru2004/BAS2/blob/main/GAME-DEVELOPMENT.md). 작업 착수 시 현재 버전을 확인한다. Drive 사본이 오래되었거나 이전 ZIP/HANDOFF의 규격과 충돌하면 main이 우선한다. V1.x의 차콜/네이비 배경, 860~900px 높이 허용 범위, 임의 박스 폭·각도, 별도 책등 생성 규칙은 폐기되었다.
 
 ### 개발 참고 자료
-- 캐릭터 PNG 50종: [BAS2-CHARACTER-PNG-50.zip](https://drive.google.com/file/d/1_plJ9ErJXuXlDEIHiOnu6ziTYuxUo3gK/view?usp=drivesdk)
-- S1 선택 참고(읽기 전용): [S1 게임 원본 — S2 이전용](https://drive.google.com/drive/folders/1olitXuwf9SI8KwjQz0i3Ers7s8vLt_mX) · [S1-SHARED-REFERENCE.zip](https://drive.google.com/file/d/1ODsseQTH5KzYxBMZtoMrOOXVxE2dGPvW/view?usp=drivesdk) · [S1 아트 assets.json](https://drive.google.com/file/d/1bXKBQAIIBZILzPqecmskQ0MSoOL2IZ4k/view)
+- **필수 실제 캐릭터 PNG 50종:** [BAS2-CHARACTER-PNG-50.zip](https://drive.google.com/file/d/1_plJ9ErJXuXlDEIHiOnu6ziTYuxUo3gK/view?usp=drivesdk) (2026-12-27 확인: 9,245,373 bytes, 384×512 RGBA PNG 50장과 index.json, SHA-256 `e5b4d52c527acf0649e2a5a4ef64a51ff8a940000af047d077b6e2adb9f0dbcd`; 자료 갱신 시 최신 팩 우선). 작업 공간에 없으면 Drive에서 직접 내려받고 압축 해제한다. 링크 확인만으로 확보 완료가 아니다.
+- S1 이전 작업에서만 선택 참고(읽기 전용; 신규 게임은 이 자료 조사 불필요): [S1 게임 원본 — S2 이전용](https://drive.google.com/drive/folders/1olitXuwf9SI8KwjQz0i3Ers7s8vLt_mX) · [S1-SHARED-REFERENCE.zip](https://drive.google.com/file/d/1ODsseQTH5KzYxBMZtoMrOOXVxE2dGPvW/view?usp=drivesdk) · [S1 아트 assets.json](https://drive.google.com/file/d/1bXKBQAIIBZILzPqecmskQ0MSoOL2IZ4k/view)
 - 박스아트는 아래 고정 좌표 규격만 사용한다. 구 Drive `COVER-REFERENCE.png`는 폐기된 구도 예시이므로 새 박스 제작 레퍼런스로 사용하지 않는다.
 
 ## 0. 필수 체크리스트
 
-별도 감사 문서를 만들지 않고 결과는 `<gameId>-HANDOFF.md` 1개에 요약한다. 실패·미검증은 완료로 표시하지 않으며, N/A는 실제 미해당 사유를 적는다.
+별도 감사 문서를 만들지 않고 결과는 `<gameId>-HANDOFF.md` 1개에 요약한다. 과거 Gemini-MD 등 여러 게임의 누적 작업일지와 구버전 ZIP/HANDOFF에서 개발 규격을 가져오지 않는다. 현재 담당 게임의 자료와 최신 공식 MD만 참조한다. 실패·미검증은 완료로 표시하지 않으며, N/A는 실제 미해당 사유를 적는다.
+
+### 0단계 — 제작 가능성 판단 (사용자가 만들 수 있는지 물으면 먼저 답변)
+- [ ] 요청 게임의 범위와 이용 권한을 확인한다. 오리지널 게임은 자체 설계로 제작 가능하며, 기존 작품 관련 자료는 사용자가 제공했거나 이용 권한이 확보된 자료만 사용한다. 기존 게임/보호된 자산의 복제를 전제로 가능 판정하지 않는다.
+- [ ] 룰·진행 순서·승패/점수·예외·인원·모드·초기 세팅·구성품 전체 목록을 실제 자료로 확인했다. 카드/타일이 있다면 **종류·수량·각 카드/타일의 필요한 게임 데이터(숫자·효과·조건·비용·수량·기호 등)·공개/비공개 정보** 및 사용하기로 한 확장팩·옵션별 추가 데이터·규칙 차이를 확인한다. 확정되지 않은 항목을 추정으로 채우거나 없는 데이터를 확보했다고 주장하지 않는다.
+- [ ] 자료별 확보/설계 가능·미확보·접근 불가를 구분하고 출처 또는 확보 근거, 누락 항목, 기본/확장 범위를 사용자에게 짧게 보고한다. **답변 첫줄은 제작 가능 / 조건부 가능 / 불가** 중 하나로 분명하게 말한다. 조건부는 필요한 자료나 축소/대체 가능한 원본 독립 디자인을 명시하고, 권한 있는 자료가 부족한 보호 대상의 재현은 하지 않는다. 규칙 개요만 아는 것으로 완전 제작 가능이라 판정하지 않는다.
+- [ ] 사용자가 범위를 확정한 후 1단계로 진행한다. 단순 가능성 문의에는 아트 생성·코드 작업·S1 전수 조사·납품 작업을 시작하지 않는다. 확인 결과는 채팅에 간단히 전달하고 별도 진단 문서는 작성하지 않는다.
 
 ### 1단계 — 준비·범위
 - [ ] BAS2 main 최신 MD 버전 확인. 구버전 문서·ZIP 내부 옛 규격으로 작업하지 않는다.
 - [ ] 규칙·예외·지원 인원(`players`, `supportedPlayers`, `leaguePlayers`)·모드(`modes`) 확정. 다인 게임은 온라인(`multiplayer`, `networkVersion: 1`)과 3인+ 혼합 온라인(`onlineBots: true`)을 초기 범위에 포함.
-- [ ] BAS2 캐릭터 PNG 50종 확보. S1 자산은 필요한 규칙·AI 튜닝·아트만 선택 활용(코드 원형 유지·대조 의무 없음).
+- [ ] 위 공식 Drive ZIP을 실제 작업 공간에 다운로드/압축 해제하여 50장 RGBA PNG와 index.json이 정상 열리는 것을 확인했다. 각 파일 치수·ID 일치 및 극단 프레이밍 사례를 확인할 수 있도록 실파일을 준비했다. 링크만 읽었거나 작업방에 미첨부라는 이유로 건너뛰면 실패다. 연결/권한 문제로 다운로드에 실패하면 실제 오류 및 확인한 링크를 사용자에게 알리고 시안 착수 전 중단하여 파일 제공을 요청한다. **fallback만으로 시안 제작하거나 검수 완료 처리 금지.** S1 자료는 S1 기반 작업에서 필요한 규칙·AI 튜닝·권한 있는 아트만 선택 활용한다(원본 유지·대조 의무 없음).
 
 ### 2단계 — 3종 UI 시안 동시 확정
 - [ ] 모바일 세로(390×844), 태블릿 세로(750×1200), 태블릿 가로(1200×750) 3종 독립 레이아웃 확정. 실제 캐릭터 PNG·인간 프로필·보드·손패·버튼을 최대 인원 기준으로 배치. 모바일 단순 확대 금지.
@@ -194,7 +200,7 @@ CODE ZERO는 제작 방식 규정이며, **최소 시각·플레이 품질 기�
 - 성향(`aggression`, `risk`, `patience`, `bluff`): 각 0~10. 인간 집중 공격·리그 고의 편들기 금지.
 - 공통 대사 이벤트: `start`/`good`/`bad`/`block`/`overtaken`/`assist`/`win`/`lose`/`draw`.
 - 5표정(`neutral`/`happy`/`thinking`/`surprised`/`defeated`) 누락 시 `portrait` → 내부 기본 이미지 순 대체.
-- 50종 PNG 호환성은 자동 크기/프레이밍 점검 + 얼굴 위치가 극단적인 대표 이미지 육안 확인으로 갈음한다. *(기등록 게임의 AI 난이도 일괄 재조정은 현재 보류.)*
+- 50종 PNG 호환성은 **실제 다운로드한 50장**을 모든 슬롯에 적용하여 자동 크기/프레이밍 점검 + 얼굴 위치가 극단적인 대표 이미지 육안 확인으로 갈음한다. 미첨부/파일 미확보/가짜 이미지로 대신하거나 실검수 생략 금지. fallback은 실제 경기에서 전송 이미지 누락·로드 오류가 발생할 때만 쓰는 보조 처리이며, 개발 자료 확보·실검수의 대체 수단이 아니다. 50종을 각 게임에 중복 동봉할 필요는 없으며 독립 실행용 필요한 기본 이미지만 포함한다. *(기등록 게임의 AI 난이도 일괄 재조정은 현재 보류.)*
 
 ---
 

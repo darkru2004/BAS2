@@ -1,4 +1,4 @@
-# BA S2 — 플랫폼 및 운영 설계 V2.5
+# BA S2 — 플랫폼 및 운영 설계 V2.6
 
 개정일: 2026-12-27 · 최상위 원칙은 [AGENTS.md](AGENTS.md), 게임 계약은 [GAME-DEVELOPMENT.md](GAME-DEVELOPMENT.md) 참조.
 
@@ -21,7 +21,7 @@
 - **납품·보관:** [Board Archive 신규 게임 제출](https://drive.google.com/drive/folders/1_b0-JmrlCTQNdtR5zo4LMoLlNtTRjoWy)의 게임별 기존 폴더 `최신 제출본/`에 실행 자료 전체 ZIP 및 동일 게임별 HANDOFF.md를 함께 보관한다. 최종 납품은 사용자 완료 선언 후 진행하며, 등록 후 패치가 발생하면 실제 배포본의 버전/`uiRevision`·내용과 일치하는 최신 자료로 갱신한다. 기존 제출 자료는 보존한다. 개인 데이터 Drive 자동 백업과 별개의 업무다.
 
 ## 3. 캐릭터 및 내 프로필
-- **운영 캐릭터 50명:** S1 고유 ID·이름·성격·말투·기본 관계를 계승하되 S1 은퇴자는 제외한다. 개발 배포팩은 [BAS2-CHARACTER-PNG-50.zip](https://drive.google.com/file/d/1_plJ9ErJXuXlDEIHiOnu6ziTYuxUo3gK/view?usp=drivesdk). 플랫폼 배포 자산(`data/character-art/`)으로만 관리하며 개인 백업에 포함하지 않는다.
+- **운영 캐릭터 50명:** S1 고유 ID·이름·성격·말투·기본 관계를 계승하되 S1 은퇴자는 제외한다. 개발 배포팩은 [BAS2-CHARACTER-PNG-50.zip](https://drive.google.com/file/d/1_plJ9ErJXuXlDEIHiOnu6ziTYuxUo3gK/view?usp=drivesdk). 공식 Drive ZIP은 개발자가 직접 내려받아 최초 3종 시안과 50종 실검수에 사용한다(로컬 미첨부 ≠ 자료 없음). 게임 완성 조건을 충족하지 못한 fallback 전용 검수는 불합격. 플랫폼 배포 자산(`data/character-art/`)으로만 관리하며 개인 백업에 포함하지 않는다.
 - **내 프로필:** 아카이브 설정에서 닉네임(최대 16자)·초상화 등록/변경/삭제. AI ID/능력치 없음. 미등록 시 이니셜 대체. 기기 로컬 데이터 및 백업에 포함.
 - **능력치·성향:** `skill` 1~10, `aggression`/`risk`/`patience`/`bluff` 각 0~10. 인간 집중 공격 및 리그 고의 편들기 금지.
 - **공통 대사 이벤트:** `start`/`good`/`bad`/`block`/`overtaken`/`assist`/`win`/`lose`/`draw`. 경기 생성 시 스냅샷 전달(실시간 LLM 호출 없음).
@@ -32,7 +32,7 @@
 - **승점·타이브레이크:** N명 중 r위 = `N-r`점(동률 평균). 정규 동점은 승리 수·상대 성적·2위 수·시드 순. 플레이오프 동점은 승리 수·정규 순위 순.
 - **실제 엔진 기반 `auto`:** AI 전용 경기는 가짜 승률 계산 없이 각 게임 엔진의 `auto` 모드로 실행 후 `RESULT` → `ACK`를 거쳐 IndexedDB(`board-archive-s2`)에 1회만 저장한다.
 - **백업:** 수동 JSON 내보내기/가져오기 지원(중복 제거, 충돌 기록 거부, 내 프로필 사진 포함, 배포 아트 제외). *(Google Drive 자동 백업은 별도 트랙으로 진행.)*
-- **S1 기록 분리:** S1 전적은 별도 역사 기록으로 보존하며 S2 기록과 무조건 합산하지 않는다.
+- **S1 기록 분리:** S1 전적은 별도 역사 기록으로 보존하며 S2 기록과 무조건 합산하지 않는다. S1 저장소 동결은 해당 원본 저장소에만 적용되며 S2 이식본/동일 게임 ID를 수정 금지하는 동결 목록은 운영하지 않는다. 공통 누적 개발 일지는 사용하지 않고 최신 정책 MD와 해당 게임 HANDOFF만 유지한다.
 
 ## 5. 멀티플레이 (S2 공용 로비)
 - Cloudflare Workers 중계 서버의 V1 API를 `s2-<gameId>` 네임스페이스로 분리 사용한다. S1 서버 코드 수정 금지.
@@ -53,8 +53,8 @@
 | 단계 | 목표 | 상태 |
 |---|---|---|
 | Phase 1 | 아키텍처 확립 및 기준 10게임 등록 | 완료 (`scout`, `for-sale`, `century-spice-road`, `jaipur`, `exploding-kittens`, `azul`, `cartographers`, `patchwork`, `ticket-to-ride-nordic`, `lobo-77`) |
-| Phase 1.5 | 온라인 정상화, 8/8 혼합 온라인 활성화, 아줄·패치워크·카르토그래퍼스·포세일 UI/옵션 보정, 측면 책등 `BAG1` 통합, 캐릭터 아트 캐시 분리, 3단계 자동검증, MD V2.5 확정 | **코드 최적화 완료 · 최종 플레이 검수 대기** (신규 활성화 6게임 실제 기기 `2H+AI` 완주 확인 후 최종 종료) |
-| Phase 2 | 누적 20게임 — V2.5 표준으로 신규 게임 확장 | 예정 |
+| Phase 1.5 | 온라인 정상화, 8/8 혼합 온라인 활성화, 아줄·패치워크·카르토그래퍼스·포세일 UI/옵션 보정, 측면 책등 `BAG1` 통합, 캐릭터 아트 캐시 분리, 3단계 자동검증, MD V2.6 확정 | **코드 최적화 완료 · 최종 플레이 검수 대기** (신규 활성화 6게임 실제 기기 `2H+AI` 완주 확인 후 최종 종료) |
+| Phase 2 | 누적 20게임 — V2.6 표준으로 신규 게임 확장 | 예정 |
 | Phase 3 | 누적 30게임 — 장르 다양화 및 리그 고도화 | 예정 |
 | Phase 4 | 누적 50게임 — 장기 운영 체계 확립 (`BAG2` 등 용량 분할 포함) | 예정 |
 
