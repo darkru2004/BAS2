@@ -178,7 +178,8 @@
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
       "bytes": 4181211,
       "sha256": "78ec5af8b823243d8612a9b9b476bf12b6098f37390f952af5ebc1bcb28d5359",
-      "spine": "data/spines/azul.webp"
+      "spine": "data/spines/azul.webp",
+      "onlineBots": true
     },
     {
       "id": "cartographers",

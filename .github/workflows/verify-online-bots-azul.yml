@@ -1,0 +1,23 @@
+name: Verify mixed online Azul
+on:
+  push:
+    branches: [verify-online-bots-azul]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: darkru2004/BAG1
+          ref: 1c573144b743cfa0f59c97e22a09ba00537b905f
+          path: bag-test
+      - run: node azul-bot-hash.mjs
+      - run: node --test tests/core.test.mjs tests/network.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python azul-bot-live.py
