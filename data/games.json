@@ -198,6 +198,32 @@
       "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
       "bytes": 1814971,
       "sha256": "ac004979a4a0de8159c01f839f75c9a5b28d66959d8d6e86f5c5f055e2a271de"
+    },
+    {
+      "id": "patchwork",
+      "nameKo": "패치워크",
+      "nameEn": "Patchwork",
+      "version": "1.0.0-s2",
+      "players": {
+        "min": 2,
+        "max": 2
+      },
+      "leaguePlayers": [
+        2
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "cover": "https://darkru2004.github.io/BAG1/patchwork/assets/cover.webp",
+      "bgm": "assets/bgm.mp3",
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "orientation": "portrait",
+      "entry": "https://darkru2004.github.io/BAG1/patchwork/index.html",
+      "bytes": 4140710,
+      "sha256": "1229e35e30c2f6ae9c049f3376bac621fa8424cdb7aad16ae214bd872a2c71e7"
     }
   ]
 }
