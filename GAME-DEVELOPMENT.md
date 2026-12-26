@@ -1,4 +1,4 @@
-# BA S2 — 독립 게임 개발 및 납품 표준 V2.3
+# BA S2 — 독립 게임 개발 및 납품 표준 V2.4
 
 개정일: 2026-12-27 · 신규/수정 게임 개발 담당용 단일 계약. 아카이브 내부 코드를 읽거나 S1 문서를 학습할 필요 없다.
 
@@ -41,7 +41,8 @@
 - [ ] 실기기 미검증 항목이나 제한 사항을 정직하게 `HANDOFF.md`에 기록하고 사용자 완료 선언 대기.
 
 ### 7단계 — 사용자 완료 선언 후 납품
-- [ ] 최종 ZIP(최상위 `index.html`, `game.json`, `<gameId>-HANDOFF.md`, `cover`, `spine`, 실행 자산 포함)과 동일 `HANDOFF.md`를 Drive S2 완성 게임 폴더에 업로드하고 사용자에게 ZIP 전달.
+- [ ] 사용자 완료 선언 후 최종 ZIP(최상위 `index.html`, `game.json`, `<gameId>-HANDOFF.md`, `cover`, `spine`, BGM 및 실행 자산 전체)과 ZIP 내부와 동일한 별도 `<gameId>-HANDOFF.md` 1개를 [Board Archive 신규 게임 제출](https://drive.google.com/drive/folders/1_b0-JmrlCTQNdtR5zo4LMoLlNtTRjoWy)의 해당 게임 폴더 `최신 제출본/`에 업로드한다. 이미 존재하는 게임 폴더를 사용하며, 신규 게임에만 게임 폴더를 생성한다.
+- [ ] ZIP과 MD의 버전/`uiRevision` 일치·Drive 업로드 성공을 확인하고 ZIP 다운로드를 사용자에게 전달한 뒤 마무리한다. 파일명에 버전 및 `uiRevision`을 명시한다. 이후 등록된 게임이 개선되면 최신 배포본 기준으로 동일 위치의 자료·MD를 갱신하며 이전 제출 자료는 이력으로 보존한다. 현재 배포본 백업은 새 기준으로 재검수 완료했다고 주장하지 않는다.
 
 ---
 

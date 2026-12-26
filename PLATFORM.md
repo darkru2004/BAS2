@@ -1,4 +1,4 @@
-# BA S2 — 플랫폼 및 운영 설계 V2.3
+# BA S2 — 플랫폼 및 운영 설계 V2.4
 
 개정일: 2026-12-27 · 최상위 원칙은 [AGENTS.md](AGENTS.md), 게임 계약은 [GAME-DEVELOPMENT.md](GAME-DEVELOPMENT.md) 참조.
 
@@ -17,7 +17,8 @@
   - 쉘/앱 코드는 배포 커밋 버전으로 캐시 갱신(구버전 실행 방지).
   - **캐릭터 아트(50종, ~13MB)는 `data/character-art/index.json`의 `version` 기반 별도 캐시(`bas2-shell-art-v<N>`)로 분리**한다. 앱 배포마다 50종 이미지를 재다운로드하지 않고 아트 버전이 바뀔 때만 갱신한다.
 - **등록 파이프라인:** `node tools/register-game.mjs <게임폴더> <공개HTTPS폴더URL>`가 `game.json` 계약, `cover`(1024×1024), `spine`(256×1024), 상대 경로, 개발용 폴더(`.git`/`node_modules`) 제외, 850MB 한도, `bytes`/`sha256`을 자동 검증 후 `data/games.json`을 갱신한다. V2.2 PNG 전환 시 투명 배경·고정 투영 외곽·좌측면 원본 일치 자동검사를 추가한다(현재 해상도 검사만으로는 부족).
-- **배포 순서:** `BAG1` 변경 → `Deploy BAG1` 완료(CI `smoke.py` 포함) → `BAS2/data/games.json` 갱신 및 `BAS2` 배포.
+- **배포 순서:** `BAG1` 변경 → `Deploy BAG1` 완료(CI `smoke.py` 포함) → `BAS2/data/games.json` 갱신 및 `BAS2` 배포。
+- **납품·보관:** [Board Archive 신규 게임 제출](https://drive.google.com/drive/folders/1_b0-JmrlCTQNdtR5zo4LMoLlNtTRjoWy)의 게임별 기존 폴더 `최신 제출본/`에 실행 자료 전체 ZIP 및 동일 게임별 HANDOFF.md를 함께 보관한다. 최종 납품은 사용자 완료 선언 후 진행하며, 등록 후 패치가 발생하면 실제 배포본의 버전/`uiRevision`·내용과 일치하는 최신 자료로 갱신한다. 기존 제출 자료는 보존한다. 개인 데이터 Drive 자동 백업과 별개의 업무다.
 
 ## 3. 캐릭터 및 내 프로필
 - **운영 캐릭터 50명:** S1 고유 ID·이름·성격·말투·기본 관계를 계승하되 S1 은퇴자는 제외한다. 개발 배포팩은 [BAS2-CHARACTER-PNG-50.zip](https://drive.google.com/file/d/1_plJ9ErJXuXlDEIHiOnu6ziTYuxUo3gK/view?usp=drivesdk). 플랫폼 배포 자산(`data/character-art/`)으로만 관리하며 개인 백업에 포함하지 않는다.
@@ -52,8 +53,8 @@
 | 단계 | 목표 | 상태 |
 |---|---|---|
 | Phase 1 | 아키텍처 확립 및 기준 10게임 등록 | 완료 (`scout`, `for-sale`, `century-spice-road`, `jaipur`, `exploding-kittens`, `azul`, `cartographers`, `patchwork`, `ticket-to-ride-nordic`, `lobo-77`) |
-| Phase 1.5 | 온라인 정상화, 8/8 혼합 온라인 활성화, 아줄·패치워크·카르토그래퍼스·포세일 UI/옵션 보정, 측면 책등 `BAG1` 통합, 캐릭터 아트 캐시 분리, 3단계 자동검증, MD V2.3 확정 | **코드 최적화 완료 · 최종 플레이 검수 대기** (신규 활성화 6게임 실제 기기 `2H+AI` 완주 확인 후 최종 종료) |
-| Phase 2 | 누적 20게임 — V2.3 표준으로 신규 게임 확장 | 예정 |
+| Phase 1.5 | 온라인 정상화, 8/8 혼합 온라인 활성화, 아줄·패치워크·카르토그래퍼스·포세일 UI/옵션 보정, 측면 책등 `BAG1` 통합, 캐릭터 아트 캐시 분리, 3단계 자동검증, MD V2.4 확정 | **코드 최적화 완료 · 최종 플레이 검수 대기** (신규 활성화 6게임 실제 기기 `2H+AI` 완주 확인 후 최종 종료) |
+| Phase 2 | 누적 20게임 — V2.4 표준으로 신규 게임 확장 | 예정 |
 | Phase 3 | 누적 30게임 — 장르 다양화 및 리그 고도화 | 예정 |
 | Phase 4 | 누적 50게임 — 장기 운영 체계 확립 (`BAG2` 등 용량 분할 포함) | 예정 |
 
