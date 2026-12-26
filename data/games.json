@@ -237,7 +237,7 @@
       "id": "ticket-to-ride-nordic",
       "nameKo": "티켓 투 라이드: 북유럽",
       "nameEn": "Ticket to Ride: Nordic Countries",
-      "version": "0.10.24-s2",
+      "version": "0.10.25-s2",
       "players": {
         "min": 2,
         "max": 3
@@ -256,8 +256,8 @@
       "protocolVersion": 1,
       "spine": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/spine.webp",
       "entry": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/index.html",
-      "bytes": 8280680,
-      "sha256": "7f862977be501811a1163efa674dbf41cc447dbfc16e1d66708d575d5e30d219"
+      "bytes": 8282097,
+      "sha256": "865b085ad6efcb3cf8a60a0d1dc6c99e3bd76ca89d07d3a3a00aaf1e0d73a639"
     }
   ]
 }
