@@ -24,11 +24,11 @@
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 2180415,
-      "sha256": "c8e92c400caa9777c9bc4e6bda599fa78cb388a5cc9fbf4bfb6c14d5473578ba",
+      "bytes": 2184626,
+      "sha256": "be246fb5ab50eceecdc5a647a2c53966bfc8a29752ebc63c43fe57ada4596deb",
       "coverScale": 1.2,
       "networkVersion": 1,
-      "uiRevision": 1,
+      "uiRevision": 2,
       "spine": "data/spines/scout.webp"
     },
     {
@@ -54,10 +54,10 @@
       "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
-      "bytes": 2842304,
-      "sha256": "96e421eea28f1b1d01df3fc4ee5e6f57575f96f61d62a9af76182343b7436592",
+      "bytes": 2847303,
+      "sha256": "c869b5a23b49121eab553c1fb07dfb7c5457f5c85a7a48e4e42c0a00a3daad7b",
       "networkVersion": 1,
-      "uiRevision": 1,
+      "uiRevision": 2,
       "spine": "data/spines/for-sale.webp"
     },
     {
@@ -83,10 +83,10 @@
       "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
-      "bytes": 2740706,
-      "sha256": "280fde3ab8128e3d7d0e19aed12127efbfc467f5ed741778256f18627b24f49f",
+      "bytes": 2745814,
+      "sha256": "28c5d51568f5a34229618d11babae59b005d150f8ca6fec3e900a8ab97c9413c",
       "networkVersion": 1,
-      "uiRevision": 1,
+      "uiRevision": 2,
       "spine": "data/spines/century-spice-road.webp"
     },
     {
@@ -110,9 +110,9 @@
       "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.webp",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 2541142,
-      "sha256": "9afb633a2acc185ec706ea19541ffc25655558cf136094962dbca062f556088c",
-      "uiRevision": 1,
+      "bytes": 2545888,
+      "sha256": "4ffefdbf4174007737628352646d29e9f78411cbeb45f56af569d4c569993fb9",
+      "uiRevision": 2,
       "spine": "data/spines/jaipur.webp"
     },
     {
@@ -137,9 +137,10 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
-      "bytes": 2856979,
-      "sha256": "8bd3614186bc9d9dda572eae2c6b5af051e726723c854f591b18875d44410ab3",
-      "spine": "data/spines/exploding-kittens.webp"
+      "bytes": 2860167,
+      "sha256": "495db5c5d0cb91f7d88f7dad9f0d0b55e24a9e4b655c2d1368ddb0cb531473c2",
+      "spine": "data/spines/exploding-kittens.webp",
+      "uiRevision": 1
     },
     {
       "id": "azul",
