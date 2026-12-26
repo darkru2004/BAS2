@@ -10,7 +10,7 @@ const safeColor=x=>/^#[a-f0-9]{6}$/i.test(x||'')?x:'#69594b';
 const titles={library:'라이브러리',characters:'캐릭터',league:'리그',records:'기록'};
 const moods=[['neutral','기본'],['happy','기쁨'],['thinking','고민'],['surprised','놀람'],['defeated','패배']];
 let artIndex={ids:[],framing:{}},artPacks=new Map(),artObserver;
-let state=initialState(),characters=[],games=[],catalogError='',characterError='',storageError='',tab='library',libQuery='',libFilter='all',libSort='title',charQuery='',charSort='default',recordFilter='personal',seasonId=null,activeController=null,autoController=null,toastTimer;
+let state=initialState(),characters=[],games=[],catalogError='',characterError='',storageError='',tab='library',libQuery='',libFilter='all',libSort='title',libPlayers='all',charQuery='',charSort='default',recordFilter='personal',seasonId=null,activeController=null,autoController=null,toastTimer;
 const myProfile=()=>normalizeProfile(state.settings.profile);
 const humanPlayer=()=>({id:HUMAN,profile:myProfile()});
 const label=(s,id)=>id===HUMAN?(s.humanName||myProfile().name):originalLabel(s,id);
@@ -34,7 +34,7 @@ function render(keepFocus=false){const old=keepFocus?document.activeElement?.id:
  if(storageError)main.insertAdjacentHTML('afterbegin','<p class="panel form-error">'+esc(storageError)+'</p>');
  if(old&&document.getElementById(old)){const input=document.getElementById(old);input.focus();try{if(pos!==null)input.setSelectionRange(pos,pos);}catch{}}
 }
-function nav(){const h=location.hash.slice(1);tab=titles[h]?h:'library';cancelModal();render();window.scrollTo(0,0);}
+function nav(){const h=location.hash.slice(1);tab=titles[h]?h:'library';closeLibraryPicker();cancelModal();render();window.scrollTo(0,0);}
 async function fetchJSON(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('파일을 읽을 수 없습니다: '+url);return r.json();}
 async function init(){
  try{state=await readState();}catch(e){storageError='기기 저장소 연결 실패. 저장과 경기 실행을 제한합니다. '+e.message;}
@@ -45,18 +45,57 @@ async function init(){
  nav();
  const invitation=readInvite(location.href);if(invitation){const u=new URL(location.href);u.searchParams.delete('online');u.searchParams.delete('game');history.replaceState(null,'',u.href);const g=invitation.id===probe.id?probe:gameOf(invitation.id);if(g&&networkCounts(g).length)showNetwork(g,invitation.code);else toast('해당 온라인 게임을 찾을 수 없습니다.');}
 }
+// The spine is its own narrow side panel, not a stretched or cropped front cover.
+const spinePalette=['#423c6b','#254553','#653c36','#3c583e','#694b28','#424b66','#733c46','#385456','#64583c','#3c3b48','#55436b','#41523e'];
+function spineTone(g){let n=0;for(const x of g.id)n=(Math.imul(n,31)+x.charCodeAt(0))>>>0;return /^#[0-9a-f]{6}$/i.test(g.spineColor||'')?g.spineColor:spinePalette[n%spinePalette.length];}
+function spineLabel(g){return '<span class="spine-title">'+esc(g.nameKo)+'</span>';}
+function coverImage(g){return '<img loading="lazy" decoding="async" style="transform:scale('+Math.max(1,Math.min(1.4,Number(g.coverScale)||1))+')" src="'+esc(g.cover)+'" alt="'+esc(g.nameKo)+' 게임 박스"><span hidden class="cover-fallback">'+esc(g.nameKo)+'</span>';}
+function mountCoverImages(root){root.querySelectorAll('.cover-image img').forEach(img=>{const failed=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();});}
+const libraryPicker=$('#library-picker'),libraryPickerBody=$('#library-picker-body');
+let pickedSource=null,pickedId=null,pickerDirty=false;
+function closeLibraryPicker(){if(libraryPicker.open)libraryPicker.close();}
+libraryPicker.addEventListener('close',()=>{
+ pickedSource?.classList.remove('is-pulled');
+ const id=pickedId,dirty=pickerDirty; pickedSource=null;pickedId=null;pickerDirty=false;
+ if(dirty&&tab==='library'){render();if(!modal.open)main.querySelector('[data-game="'+id+'"]')?.focus({preventScroll:true});}
+});
+libraryPicker.addEventListener('click',e=>{if(e.target===libraryPicker||e.target===libraryPickerBody)closeLibraryPicker();});
+function openLibraryPicker(g,source){
+ if(!g||!source||libraryPicker.open)return;
+ const rect=source.getBoundingClientRect(),isSpine=source.classList.contains('library-spine');
+ const hidden=state.settings.hidden.includes(g.id),fav=state.settings.favorites.includes(g.id);
+ const counts=g.supportedPlayers,people=counts.length===1?counts[0]+'인':counts[0]+'–'+counts.at(-1)+'인';
+ pickedSource=source;pickedId=g.id;pickerDirty=false;
+ libraryPickerBody.innerHTML='<div class="library-choice" role="document"><div class="library-pull-art"><div class="library-pull-box" style="--spine-color:'+spineTone(g)+'"><div class="library-pull-front cover-image">'+coverImage(g)+'</div><div class="library-pull-side" aria-hidden="true">'+spineLabel(g)+'</div></div></div><section class="library-choice-panel"><button type="button" class="library-choice-close bare" data-picker-close aria-label="닫기">×</button><div class="library-choice-info"><h2 id="library-picked-title">'+esc(g.nameKo)+'</h2><p class="muted">'+esc(people)+(g.nameEn?' · '+esc(g.nameEn):'')+'</p></div><button class="primary library-play" id="library-play" type="button">▶ 게임 시작</button><div class="library-choice-actions"><button data-picker-fav data-fav="'+esc(g.id)+'" aria-pressed="'+fav+'">'+(fav?'★ 즐겨찾기':'☆ 즐겨찾기')+'</button><button data-picker-direct>독립 실행</button><button data-picker-hide>'+ (hidden?'다시 표시':'숨기기')+'</button></div></section></div>';
+ libraryPicker.showModal();source.classList.add('is-pulled');mountCoverImages(libraryPickerBody);
+ const box=libraryPickerBody.querySelector('.library-pull-box'),target=box.getBoundingClientRect();
+ if(box.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const dx=rect.left+rect.width/2-target.left-target.width/2,dy=rect.top+rect.height/2-target.top-target.height/2;
+  const scale=Math.max(.25,Math.min(1,rect.height/target.height));
+  box.animate([{transform:'translate3d('+dx+'px,'+dy+'px,0) scale('+scale+') rotateY('+(isSpine?90:0)+'deg)'},{transform:'translate3d('+dx*.28+'px,'+dy*.28+'px,30px) scale(.91) rotateY('+(isSpine?38:0)+'deg)',offset:.58},{transform:'translate3d(0,0,0) scale(1) rotateY(0deg)'}],{duration:420,easing:'cubic-bezier(.18,.7,.22,1)'});
+ }
+ libraryPickerBody.querySelector('[data-picker-close]').onclick=closeLibraryPicker;
+ $('#library-play').onclick=()=>{closeLibraryPicker();openGame(g);};
+ libraryPickerBody.querySelector('[data-picker-direct]').onclick=()=>{if(navigator.onLine===false){toast('게임은 인터넷 연결 후 실행할 수 있습니다.');return;}window.open(gameFrameURL(g.entry,g.uiRevision),'_blank','noopener');};
+ libraryPickerBody.querySelector('[data-picker-fav]').onclick=async e=>{const b=e.currentTarget;try{await update(s=>{const set=new Set(s.settings.favorites);set.has(g.id)?set.delete(g.id):set.add(g.id);s.settings.favorites=[...set];});pickerDirty=true;const selected=state.settings.favorites.includes(g.id);b.setAttribute('aria-pressed',String(selected));b.textContent=selected?'★ 즐겨찾기':'☆ 즐겨찾기';if(!libraryPicker.open){pickerDirty=false;render();}}catch(e){toast(e.message);}};
+ libraryPickerBody.querySelector('[data-picker-hide]').onclick=async()=>{try{await update(s=>{const set=new Set(s.settings.hidden);set.has(g.id)?set.delete(g.id):set.add(g.id);s.settings.hidden=[...set];});pickerDirty=true;if(libraryPicker.open)closeLibraryPicker();else{pickerDirty=false;render();}}catch(e){toast(e.message);}};
+}
 function renderLibrary(){
  const hidden=new Set(state.settings.hidden),fav=new Set(state.settings.favorites),q=libQuery.trim().toLowerCase();
- let list=games.filter(g=>(libFilter==='hidden'?hidden.has(g.id):!hidden.has(g.id))&&(libFilter!=='favorites'||fav.has(g.id))&&(libFilter!=='recent'||state.settings.recent[g.id])&&(!q||(g.nameKo+' '+g.nameEn+' '+g.id).toLowerCase().includes(q)));
+ let list=games.filter(g=>(libFilter==='hidden'?hidden.has(g.id):!hidden.has(g.id))&&(libFilter!=='favorites'||fav.has(g.id))&&(libFilter!=='recent'||state.settings.recent[g.id])&&(libPlayers==='all'||g.supportedPlayers.includes(Number(libPlayers)))&&(!q||(g.nameKo+' '+g.nameEn+' '+g.id).toLowerCase().includes(q)));
  if(libSort==='recent'||libFilter==='recent')list.sort((a,b)=>(state.settings.recent[b.id]||'').localeCompare(state.settings.recent[a.id]||'')||a.nameKo.localeCompare(b.nameKo,'ko'));else if(libSort==='name')list.sort((a,b)=>a.nameKo.localeCompare(b.nameKo,'ko'));
  const filterHtml=[['all','전체'],['favorites','즐겨찾기'],['recent','최근 플레이'],['hidden','숨김']].map(([v,t])=>'<button class="filter '+(libFilter===v?'selected':'')+'" data-filter="'+v+'">'+t+'</button>').join('');
- main.innerHTML=page('라이브러리',games.filter(g=>!hidden.has(g.id)).length+'개 게임')+'<div class="search"><input id="game-search" type="search" aria-label="게임 검색" placeholder="게임 검색" value="'+esc(libQuery)+'"></div><div class="toolbar"><div class="filters">'+filterHtml+'</div>'+selection('game-sort',[['title','등록 순'],['name','이름 순'],['recent','최근 실행']],libSort)+'</div>'+
- (catalogError?empty('목록을 읽을 수 없습니다',catalogError,btn('새로고침','id="reload"')):list.length?'<section class="game-grid">'+list.map(g=>'<article class="game-card"><button class="game-cover" data-game="'+esc(g.id)+'" aria-label="'+esc(g.nameKo)+' 실행"><img loading="lazy" style="transform:scale('+Math.max(1,Math.min(1.4,Number(g.coverScale)||1)) +')" src="'+esc(g.cover)+'" alt="'+esc(g.nameKo)+' 게임 박스"><span hidden class="cover-fallback">'+esc(g.nameKo)+'</span></button><div class="game-meta"><div><button class="name-link" data-game="'+esc(g.id)+'">'+esc(g.nameKo)+'</button><small>'+esc(g.nameEn||'')+'</small></div><button class="star" data-fav="'+esc(g.id)+'" aria-label="즐겨찾기" aria-pressed="'+fav.has(g.id)+'">'+(fav.has(g.id)?'★':'☆')+'</button></div><div class="game-actions"><button data-hide="'+esc(g.id)+'">'+(hidden.has(g.id)?'다시 표시':'숨기기')+'</button><button data-direct="'+esc(g.id)+'">독립 실행</button></div></article>').join('')+'</section>':empty(games.length?'표시할 게임이 없습니다':'아직 등록된 게임이 없습니다',games.length?'검색 또는 표시 조건을 변경하세요.':'완성된 독립 게임이 등록되면 이곳에서 바로 플레이할 수 있습니다.'));
- $('#game-search').oninput=e=>{libQuery=e.target.value;render(true);};$('#game-sort').onchange=e=>{libSort=e.target.value;render();};main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{libFilter=b.dataset.filter;render();});
- main.querySelectorAll('.game-cover img').forEach(img=>{img.onerror=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};});
- main.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openGame(gameOf(b.dataset.game)));
- main.querySelectorAll('[data-direct]').forEach(b=>b.onclick=()=>navigator.onLine===false?toast('게임은 인터넷 연결 후 실행할 수 있습니다.'):window.open(gameFrameURL(gameOf(b.dataset.direct).entry,gameOf(b.dataset.direct).uiRevision),'_blank','noopener'));
- for(const [sel,key,field] of [['[data-fav]','favorites','fav'],['[data-hide]','hidden','hide']])main.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{try{await update(s=>{const id=b.dataset[field],set=new Set(s.settings[key]);set.has(id)?set.delete(id):set.add(id);s.settings[key]=[...set];});render();}catch(e){toast(e.message);}});
+ const favoriteList=list.filter(g=>fav.has(g.id)),playerChoices=[['all','전체 인원'],...[...new Set(games.flatMap(g=>g.supportedPlayers))].sort((a,b)=>a-b).map(n=>[String(n),n+'인'])];
+ const favorites=(libFilter==='all'&&!q||libFilter==='favorites')&&favoriteList.length?'<section class="library-shelf-group favorites-shelf"><header class="shelf-heading"><h2>★ 즐겨찾기</h2><span>'+favoriteList.length+'개</span></header><div class="face-shelf">'+favoriteList.map(g=>'<article class="game-card face-slot"><button type="button" class="shelf-face cover-image" data-game="'+esc(g.id)+'" aria-label="'+esc(g.nameKo)+' 선택">'+coverImage(g)+'</button></article>').join('')+'</div><div class="wood-plank" aria-hidden="true"></div></section>':'';
+ const spines=libFilter==='favorites'?'':'<section class="library-shelf-group spine-shelf"><header class="shelf-heading"><h2>'+({all:'전체 게임',recent:'최근 플레이',hidden:'숨긴 게임'}[libFilter]||'전체 게임')+'</h2><span>'+list.length+'개</span></header><div class="spine-grid">'+list.map(g=>'<article class="game-card spine-slot"><button type="button" class="library-spine" style="--spine-color:'+spineTone(g)+'" data-game="'+esc(g.id)+'" aria-label="'+esc(g.nameKo)+' 선택" title="'+esc(g.nameKo)+'">'+spineLabel(g)+'</button></article>').join('')+'</div></section>';
+ main.innerHTML='<div class="library-page">'+page('라이브러리',games.filter(g=>!hidden.has(g.id)).length+'개 게임')+'<div class="library-search-row"><div class="search"><input id="game-search" type="search" aria-label="게임 검색" placeholder="게임 검색" value="'+esc(libQuery)+'"></div>'+selection('game-players',playerChoices,libPlayers)+'</div><div class="toolbar"><div class="filters">'+filterHtml+'</div>'+selection('game-sort',[['title','등록 순'],['name','이름 순'],['recent','최근 실행']],libSort)+'</div>'+
+ (catalogError?empty('목록을 읽을 수 없습니다',catalogError,btn('새로고침','id="reload"')):list.length?favorites+spines:empty(games.length?'표시할 게임이 없습니다':'아직 등록된 게임이 없습니다',games.length?'검색 또는 표시 조건을 변경하세요.':'완성된 독립 게임이 등록되면 이곳에서 바로 플레이할 수 있습니다.'))+'</div>';
+ $('#game-search').oninput=e=>{libQuery=e.target.value;render(true);};
+ $('#game-players').setAttribute('aria-label','플레이 인원');$('#game-players').onchange=e=>{libPlayers=e.target.value;render();};
+ $('#game-sort').setAttribute('aria-label','게임 정렬');$('#game-sort').onchange=e=>{libSort=e.target.value;render();};
+ main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{libFilter=b.dataset.filter;render();});
+ mountCoverImages(main);
+ main.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openLibraryPicker(gameOf(b.dataset.game),b));
  const reload=$('#reload');if(reload)reload.onclick=()=>location.reload();
 }
 async function loadArt(id){
@@ -275,7 +314,7 @@ async function profileImage(file){
 function openSettings(){showModal('아카이브 설정','<section class="setting"><h3>내 프로필</h3><div class="human-profile-editor"><div id="human-profile-preview" class="human-profile-preview"></div><div class="form"><label>닉네임<input id="human-profile-name" maxlength="32" placeholder="나" value="'+esc(myProfile().name)+'"></label><div class="button-row"><button id="human-profile-pick">사진 선택</button><button id="human-profile-remove">사진 지우기</button></div><input id="human-profile-file" type="file" accept="image/jpeg,image/png,image/webp" hidden><button id="human-profile-save" class="primary">프로필 저장</button><p id="human-profile-error" class="form-error"></p></div></div><p class="subheading">게임과 리그에 표시됩니다. 온라인 경기에서는 작은 초상화와 닉네임을 같은 방 참가자에게 전달합니다.</p></section><section id="pwa-settings" class="setting"></section>'+
  '<section class="setting"><h3>기록 백업</h3><p>전적·리그·라이브러리 설정 및 내 프로필을 JSON으로 저장합니다. AI 캐릭터 이미지는 포함되지 않습니다.</p><p class="subheading">마지막 백업: '+(state.settings.lastBackup?esc(stamp(state.settings.lastBackup)):'없음')+'</p><button id="export" class="primary">백업 내보내기</button><button id="import">백업 가져오기</button><input id="backup-file" type="file" accept=".json,application/json" hidden></section>'+
  '<section class="setting"><h3>네트워크</h3><button id="network-probe">연결 테스트</button></section>'+
- '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.3.3 · PWA</p></section>');
+ '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.4.0 · PWA</p></section>');
  let draft={...myProfile(),onlinePortrait:normalizeProfile(state.settings.profile,{online:true}).portrait},loading=false;
  const showPreview=()=>{const n=normalizeProfile({name:$('#human-profile-name').value}).name,el=$('#human-profile-preview');el.replaceChildren();if(draft.portrait){const im=document.createElement('img');im.src=draft.portrait;im.alt=n;el.append(im);}else el.textContent=n.slice(0,1);};
  const err=e=>{const el=$('#human-profile-error');if(el)el.textContent=e?.message||String(e);};

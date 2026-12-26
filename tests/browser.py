@@ -99,8 +99,14 @@ with sync_playwright() as pw:
     p.get_by_text('내 프로필 저장 완료').wait_for()
     p.get_by_role('button',name='닫기').click()
     p.reload();p.locator('[data-game="connection-fixture"]').first.wait_for()
-    p.locator('[data-fav="connection-fixture"]').click();p.locator('[data-filter="favorites"]').click();assert p.locator('.game-card').count()==1
-    p.locator('[data-game="connection-fixture"]').first.click();p.locator('#game-count').select_option('2');p.locator('#opponent-0').select_option('rapi');p.get_by_role('button',name='경기 시작').click()
+    spine=p.locator('.library-spine[data-game="connection-fixture"]');spine.wait_for()
+    rect=spine.bounding_box();assert rect['width']<rect['height']*.4
+    spine.click();p.locator('#library-picker[open]').wait_for()
+    assert p.locator('.library-spine.is-pulled').count()==1
+    p.locator('[data-fav="connection-fixture"]').click();p.locator('[data-fav="connection-fixture"][aria-pressed=true]').wait_for()
+    p.locator('[data-picker-close]').click();p.locator('#library-picker').wait_for(state='hidden')
+    p.locator('[data-filter="favorites"]').click();assert p.locator('.game-card').count()==1
+    p.locator('.shelf-face[data-game="connection-fixture"]').click();p.locator('#library-play').click();p.locator('#game-count').select_option('2');p.locator('#opponent-0').select_option('rapi');p.get_by_role('button',name='경기 시작').click()
     game_frame=p.frame_locator('#game-frame iframe')
     game_frame.locator('#finish:not([disabled])').wait_for()
     assert game_frame.locator('body').evaluate("()=>current.players[0].profile.name==='프로필 테스트' && current.players[0].profile.portrait.startsWith('data:image/')")
@@ -128,6 +134,28 @@ with sync_playwright() as pw:
     p.wait_for_timeout(300)
     assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
     p.screenshot(path='/tmp/bas2-league.png')
+    ctx.close()
+    # Large collection: narrow independent spines, no squeezed front images,
+    # no horizontal page overflow on the phone or an 8-inch tablet viewport.
+    ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers='block')
+    p=init_page(ctx)
+    many=[{**fixture,"id":f"shelf-{i}","nameKo":f"테스트 게임 {i+1}"} for i in range(100)]
+    p.route('**/data/games.json',lambda route: route.fulfill(json={"version":1,"games":many}))
+    p.goto(base);p.locator('.library-spine').first.wait_for()
+    assert p.locator('.library-spine').count()==100
+    assert not p.locator('.library-spine img').count()
+    assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
+    b=p.locator('.library-spine').first.bounding_box();assert b['width']<b['height']*.4
+    other=p.locator('.library-spine').nth(1).bounding_box()
+    p.locator('.library-spine').first.click();p.locator('#library-picker[open]').wait_for()
+    assert p.locator('.library-spine.is-pulled').count()==1
+    assert p.locator('.library-spine').nth(1).bounding_box()==other
+    p.locator('[data-picker-close]').click();p.locator('#library-picker').wait_for(state='hidden')
+    p.locator('#game-search').fill('테스트 게임 100');assert p.locator('.library-spine').count()==1
+    p.locator('#game-search').fill('');p.locator('#game-players').select_option('2')
+    assert p.locator('.library-spine').count()==100
+    p.set_viewport_size({'width':800,'height':1200})
+    assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
     ctx.close()
     # Real service worker install, offline reload, cache isolation and update gating.
     ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True)
