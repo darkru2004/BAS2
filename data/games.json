@@ -21,14 +21,14 @@
         "auto",
         "multiplayer"
       ],
-      "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.webp",
+      "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.png",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 2329705,
-      "sha256": "188f7ba5f109f718b267eee76025599846b06da853f494a9a9aea33e462d47af",
+      "bytes": 4020185,
+      "sha256": "788c1120442363fd7861254c2dbdf17ee32cd1048906793a5aedb0ef92de6bf4",
       "networkVersion": 1,
-      "uiRevision": 4,
-      "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.webp",
+      "uiRevision": 5,
+      "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.png",
       "onlineBots": true
     },
     {
@@ -51,14 +51,14 @@
         "auto",
         "multiplayer"
       ],
-      "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.webp",
+      "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.png",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
-      "bytes": 2943270,
-      "sha256": "b93f7312da82a4ac862f55caff9d6bb8fde00649ae076bc971a94a8f60beb121",
+      "bytes": 4486848,
+      "sha256": "0e147150c0da7f71e8ad01701797ef3b7389d3dfb5fb83397cff8bf787ddad4e",
       "networkVersion": 1,
-      "uiRevision": 5,
-      "spine": "https://darkru2004.github.io/BAG1/for-sale/assets/spine.webp",
+      "uiRevision": 6,
+      "spine": "https://darkru2004.github.io/BAG1/for-sale/assets/spine.png",
       "onlineBots": true
     },
     {
@@ -81,15 +81,15 @@
         "auto",
         "multiplayer"
       ],
-      "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.webp",
+      "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 4,
-      "spine": "https://darkru2004.github.io/BAG1/century-spice-road/assets/spine.webp",
+      "uiRevision": 5,
+      "spine": "https://darkru2004.github.io/BAG1/century-spice-road/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
-      "bytes": 2872045,
-      "sha256": "9d62d7381274065c347e4489be988b681c3a3937339f96373e12b778c9fe1781"
+      "bytes": 4493122,
+      "sha256": "3fb29d940d43fde42b81659b6b8f9e665ccde53b70d3b42baf9b5fc7420d59ef"
     },
     {
       "id": "jaipur",
@@ -109,13 +109,13 @@
         "multiplayer"
       ],
       "networkVersion": 1,
-      "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.webp",
+      "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.png",
       "protocolVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 2639888,
-      "sha256": "4c5296bc161ec2376c9934b30d2a0fb76f750328bbdef96c821a13af854f8bc7",
-      "uiRevision": 2,
-      "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.webp"
+      "bytes": 4411677,
+      "sha256": "951e27e17426873608b9e318559b65bf405f5752b12b3ebec29cda0f5c109c4c",
+      "uiRevision": 3,
+      "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.png"
     },
     {
       "id": "exploding-kittens",
@@ -135,14 +135,14 @@
         "auto",
         "multiplayer"
       ],
-      "cover": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/cover.webp",
+      "cover": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
-      "bytes": 2946564,
-      "sha256": "8f684a8c616e8e9878bc950581e01e759d822a44f9bac75493df9e256e35c4d2",
-      "spine": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/spine.webp",
-      "uiRevision": 1,
+      "bytes": 4700663,
+      "sha256": "241757696cdef3293109faba4101ce044e43044234ba0eafa0b2f9a5a96072b1",
+      "spine": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/spine.png",
+      "uiRevision": 2,
       "onlineBots": true
     },
     {
@@ -166,7 +166,7 @@
         "multiplayer"
       ],
       "networkVersion": 1,
-      "cover": "https://darkru2004.github.io/BAG1/azul/cover.webp",
+      "cover": "https://darkru2004.github.io/BAG1/azul/cover.png",
       "protocolVersion": 1,
       "packaging": "single-html-merged",
       "engines": [
@@ -178,11 +178,11 @@
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 4302161,
-      "sha256": "ab17b930b7004e49d28662e2bccb12d89860444432a20e909da65e053914f63f",
-      "spine": "https://darkru2004.github.io/BAG1/azul/spine.webp",
+      "bytes": 6764583,
+      "sha256": "c00036667e20491d7c739376129967cdaffa2598ae7819e4b256d98f9e92058a",
+      "spine": "https://darkru2004.github.io/BAG1/azul/spine.png",
       "onlineBots": true,
-      "uiRevision": 2
+      "uiRevision": 3
     },
     {
       "id": "cartographers",
@@ -204,14 +204,14 @@
         "auto",
         "multiplayer"
       ],
-      "cover": "https://darkru2004.github.io/BAG1/cartographers/assets/cover.webp",
+      "cover": "https://darkru2004.github.io/BAG1/cartographers/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
-      "bytes": 1908009,
-      "sha256": "63e5f0eb83df88526f13caa532f173d2e7599ee535cb64334f1eabd1266a81ff",
-      "spine": "https://darkru2004.github.io/BAG1/cartographers/assets/spine.webp",
-      "uiRevision": 1,
+      "bytes": 3888042,
+      "sha256": "0655c0e6b747bbbf6c06f6b07f040b17c7f45241f17c78bbfd67261be26d6241",
+      "spine": "https://darkru2004.github.io/BAG1/cartographers/assets/spine.png",
+      "uiRevision": 2,
       "onlineBots": true
     },
     {
@@ -231,16 +231,16 @@
         "auto",
         "multiplayer"
       ],
-      "cover": "https://darkru2004.github.io/BAG1/patchwork/assets/cover.webp",
+      "cover": "https://darkru2004.github.io/BAG1/patchwork/assets/cover.png",
       "bgm": "assets/bgm.mp3",
       "protocolVersion": 1,
       "networkVersion": 1,
       "orientation": "portrait",
       "entry": "https://darkru2004.github.io/BAG1/patchwork/index.html",
-      "bytes": 4241807,
-      "sha256": "c437af5a6a51487774d6c104f24925fbf8d5502b28e15eea9b71607a3e6c9f85",
-      "spine": "https://darkru2004.github.io/BAG1/patchwork/assets/spine.webp",
-      "uiRevision": 2
+      "bytes": 6294457,
+      "sha256": "c61fc010468cb328914cbf189bca21d8287b6f7071ceec59ea9e5e2c73638657",
+      "spine": "https://darkru2004.github.io/BAG1/patchwork/assets/spine.png",
+      "uiRevision": 3
     },
     {
       "id": "ticket-to-ride-nordic",
@@ -261,13 +261,13 @@
         "multiplayer"
       ],
       "networkVersion": 1,
-      "cover": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/cover.webp",
+      "cover": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/cover.png",
       "protocolVersion": 1,
-      "spine": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/spine.webp",
+      "spine": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/index.html",
-      "bytes": 8283113,
-      "sha256": "84a5bc3960810c745f0187a6ca189b42744ccd4f42cd90c0693587cf94f435fd",
-      "uiRevision": 1,
+      "bytes": 9924578,
+      "sha256": "df9a138cfcba866950b84b2ff49c00c906e7b0a4631c9c6d22f5003e1d43ae05",
+      "uiRevision": 2,
       "onlineBots": true
     },
     {
@@ -293,8 +293,8 @@
         "multiplayer"
       ],
       "networkVersion": 1,
-      "cover": "https://darkru2004.github.io/BAG1/lobo-77/cover.webp",
-      "spine": "https://darkru2004.github.io/BAG1/lobo-77/spine.webp",
+      "cover": "https://darkru2004.github.io/BAG1/lobo-77/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/lobo-77/spine.png",
       "protocolVersion": 1,
       "options": {
         "quickEnd": {
@@ -306,9 +306,10 @@
       "relayId": "s2-lobo-77",
       "s1FrozenRef": "f07157073b7d38f3bbbe1a806d3bb2f57a0bf24e",
       "entry": "https://darkru2004.github.io/BAG1/lobo-77/index.html",
-      "bytes": 1212905,
-      "sha256": "6654c6289c43e2ede84635f83cfd2e74a855ab3eb5a64347276d2deeeadd2943",
-      "onlineBots": true
+      "bytes": 2783616,
+      "sha256": "771c4d76ed089f5ffec5a0181b89ec935e5f5c011aa8f753c6e29c65b4ae6907",
+      "onlineBots": true,
+      "uiRevision": 1
     }
   ]
 }
