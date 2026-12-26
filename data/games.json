@@ -171,6 +171,33 @@
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
       "bytes": 4181211,
       "sha256": "78ec5af8b823243d8612a9b9b476bf12b6098f37390f952af5ebc1bcb28d5359"
+    },
+    {
+      "id": "cartographers",
+      "nameKo": "지도제작자들",
+      "nameEn": "Cartographers",
+      "version": "1.0.0",
+      "players": {
+        "min": 2,
+        "max": 5
+      },
+      "leaguePlayers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "cover": "https://darkru2004.github.io/BAG1/cartographers/assets/cover.webp",
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
+      "bytes": 1814971,
+      "sha256": "ac004979a4a0de8159c01f839f75c9a5b28d66959d8d6e86f5c5f055e2a271de"
     }
   ]
 }
