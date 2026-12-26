@@ -1,0 +1,22 @@
+name: Verify Azul online automatic round settlement
+on:
+  push:
+    branches: [verify-azul-online-round]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: darkru2004/BAG1
+          ref: 6e20b4cb62bb973604fda91a246a4f9cc24b9747
+          path: bag-test
+      - run: node azul-round-hash.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python azul-round-live.py
