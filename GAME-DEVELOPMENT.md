@@ -1,6 +1,11 @@
-# BA S2 — 독립 게임 개발 및 납품 표준 V2.0
+# BA S2 — 독립 게임 개발 및 납품 표준 V2.1
 
 개정일: 2026-12-26 · 신규/수정 게임 개발 담당용 단일 계약. 아카이브 내부 코드를 읽거나 S1 문서를 학습할 필요 없다.
+
+### 개발 참고 자료
+- 캐릭터 PNG 50종: [BAS2-CHARACTER-PNG-50.zip](https://drive.google.com/file/d/1_plJ9ErJXuXlDEIHiOnu6ziTYuxUo3gK/view?usp=drivesdk)
+- S1 선택 참고(읽기 전용): [S1 게임 원본 — S2 이전용](https://drive.google.com/drive/folders/1olitXuwf9SI8KwjQz0i3Ers7s8vLt_mX) · [S1-SHARED-REFERENCE.zip](https://drive.google.com/file/d/1ODsseQTH5KzYxBMZtoMrOOXVxE2dGPvW/view?usp=drivesdk) · [S1 아트 assets.json](https://drive.google.com/file/d/1bXKBQAIIBZILzPqecmskQ0MSoOL2IZ4k/view)
+- 박스아트 구도 참고: Drive `COVER-REFERENCE.png`
 
 ## 0. 필수 체크리스트
 
@@ -52,6 +57,17 @@
 - 엔진·규칙·AI·RNG·저장·네트워크는 단일 패키지로 공유하고 레이아웃만 전환한다.
 - 대형 태블릿은 대응 방향 레이아웃을 균일 비율 확대한다. 보드 정사각/원본 비율이 찌그러지거나 잘리지 않게 한다.
 - 회전·크기 변경 시 게임을 재시작하거나 중복 `START`/`RESULT`를 보내지 않는다.
+
+### 디자인 기준작 및 연출·조작감 기준
+CODE ZERO는 제작 방식 규정이며, **최소 시각·플레이 품질 기준선**은 기존 Phase 1 기준작을 참고한다(복제 금지 — 공간 활용·이미지 품질·정보 가독성·조작감 기준).
+
+| 분야 | 기준작 |
+|---|---|
+| 카드게임 UI | `scout`, `for-sale` |
+| 보드게임 UI | `azul`, `patchwork` |
+| 대형 보드 UI | `ticket-to-ride-nordic` |
+
+- **연출·조작감(게임 특성에 맞게 적용, 획일 강제 없음):** 카드/타일 확대 보기, 직관적 클릭·드래그 배치, 배분·이동 연출, 점수 획득 피드백, 캐릭터 표정·대사 반응, 게임별 BGM·SFX.
 
 ### CODE ZERO (신규 게임 필수)
 - 배경·보드·카드·타일·토큰·주사위·아이콘·버튼·탭·패널·팝업·고정 숫자/라벨·선택 강조는 이미지로 제작한다.
@@ -119,7 +135,10 @@
   - `type`은 반드시 `'human'` 또는 `'ai'`다(`isHuman` 등 임의 필드를 가정하지 않는다).
   - `seat`은 0부터 연속. 온라인에서는 인간 좌석이 앞(`0..humans-1`), AI 좌석이 뒤(`humans..total-1`)다.
   - `auto` 모드와 온라인에서는 `portrait`/`expressions`/`lines`가 생략(또는 `null`)될 수 있으므로 누락 시 안전 기본값으로 대체한다.
-- **`options` 처리 주의:** BAS2 초기 진입 시 옵션 미지정으로 들어오는 경우 게임 내부 확장팩/옵션 선택 UI를 막지 말고, 모달 재오픈 시 현재 값과 DOM 상태를 동기화한다. `players.length`·난이도는 BAS2 전달값을 유지한다.
+- **옵션·확장팩 반영 원칙:**
+  - 게임 최초 시작 전에 확장팩·변형 규칙을 선택할 수 있어야 한다(BAS2가 `options` 미지정으로 진입해도 선택 UI를 막지 않는다).
+  - 설정 변경 후 새 게임을 시작하면 변경된 값이 **실제 엔진 상태에 적용**되어야 하며, 옵션 모달 재오픈 시 현재 값과 DOM 상태가 일치해야 한다.
+  - 온라인에서는 방장이 옵션을 확정하고 `START.options` 또는 초기 스냅샷으로 모든 게스트에게 동일 설정을 전달한다(`players.length`·난이도는 BAS2 전달값 유지).
 - **RNG & `auto`:** 결과 RNG는 `seed` 기반으로 재현 가능하게 구현하고 연출용 난수와 분리한다. `auto`는 화면·사운드 없이 동일 규칙/AI로 실제 진행 후 `RESULT`를 반환한다.
 
 ### 온라인 멀티플레이 V1 (Cloudflare Workers 중계)
@@ -161,4 +180,5 @@
 | 페이즈 종료 / 대규모 전환 | `smoke.py --full`(전 게임 규격·리그 인원·호환성) + 전 게임 실제 온라인 완주·리그 전적 종합검사 |
 
 - `BAS2/tools/register-game.mjs` 통과 전에는 등록하지 않는다(해상도·상대 경로·`.git`/`node_modules` 차단·용량 한도·`sha256` 자동 확인).
+- **자동검증 한계:** `smoke.py`는 자동 경기 결과·초기 온라인 스냅샷·재접속 신호·3종 뷰포트 가로 넘침·규격만 검사한다. **게스트 실제 클릭/드래그 배치, 온라인 정상 종료(`RESULT`/`ACK`), 최대 인원 UI 겹침, 경기 중 화면 회전, 확장팩/옵션 변경 반영**은 자동 통과로 대체하지 않고 별도 실제 플레이로 확인한다.
 - 이미 통과한 무영향 항목은 재검증하지 않는다.

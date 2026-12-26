@@ -1,6 +1,6 @@
-# BOARD ARCHIVE SEASON 2 — 운영 헌장 V2.0
+# BOARD ARCHIVE SEASON 2 — 운영 헌장 V2.1
 
-개정일: 2026-12-26 · Phase 1(10게임) 및 Phase 1.5 최적화 완료 기준
+개정일: 2026-12-26 · Phase 1(10게임) 완료 · Phase 1.5 코드 최적화 완료(최종 실기기 플레이 검수 대기)
 
 ## 목적
 - 아카이브가 없어도 게임은 독립 실행되고, 게임이 없어도 아카이브는 정상 작동한다.
@@ -21,5 +21,5 @@
 ## 문서 및 저장소
 - `darkru2004/BAS2`: 플랫폼 본체 및 정책 문서
 - `darkru2004/BAG1`: 독립 게임 보관소 (용량 필요 시 `BAG2` 이후 확장, 게임별 저장소 생성 금지)
-- [GAME-DEVELOPMENT.md](GAME-DEVELOPMENT.md): 게임 개발 담당용 **단일 실행 계약 및 체크리스트 (V2.0)**
-- [PLATFORM.md](PLATFORM.md): 플랫폼 본체·캐시·리그·운영 및 로드맵 설계 (**V2.0**)
+- [GAME-DEVELOPMENT.md](GAME-DEVELOPMENT.md): 게임 개발 담당용 **단일 실행 계약 및 체크리스트 (V2.1)**
+- [PLATFORM.md](PLATFORM.md): 플랫폼 본체·캐시·리그·운영 및 로드맵 설계 (**V2.1**)
