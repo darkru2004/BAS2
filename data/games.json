@@ -140,7 +140,7 @@
       "id": "azul",
       "nameKo": "아줄",
       "nameEn": "Azul",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "s1SourceVersion": "0.3.2",
       "players": {
         "min": 2,
@@ -169,8 +169,8 @@
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 4180232,
-      "sha256": "f2a9058f5a11f044c6b2a666f444f5932afc9d2b29864daf0e7c8289652f92c7"
+      "bytes": 4181211,
+      "sha256": "78ec5af8b823243d8612a9b9b476bf12b6098f37390f952af5ebc1bcb28d5359"
     }
   ]
 }
