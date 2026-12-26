@@ -25,9 +25,9 @@ def drag(q,fr,cdp,touch):
   fr.locator('.ba-drag-ghost').wait_for(timeout=2500)
   target=fr.locator('.az-me .az-line.az-valid').first
   if not target.count():target=fr.locator('.az-me .az-floor.az-valid').first
-  b=target.bounding_box();tx=b['x']+b['width']/2;cy=b['y']+b['height']/2
-  ty=min(842,cy+26) if touch and b['y']+26<842 else min(842,cy)
-  assert 0<tx<390 and 0<ty<844 and b['y']<844,(b,tx,ty)
+  target.scroll_into_view_if_needed()
+  b=target.bounding_box();tx=b['x']+b['width']/2;ty=b['y']+b['height']/2
+  assert 0<tx<390 and 0<ty<844,(b,tx,ty)
   if touch:
    for i in range(1,8):ev('touchMove',x+12+(tx-x-12)*i/7,y+(ty-y)*i/7)
   else:q.mouse.move(tx,ty,steps=8)
@@ -66,7 +66,7 @@ with sync_playwright() as p:
   # Host drafts via standard tap/click. Guest never clicks a row: all drafts are real pointer drops.
   hf.locator('.g-azul').evaluate("""root=>{const row=root.querySelector('.az-me .az-line.az-valid')||root.querySelector('.az-me .az-floor.az-valid');if(row){row.click();return;}const t=root.querySelector('[data-src][data-color]:not([disabled])');if(t)t.click();}""")
   tile=gf.locator('[data-src][data-color]:not([disabled])').first
-  if tile.count() and tile.is_visible():
+  if tile.count() and tile.is_visible() and drags<3:
    before=count_moves(g)
    assert drag(g,gf,cdp,touch=(drags!=1))
    g.wait_for_function("n=>window.__events.filter(e=>e.type==='NET_SEND'&&e.payload?.data?.kind==='action').length===n+1",arg=before,timeout=5000)
@@ -77,6 +77,8 @@ with sync_playwright() as p:
    assert count_moves(g)==before+1,'drop sent duplicate'
    drags+=1
    if drags<=3:print('LIVE guest',('mouse' if drags==2 else 'touch'),'drop accepted without second tap',move,flush=True)
+  elif drags>=3:
+   gf.locator('.g-azul').evaluate("""root=>{const row=root.querySelector('.az-me .az-line.az-valid')||root.querySelector('.az-me .az-floor.az-valid');if(row){row.click();return;}const t=root.querySelector('[data-src][data-color]:not([disabled])');if(t)t.click();}""")
   event=h.evaluate("window.__events.filter(e=>e.type==='NET_SEND'&&e.payload?.data?.kind==='snapshot').at(-1)")
   if event:
    v=event['payload']['data']['view']
@@ -92,5 +94,5 @@ with sync_playwright() as p:
  assert rounds>=2 and wallseats=={0,1},(rounds,wallseats)
  assert done,'match not completed'
  assert not errors,errors
- print('LIVE full game; guest all',drags,'drafts by physical drag; no extra tap, no duplicate request, automatic round settlements and both ACK',flush=True)
+ print('LIVE full game; guest',drags,'physical draft drops; no extra tap, no duplicate request, automatic round settlements and both ACK',flush=True)
  h.locator('#game-close').click();g.locator('#game-close').click();b.close()

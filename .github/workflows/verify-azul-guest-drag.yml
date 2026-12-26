@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: darkru2004/BAG1
-          ref: bb437ee65b6da380d442d0621940e612b21af773
+          ref: 583b273255bf50534baee73a314466b10c30f4f4
           path: bag-test
       - run: node azul-drag-hash.mjs
       - uses: actions/setup-python@v5
