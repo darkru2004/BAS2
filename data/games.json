@@ -176,9 +176,10 @@
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 4181211,
-      "sha256": "78ec5af8b823243d8612a9b9b476bf12b6098f37390f952af5ebc1bcb28d5359",
-      "spine": "data/spines/azul.webp"
+      "bytes": 4181234,
+      "sha256": "9d14fba8851c40a4f32db5b6bb5662e46636550ae3a3062e1746310d7f303f07",
+      "spine": "data/spines/azul.webp",
+      "onlineBots": true
     },
     {
       "id": "cartographers",
