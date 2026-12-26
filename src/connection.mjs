@@ -1,14 +1,14 @@
 import {PROTOCOL,startPayload,normalizeResult,gameFrameURL} from './core.mjs?v=__BAS2_BUILD__';
 
-export function connectGame({match,container,onStatus=()=>{},onResult,auto=false,signal}){
+export function connectGame({match,container,onStatus=()=>{},onResult,onSaved,auto=false,signal}){
  const origin=new URL(match.entry,location.href).origin;
  const frame=document.createElement('iframe');frame.title=match.gameName;frame.allow='autoplay; fullscreen';if(auto)frame.className='hidden-runner';frame.referrerPolicy='strict-origin-when-cross-origin';
- let timer,settled=false,started=false,saving=false,normalized=null,retryTimer;
+ let timer,settled=false,started=false,saving=false,saved=false,normalized=null,retryTimer;
  return new Promise((resolve,reject)=>{
   const post=(type,payload)=>frame.contentWindow?.postMessage({type,protocolVersion:PROTOCOL,payload},origin);
   const clear=()=>{clearTimeout(timer);clearTimeout(retryTimer);window.removeEventListener('message',receive);signal?.removeEventListener('abort',abort);frame.remove();};
   const finish=(e,result)=>{if(settled)return;settled=true;clear();if(e)reject(e);else resolve(result);};
-  const abort=()=>finish(Error('경기를 중단했습니다. 저장된 진행은 다시 시작할 수 있습니다.'));
+  const abort=()=>{if(saved)finish(null,normalized);else finish(Error('경기를 중단했습니다. 저장된 진행은 다시 시작할 수 있습니다.'));};
   function readyTimeout(){clearTimeout(timer);timer=setTimeout(()=>finish(Error('게임 준비 신호가 오지 않습니다. 등록 및 연결 규격을 확인하세요.')),15000);}
   function receive(event){
    if(settled||event.source!==frame.contentWindow||event.origin!==origin)return;
@@ -24,10 +24,11 @@ export function connectGame({match,container,onStatus=()=>{},onResult,auto=false
    if(saving)return;saving=true;clearTimeout(timer);onStatus('결과 저장 중');
    Promise.resolve().then(()=>onResult(normalized)).then(()=>{
     if(settled)return;
-    post('ACK',{matchId:match.id});onStatus('저장 완료');
-    // Give the game an opportunity to receive the durable-save acknowledgement before teardown.
-    retryTimer=setTimeout(()=>finish(null,normalized),100);
-   }).catch(e=>finish(e));
+    saved=true;
+    post('ACK',{matchId:match.id});
+    if(auto){onStatus('저장 완료');retryTimer=setTimeout(()=>finish(null,normalized),100);}
+    else{onStatus('저장 완료 · 결과 확인 후 나가기');onSaved?.(normalized);}
+   }).catch(e=>{saving=false;finish(e);});
   }
   if(signal?.aborted){finish(Error('경기 시작이 취소되었습니다.'));return;}
   window.addEventListener('message',receive);signal?.addEventListener('abort',abort,{once:true});frame.src=gameFrameURL(match.entry,match.uiRevision,match.gameVersion);readyTimeout();container.append(frame);onStatus('게임 연결 중');

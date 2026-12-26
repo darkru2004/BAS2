@@ -20,7 +20,8 @@ test('connection sends START only to correct READY sender and ACK after durable 
  const m=makeMatch(game,[{id:HUMAN},chars[0]],{id:'conn'});
  const send=(type,payload,source=frame.contentWindow,origin='https://example.com')=>{const e=new Event('message');Object.defineProperties(e,{source:{value:source},origin:{value:origin},data:{value:{type,protocolVersion:1,payload}}});win.dispatchEvent(e);};
  try{
-  const pending=connectGame({match:m,container:{append(){}},onResult:async()=>{stored++;await new Promise(r=>setTimeout(r,10));}});
+  const ctrl=new AbortController();let savedCalled=false;
+  const pending=connectGame({match:m,container:{append(){}},signal:ctrl.signal,onSaved:()=>{savedCalled=true;ctrl.abort();},onResult:async()=>{stored++;await new Promise(r=>setTimeout(r,10));}});
   send('READY',{gameId:game.id,gameVersion:game.version},{});
   send('READY',{gameId:game.id,gameVersion:game.version},frame.contentWindow,'https://other.example');
   assert.equal(posted.length,0);
@@ -28,7 +29,7 @@ test('connection sends START only to correct READY sender and ACK after durable 
   assert.equal(posted[0].m.type,'START');
   const result={matchId:m.id,gameId:m.gameId,gameVersion:m.gameVersion,status:'completed',durationMs:1,ranking:[{seat:0,rank:1,score:1},{seat:1,rank:2,score:0}]};
   send('RESULT',result);send('RESULT',result);assert.equal(posted.length,1);
-  await pending;assert.equal(stored,1);assert.equal(posted[1].m.type,'ACK');assert.equal(posted[1].origin,'https://example.com');
+  await pending;assert.equal(stored,1);assert.equal(savedCalled,true);assert.equal(posted[1].m.type,'ACK');assert.equal(posted[1].origin,'https://example.com');
  }finally{delete globalThis.document;delete globalThis.window;delete globalThis.location;}
 });
 
