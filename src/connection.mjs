@@ -30,6 +30,6 @@ export function connectGame({match,container,onStatus=()=>{},onResult,auto=false
    }).catch(e=>finish(e));
   }
   if(signal?.aborted){finish(Error('경기 시작이 취소되었습니다.'));return;}
-  window.addEventListener('message',receive);signal?.addEventListener('abort',abort,{once:true});frame.src=gameFrameURL(match.entry,match.uiRevision);readyTimeout();container.append(frame);onStatus('게임 연결 중');
+  window.addEventListener('message',receive);signal?.addEventListener('abort',abort,{once:true});frame.src=gameFrameURL(match.entry,match.uiRevision,match.gameVersion);readyTimeout();container.append(frame);onStatus('게임 연결 중');
  });
 }

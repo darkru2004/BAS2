@@ -214,7 +214,7 @@ async function runNetwork(g,session,start){
   window.addEventListener('message',receive);ctrl.signal.addEventListener('abort',()=>finish(Error('온라인 경기 종료')),{once:true});
   off=()=>window.removeEventListener('message',receive);
   const stop=session.on((type,p)=>{if(type==='message'){const x={matchId:m.id,...p};if(ready)post('NET_RECEIVE',x);else if(queue.length<128)queue.push(x);}else if(type==='presence'||type==='peer-ready')status();});const prior=off;off=()=>{prior();stop();};
-  frame.src=gameFrameURL(g.entry,g.uiRevision);$('#game-frame').append(frame);timer=setTimeout(()=>finish(Error('게임의 온라인 준비 신호가 없습니다.')),15000);
+  frame.src=gameFrameURL(g.entry,g.uiRevision,g.version);$('#game-frame').append(frame);timer=setTimeout(()=>finish(Error('게임의 온라인 준비 신호가 없습니다.')),15000);
  });}catch(e){toast(e.message);}finally{clearTimeout(timer);off?.();session.close();await leaveGameFullscreen();activeController=null;delete document.documentElement.dataset.baBusy;overlay.hidden=true;frame.remove();render();}
 }
 function seasonForm(){const eligible=games.filter(g=>g.leaguePlayers.length);if(!eligible.length)return;let game=eligible[0];

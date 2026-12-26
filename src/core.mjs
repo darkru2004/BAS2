@@ -15,7 +15,7 @@ export function normalizeProfile(p,{online=false,fallback='나'}={}){
  const name=clean(p?.name)||clean(fallback)||'나';
  return {name,portrait:image(online?(p?.onlinePortrait??p?.portrait):p?.portrait,online?12000:180000)};
 }
-export function gameFrameURL(entry,uiRevision){const u=new URL(entry);if(Number.isInteger(uiRevision)&&uiRevision>0)u.searchParams.set('ui',String(uiRevision));return u.href;}
+export function gameFrameURL(entry,uiRevision,gameVersion){const u=new URL(entry);if(typeof gameVersion==='string'&&gameVersion)u.searchParams.set('v',gameVersion);if(Number.isInteger(uiRevision)&&uiRevision>0)u.searchParams.set('ui',String(uiRevision));return u.href;}
 export function validateCharacters(data){const ids=new Set();return (data?.characters||[]).filter(c=>{if(!isId(c.id)||ids.has(c.id)||typeof c.name!=='string'||!validInt(c.skill,1,10)||!TRAITS.every(([k])=>validInt(c.traits?.[k],0,10)))return false;ids.add(c.id);return true;});}
 export function catalogEntry(g,base){
  if(!obj(g)||!isId(g.id)||typeof g.nameKo!=='string'||!g.nameKo.trim()||typeof g.version!=='string'||g.protocolVersion!==1||!Array.isArray(g.modes)||!validInt(g.players?.min,1,16)||!validInt(g.players?.max,g.players.min,16))return null;
