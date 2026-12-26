@@ -176,7 +176,7 @@
       "id": "cartographers",
       "nameKo": "지도제작자들",
       "nameEn": "Cartographers",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "players": {
         "min": 2,
         "max": 5
@@ -196,8 +196,8 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
-      "bytes": 1814971,
-      "sha256": "ac004979a4a0de8159c01f839f75c9a5b28d66959d8d6e86f5c5f055e2a271de"
+      "bytes": 1816396,
+      "sha256": "7cb8c7f6bef08e4b8e00ac6fdcb92054a4e88124249a1196e8c7cbef2bbe95b8"
     },
     {
       "id": "patchwork",
