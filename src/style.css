@@ -70,3 +70,13 @@ dialog{border:1px solid #58524d;background:#1e222b;color:var(--cream);padding:0;
 @media(min-width:650px){.library-page{--spine-height:176px;--shelf-plank:15px}.spine-grid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));column-gap:4px}.face-slot{flex-basis:calc((100% - 32px)/5)}.shelf-heading h2{font-size:19px}}
 @media(max-width:360px){.library-page{--spine-height:146px}.spine-grid{grid-template-columns:repeat(auto-fill,minmax(32px,1fr));padding-inline:4px;column-gap:2px}.library-search-row select{width:94px}.library-choice-actions button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.library-spine,.shelf-face{transition:none}}
+
+/* Dedicated, full-bleed 1:4 spine art. The art itself includes title & ornaments.
+   Keep the side panel's physical thickness without cropping/squeezing the art. */
+.spine-grid{grid-template-columns:repeat(auto-fill,minmax(calc(var(--spine-height) / 4),1fr))}
+.library-spine{width:calc(var(--spine-height) / 4);max-width:100%}
+.library-spine.has-spine-art,.library-pull-side.has-spine-art{border:0;overflow:hidden;background:transparent}
+.has-spine-art::before,.has-spine-art::after{display:none}
+.spine-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none}
+.library-pull-side{width:22%;left:39%}
+@media(max-width:360px){.spine-grid{grid-template-columns:repeat(auto-fill,minmax(calc(var(--spine-height) / 4),1fr))}}

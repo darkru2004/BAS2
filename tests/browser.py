@@ -39,6 +39,12 @@ with sync_playwright() as pw:
     ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers='block')
     p=init_page(ctx);p.goto(base);wait_for_catalog(p)
     assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
+    for g in catalog:
+        if g.get('spine'):
+            art=p.locator(f'.library-spine[data-game="{g["id"]}"] img.spine-art')
+            art.wait_for()
+            art.evaluate('im=>im.decode()')
+            assert art.evaluate('im=>im.naturalWidth===256 && im.naturalHeight===1024')
     p.screenshot(path='/tmp/bas2-library.png')
     p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명').wait_for()
     assert p.locator('[data-character]').count()==50

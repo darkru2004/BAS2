@@ -48,7 +48,8 @@ async function init(){
 // The spine is its own narrow side panel, not a stretched or cropped front cover.
 const spinePalette=['#423c6b','#254553','#653c36','#3c583e','#694b28','#424b66','#733c46','#385456','#64583c','#3c3b48','#55436b','#41523e'];
 function spineTone(g){let n=0;for(const x of g.id)n=(Math.imul(n,31)+x.charCodeAt(0))>>>0;return /^#[0-9a-f]{6}$/i.test(g.spineColor||'')?g.spineColor:spinePalette[n%spinePalette.length];}
-function spineLabel(g){return '<span class="spine-title">'+esc(g.nameKo)+'</span>';}
+function spineLabel(g){return (g.spine?'<img class="spine-art" decoding="async" loading="lazy" src="'+esc(g.spine)+'" alt=""><span hidden class="spine-title">':'<span class="spine-title">')+esc(g.nameKo)+'</span>';}
+function mountSpineImages(root){root.querySelectorAll('.spine-art').forEach(img=>{const parent=img.parentElement;parent.classList.add('has-spine-art');const failed=()=>{img.hidden=true;img.nextElementSibling.hidden=false;parent.classList.remove('has-spine-art');};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();});}
 function coverImage(g){return '<img loading="lazy" decoding="async" style="transform:scale('+Math.max(1,Math.min(1.4,Number(g.coverScale)||1))+')" src="'+esc(g.cover)+'" alt="'+esc(g.nameKo)+' 게임 박스"><span hidden class="cover-fallback">'+esc(g.nameKo)+'</span>';}
 function mountCoverImages(root){root.querySelectorAll('.cover-image img').forEach(img=>{const failed=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();});}
 const libraryPicker=$('#library-picker'),libraryPickerBody=$('#library-picker-body');
@@ -67,7 +68,7 @@ function openLibraryPicker(g,source){
  const counts=g.supportedPlayers,people=counts.length===1?counts[0]+'인':counts[0]+'–'+counts.at(-1)+'인';
  pickedSource=source;pickedId=g.id;pickerDirty=false;
  libraryPickerBody.innerHTML='<div class="library-choice" role="document"><div class="library-pull-art"><div class="library-pull-box" style="--spine-color:'+spineTone(g)+'"><div class="library-pull-front cover-image">'+coverImage(g)+'</div><div class="library-pull-side" aria-hidden="true">'+spineLabel(g)+'</div></div></div><section class="library-choice-panel"><button type="button" class="library-choice-close bare" data-picker-close aria-label="닫기">×</button><div class="library-choice-info"><h2 id="library-picked-title">'+esc(g.nameKo)+'</h2><p class="muted">'+esc(people)+(g.nameEn?' · '+esc(g.nameEn):'')+'</p></div><button class="primary library-play" id="library-play" type="button">▶ 게임 시작</button><div class="library-choice-actions"><button data-picker-fav data-fav="'+esc(g.id)+'" aria-pressed="'+fav+'">'+(fav?'★ 즐겨찾기':'☆ 즐겨찾기')+'</button><button data-picker-direct>독립 실행</button><button data-picker-hide>'+ (hidden?'다시 표시':'숨기기')+'</button></div></section></div>';
- libraryPicker.showModal();source.classList.add('is-pulled');mountCoverImages(libraryPickerBody);
+ libraryPicker.showModal();source.classList.add('is-pulled');mountCoverImages(libraryPickerBody);mountSpineImages(libraryPickerBody);
  const box=libraryPickerBody.querySelector('.library-pull-box'),target=box.getBoundingClientRect();
  if(box.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const dx=rect.left+rect.width/2-target.left-target.width/2,dy=rect.top+rect.height/2-target.top-target.height/2;
@@ -94,7 +95,7 @@ function renderLibrary(){
  $('#game-players').setAttribute('aria-label','플레이 인원');$('#game-players').onchange=e=>{libPlayers=e.target.value;render();};
  $('#game-sort').setAttribute('aria-label','게임 정렬');$('#game-sort').onchange=e=>{libSort=e.target.value;render();};
  main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{libFilter=b.dataset.filter;render();});
- mountCoverImages(main);
+ mountCoverImages(main);mountSpineImages(main);
  main.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openLibraryPicker(gameOf(b.dataset.game),b));
  const reload=$('#reload');if(reload)reload.onclick=()=>location.reload();
 }
@@ -314,7 +315,7 @@ async function profileImage(file){
 function openSettings(){showModal('아카이브 설정','<section class="setting"><h3>내 프로필</h3><div class="human-profile-editor"><div id="human-profile-preview" class="human-profile-preview"></div><div class="form"><label>닉네임<input id="human-profile-name" maxlength="32" placeholder="나" value="'+esc(myProfile().name)+'"></label><div class="button-row"><button id="human-profile-pick">사진 선택</button><button id="human-profile-remove">사진 지우기</button></div><input id="human-profile-file" type="file" accept="image/jpeg,image/png,image/webp" hidden><button id="human-profile-save" class="primary">프로필 저장</button><p id="human-profile-error" class="form-error"></p></div></div><p class="subheading">게임과 리그에 표시됩니다. 온라인 경기에서는 작은 초상화와 닉네임을 같은 방 참가자에게 전달합니다.</p></section><section id="pwa-settings" class="setting"></section>'+
  '<section class="setting"><h3>기록 백업</h3><p>전적·리그·라이브러리 설정 및 내 프로필을 JSON으로 저장합니다. AI 캐릭터 이미지는 포함되지 않습니다.</p><p class="subheading">마지막 백업: '+(state.settings.lastBackup?esc(stamp(state.settings.lastBackup)):'없음')+'</p><button id="export" class="primary">백업 내보내기</button><button id="import">백업 가져오기</button><input id="backup-file" type="file" accept=".json,application/json" hidden></section>'+
  '<section class="setting"><h3>네트워크</h3><button id="network-probe">연결 테스트</button></section>'+
- '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.4.0 · PWA</p></section>');
+ '<section class="setting"><h3>버전</h3><p>BA Season 2 · v0.4.1 · PWA</p></section>');
  let draft={...myProfile(),onlinePortrait:normalizeProfile(state.settings.profile,{online:true}).portrait},loading=false;
  const showPreview=()=>{const n=normalizeProfile({name:$('#human-profile-name').value}).name,el=$('#human-profile-preview');el.replaceChildren();if(draft.portrait){const im=document.createElement('img');im.src=draft.portrait;im.alt=n;el.append(im);}else el.textContent=n.slice(0,1);};
  const err=e=>{const el=$('#human-profile-error');if(el)el.textContent=e?.message||String(e);};

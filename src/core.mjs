@@ -19,14 +19,15 @@ export function gameFrameURL(entry,uiRevision,gameVersion){const u=new URL(entry
 export function validateCharacters(data){const ids=new Set();return (data?.characters||[]).filter(c=>{if(!isId(c.id)||ids.has(c.id)||typeof c.name!=='string'||!validInt(c.skill,1,10)||!TRAITS.every(([k])=>validInt(c.traits?.[k],0,10)))return false;ids.add(c.id);return true;});}
 export function catalogEntry(g,base){
  if(!obj(g)||!isId(g.id)||typeof g.nameKo!=='string'||!g.nameKo.trim()||typeof g.version!=='string'||g.protocolVersion!==1||!Array.isArray(g.modes)||!validInt(g.players?.min,1,16)||!validInt(g.players?.max,g.players.min,16))return null;
- try{const entry=new URL(g.entry,base),cover=new URL(g.cover,base),baseURL=new URL(base);
+ try{const entry=new URL(g.entry,base),cover=new URL(g.cover,base),spine=g.spine==null?null:new URL(g.spine,base),baseURL=new URL(base);
  if(!['http:','https:'].includes(entry.protocol)||!['http:','https:'].includes(cover.protocol)||!entry.pathname.endsWith('/index.html')||entry.username||entry.password||cover.username||cover.password)return null;
  // Deployed game pages must be on the archive's GitHub Pages origin or an explicitly registered HTTPS origin.
  if(entry.origin!==baseURL.origin&&entry.protocol!=='https:')return null;
+ if(spine&&(!['http:','https:'].includes(spine.protocol)||spine.username||spine.password))return null;
  const supported=(g.supportedPlayers||Array.from({length:g.players.max-g.players.min+1},(_,i)=>g.players.min+i)).filter(x=>validInt(x,g.players.min,g.players.max));
  const leaguePlayers=[...new Set((g.leaguePlayers||[]).filter(x=>supported.includes(x)&&validInt(x,2,10)))];
  if(!supported.length)return null;
- return {...g,entry:entry.href,cover:cover.href,supportedPlayers:[...new Set(supported)].sort((a,b)=>a-b),leaguePlayers:g.modes.includes('auto')&&g.modes.includes('competitive')?leaguePlayers:[]};
+ return {...g,entry:entry.href,cover:cover.href,...(spine?{spine:spine.href}:{}),supportedPlayers:[...new Set(supported)].sort((a,b)=>a-b),leaguePlayers:g.modes.includes('auto')&&g.modes.includes('competitive')?leaguePlayers:[]};
  }catch{return null;}
 }
 export function normalizeResult(payload,match){
