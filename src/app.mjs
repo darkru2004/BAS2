@@ -222,7 +222,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gameFillFallback){e
 async function runMatch(m){
  if(navigator.onLine===false)throw Error('게임은 인터넷 연결 후 실행할 수 있습니다.');if(!m||activeController||autoController)throw Error('이미 실행 중인 경기가 있습니다.');const game=gameOf(m.gameId);if(!game||game.version!==m.gameVersion||game.entry!==m.entry)throw Error('현재 등록된 게임 및 버전만 실행 가능합니다.');const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy="1";
  m={...m,players:m.players.map(p=>p.type==='human'?{...p,profile:normalizeProfile(p.profile||state.settings.profile)}:p),uiRevision:game.uiRevision};
- try{await update(s=>{if(s.records.some(r=>r.id===m.id))throw Error('이미 완료된 경기입니다.');if(!s.pending.some(x=>x.id===m.id))s.pending.push(m);if(!m.seasonId)s.settings.recent[m.gameId]=new Date().toISOString();});cancelModal();const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=m.gameName;$('#game-close').onclick=()=>{if(confirm('경기를 나갈까요? 저장된 진행은 동일 경기에서 다시 시작할 수 있습니다.'))ctrl.abort();};let savedOnce=false;await connectGame({match:await liveMatch(m),container:$('#game-frame'),onStatus:x=>$('#game-status').textContent=x,signal:ctrl.signal,onResult:r=>persistResult(m,r),onSaved:()=>{savedOnce=true;$('#game-close').onclick=()=>ctrl.abort();toast('경기 결과 저장 완료');}});if(!savedOnce)toast('경기 결과 저장 완료');}catch(e){toast(e.message);}finally{await leaveGameFullscreen();activeController=null;delete document.documentElement.dataset.baBusy;$('#game-overlay').hidden=true;$('#game-frame').replaceChildren();render();}
+ let rematchRequested=false;
+ try{await update(s=>{if(s.records.some(r=>r.id===m.id))throw Error('이미 완료된 경기입니다.');if(!s.pending.some(x=>x.id===m.id))s.pending.push(m);if(!m.seasonId)s.settings.recent[m.gameId]=new Date().toISOString();});cancelModal();const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=m.gameName;$('#game-close').onclick=()=>{if(confirm('경기를 나갈까요? 저장된 진행은 동일 경기에서 다시 시작할 수 있습니다.'))ctrl.abort();};let savedOnce=false;await connectGame({match:await liveMatch(m),container:$('#game-frame'),onStatus:x=>$('#game-status').textContent=x,signal:ctrl.signal,onResult:r=>persistResult(m,r),onRematch:!m.seasonId&&m.mode==='play'?()=>{rematchRequested=true;}:undefined,onSaved:()=>{savedOnce=true;$('#game-close').onclick=()=>ctrl.abort();toast('경기 결과 저장 완료');}});if(!savedOnce)toast('경기 결과 저장 완료');}catch(e){toast(e.message);}finally{await leaveGameFullscreen();activeController=null;delete document.documentElement.dataset.baBusy;$('#game-overlay').hidden=true;$('#game-frame').replaceChildren();render();}
+ if(rematchRequested){
+  const next=makeMatch(game,m.players.map(p=>p.type==='human'?{id:HUMAN,profile:p.profile}:p.character),{mode:'play',competition:m.competition});
+  if(m.options)next.options={...m.options};
+  await runMatch(next);
+ }
 }
 function showNetwork(g,code=''){
  if(activeController||autoController){toast('진행 중 경기를 먼저 종료하세요.');return;}
@@ -333,4 +339,3 @@ function openSettings(){showModal('아카이브 설정','<section class="setting
 
 }
 $('#settings').onclick=openSettings;window.addEventListener('hashchange',nav);initPwa();init();
-

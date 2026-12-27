@@ -117,11 +117,25 @@ with sync_playwright() as pw:
     game_frame.locator('#finish:not([disabled])').wait_for()
     assert game_frame.locator('body').evaluate("()=>current.players[0].profile.name==='프로필 테스트' && current.players[0].profile.portrait.startsWith('data:image/')")
     assert game_frame.locator('body').evaluate("()=>current.players[1].character.portrait.startsWith('data:image/webp;base64,') && Object.keys(current.players[1].character.expressions).length===5")
+    first_match=game_frame.locator('body').evaluate("()=>current.matchId")
+    assert game_frame.locator('body').evaluate("()=>current.rematchAllowed===true")
+    # Premature rematches cannot replace an unsaved match.
+    game_frame.locator('body').evaluate("()=>post('REMATCH',{matchId:current.matchId,gameId:current.gameId})")
+    p.wait_for_timeout(150)
+    assert game_frame.locator('body').evaluate("()=>current.matchId")==first_match
     p.frame_locator('#game-frame iframe').get_by_role('button',name='Finish fixture').click()
     p.locator('#game-status').get_by_text('저장 완료 · 결과 확인 후 나가기').wait_for()
-    p.wait_for_timeout(400)
+    p.wait_for_function("id=>localStorage.getItem('fixture-ack')===id",arg=first_match)
+    game_frame.locator('body').evaluate("()=>post('REMATCH',{matchId:current.matchId,gameId:current.gameId})")
+    p.wait_for_function("id=>{try{const f=document.querySelector('#game-frame iframe');const m=f?.contentWindow?.eval('current?.matchId');return !!m&&m!==id;}catch(e){return false;}}",arg=first_match,timeout=15000)
+    game_frame.locator('#finish:not([disabled])').wait_for()
+    assert game_frame.locator('body').evaluate("()=>current.players[0].profile.name==='프로필 테스트' && current.players[1].character.id==='rapi'")
+    second_match=game_frame.locator('body').evaluate("()=>current.matchId")
+    assert second_match != first_match
+    game_frame.get_by_role('button',name='Finish fixture').click()
+    p.locator('#game-status').get_by_text('저장 완료 · 결과 확인 후 나가기').wait_for()
+    p.wait_for_function("id=>localStorage.getItem('fixture-ack')===id",arg=second_match)
     assert p.locator('#game-overlay').is_visible()
-    assert p.evaluate("localStorage.getItem('fixture-ack')") is not None
     dialogs=[]
     on_dlg=lambda d:(dialogs.append(d.message),d.dismiss())
     p.on('dialog',on_dlg)
@@ -130,8 +144,8 @@ with sync_playwright() as pw:
     p.remove_listener('dialog',on_dlg)
     assert not dialogs, f'Unexpected confirm dialog after save: {dialogs}'
     p.get_by_role('link',name='기록').click();p.locator('.record-row').wait_for()
-    assert p.locator('.record-row').count()==1
-    p.reload();p.locator('.record-row').wait_for();assert p.locator('.record-row').count()==1
+    assert p.locator('.record-row').count()==2
+    p.reload();p.locator('.record-row').wait_for();assert p.locator('.record-row').count()==2
     p.get_by_role('link',name='리그').click();p.get_by_role('button',name='새 시즌').click();p.locator('#season-n').select_option('4');p.get_by_role('button',name='시즌 생성').click()
     p.get_by_text('정규리그 순위표').wait_for()
     p.get_by_role('button',name='AI 경기 진행').click()

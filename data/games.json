@@ -111,11 +111,11 @@
       "networkVersion": 1,
       "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.png",
       "protocolVersion": 1,
-      "uiRevision": 3,
+      "uiRevision": 4,
       "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 4419898,
-      "sha256": "c5f3cdfa87e0e72fa7c40bae942de89fec6cc0145ab9ce2e99c7e740ed65f111"
+      "bytes": 4422168,
+      "sha256": "8f47551b80d18f4be8e0d87ed14ff854265772f1b58b6451823c42472f232286"
     },
     {
       "id": "exploding-kittens",
