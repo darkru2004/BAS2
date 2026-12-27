@@ -28,4 +28,4 @@
 - [PLATFORM.md](PLATFORM.md): 플랫폼 본체·캐시·리그·운영 및 로드맵 설계 (**V2.11**)
 
 ## 케이스 파일럿 (V2.11 유지)
-- 다음 신규 게임 1개만 [BAS2 CASE 0.1.0](case/README.md) 적용. 기존 등록 게임은 소급 변경하지 않는다. 게임 개발자는 케이스 코드를 수정하거나 재작성하지 않고 게임별 엔진·UI를 정해진 함수에 연결한다. 실검수 후 채택 결정.
+- 다음 신규 게임 1개만 [BAS2-CASE-0.1.0.zip](https://drive.google.com/file/d/1LMoqctIThbvS4bzRfv0dgUYLabAmHiKH/view?usp=drivesdk) ([공식 안내](https://github.com/darkru2004/BAS2/tree/main/case)) 적용. 기존 등록 게임은 소급 변경하지 않는다. 게임 개발자는 케이스 코드를 수정하거나 재작성하지 않고 게임별 엔진·UI를 정해진 함수에 연결한다. 실검수 후 채택 결정.

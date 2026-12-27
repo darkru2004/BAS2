@@ -70,5 +70,5 @@
 
 ## 다음 신규 게임 한정 — BAS2 CASE 파일럿
 
-- [case/README.md](case/README.md)의 공식 원본 케이스를 게임 HTML에 빌드 시 정적 삽입. BAS2 플랫폼 런타임이나 기존 게임은 변경하지 않는다.
+- [BAS2-CASE-0.1.0.zip](https://drive.google.com/file/d/1LMoqctIThbvS4bzRfv0dgUYLabAmHiKH/view?usp=drivesdk) ([공식 안내](https://github.com/darkru2004/BAS2/tree/main/case))의 원본 케이스를 게임 HTML에 빌드 시 정적 삽입. BAS2 플랫폼 런타임이나 기존 게임은 변경하지 않는다.
 - 파일럿 등록은 아카이브 담당자가 최종 파일을 직접 검증한 뒤 `register-game.mjs ... --case-pilot --report <archive-generated-report.json>`를 사용한다. caseVersion 등록본은 리포트 없이는 차단한다. BAG1 실제 배포 URL 확인 후 BAS2 공개, 실패 시 등록 중단.

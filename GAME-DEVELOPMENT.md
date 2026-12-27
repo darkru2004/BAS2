@@ -4,6 +4,8 @@
 
 **최신 규격 원본:** [BAS2 main의 GAME-DEVELOPMENT.md](https://github.com/darkru2004/BAS2/blob/main/GAME-DEVELOPMENT.md). 작업 착수 시 현재 버전을 확인한다. Drive 사본이 오래되었거나 이전 ZIP/HANDOFF의 규격과 충돌하면 main이 우선한다. V1.x의 차콜/네이비 배경, 860~900px 높이 허용 범위, 임의 박스 폭·각도, 별도 책등 생성 규칙은 폐기되었다.
 
+**다음 신규 게임 1개: 케이스 파일럿.** 제작 시작 전 [BAS2-CASE-0.1.0.zip](https://drive.google.com/file/d/1LMoqctIThbvS4bzRfv0dgUYLabAmHiKH/view?usp=drivesdk)을 실제 다운로드·압축 해제한다. `case/README.md` 및 `starter/`에 맞춰 개발하고 케이스는 수정하지 않는다. 이하 §3은 케이스 내부 계약이므로 직접 재구현하지 않는다. 기존 게임 및 다른 신규 게임은 파일럿 채택 결정 전까지 종전 규격을 유지한다.
+
 ### 개발 참고 자료
 - **필수 실제 캐릭터 PNG 50종:** [BAS2-CHARACTER-PNG-50.zip](https://drive.google.com/file/d/1_plJ9ErJXuXlDEIHiOnu6ziTYuxUo3gK/view?usp=drivesdk) (2026-12-27 확인: 9,245,373 bytes, 384×512 RGBA PNG 50장과 index.json, SHA-256 `e5b4d52c527acf0649e2a5a4ef64a51ff8a940000af047d077b6e2adb9f0dbcd`; 자료 갱신 시 최신 팩 우선). 작업 공간에 없으면 Drive에서 직접 내려받고 압축 해제한다. 링크 확인만으로 확보 완료가 아니다.
 - **필수 공용 엔진 참조팩(신규·이전 공통):** [S1-SHARED-REFERENCE.zip](https://drive.google.com/file/d/1ODsseQTH5KzYxBMZtoMrOOXVxE2dGPvW/view?usp=drivesdk). 이름에 S1이 들어가지만 구 운영 규격이 아니라 재사용 가능한 현행 개발 자산이다. 실제 내려받아 압축을 풀고 `sdk/src/fx.js`, `fxscenes.js`, `number-motion.js`, `board-drag.js`, `button-art-fx.js`, `dice-fx.js`, `sdk/core/render-budget.js`, `sdk/core/sounds.js`/`sdk/src/sounds.js` 및 의존성을 확인한다(2026-12-27 실제 ZIP 확인). 게임에 필요한 엔진을 내부에 내장·연결한다. 테마/공용 UI/폐기 SDK 연결은 가져오지 않는다. 파일 미확보를 이유로 임의 생략하지 말고 다운로드 실패를 보고하고 시안 전에 중단한다.
@@ -263,5 +265,5 @@ CODE ZERO는 제작 방식 규정이며, **최소 시각·플레이 품질 기�
 
 ## 다음 신규 게임 한정 — BAS2 CASE 0.1.0 파일럿
 
-- [공식 케이스·스타터·빌더·검증기](case/README.md)부터 확보한다. 케이스가 §3 메시지 계약을 소유하므로 게임 개발자는 직접 구현하지 않는다. 게임별 규칙·AI·UI·아트·음원·공용 FX·대사와 실검수 기준은 그대로 유지한다. 기존 등록 게임은 소급하지 않는다.
+- [BAS2-CASE-0.1.0.zip](https://drive.google.com/file/d/1LMoqctIThbvS4bzRfv0dgUYLabAmHiKH/view?usp=drivesdk) ([공식 케이스·스타터·빌더·검증기](https://github.com/darkru2004/BAS2/tree/main/case))부터 확보한다. 케이스가 §3 메시지 계약을 소유하므로 게임 개발자는 직접 구현하지 않는다. 게임별 규칙·AI·UI·아트·음원·공용 FX·대사와 실검수 기준은 그대로 유지한다. 기존 등록 게임은 소급하지 않는다.
 - 케이스를 수정하지 않고 공식 빌더로 생성한 단일 HTML을 첫 플레이부터 마지막 검수까지 사용한다. 아카이브 담당이 최종 바이트의 브라우저 검사 리포트를 직접 생성한다. 파일럿 결과 검토 뒤 일반 적용을 결정한다.
