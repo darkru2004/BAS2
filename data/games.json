@@ -23,13 +23,13 @@
       ],
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.png",
       "protocolVersion": 1,
-      "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 4020185,
-      "sha256": "788c1120442363fd7861254c2dbdf17ee32cd1048906793a5aedb0ef92de6bf4",
       "networkVersion": 1,
-      "uiRevision": 5,
+      "uiRevision": 6,
       "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.png",
-      "onlineBots": true
+      "onlineBots": true,
+      "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
+      "bytes": 4020395,
+      "sha256": "8a24654236f2e70bfd31ce161be6c975545b361ccb22939becba83e27df22e72"
     },
     {
       "id": "for-sale",
@@ -177,12 +177,12 @@
         "sdk/src/fx.js"
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
-      "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 6764583,
-      "sha256": "c00036667e20491d7c739376129967cdaffa2598ae7819e4b256d98f9e92058a",
-      "spine": "https://darkru2004.github.io/BAG1/azul/spine.png",
       "onlineBots": true,
-      "uiRevision": 3
+      "uiRevision": 4,
+      "spine": "https://darkru2004.github.io/BAG1/azul/spine.png",
+      "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
+      "bytes": 6766908,
+      "sha256": "6c49b91cf1b55e17ee90afc3d37417e14508c8a061f84383ea1e5502d26f7b70"
     },
     {
       "id": "cartographers",
