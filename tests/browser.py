@@ -193,6 +193,16 @@ with sync_playwright() as pw:
             assert p.locator('.nav-icon').count()==4
             assert p.locator('.brand-logo').evaluate('im=>im.complete&&im.naturalWidth>0')
             assert p.locator('.topbar').evaluate("e=>getComputedStyle(e).backgroundImage.includes('P05-header-backplate')")
+            # Archived textures cannot tile, and both trait rows must remain
+            # inside the true nine-slice card frame instead of the ornament.
+            assert p.evaluate("""()=>{const a=getComputedStyle(document.querySelector('#app'),'::before');return a.position==='fixed'&&a.backgroundRepeat.split(',').every(x=>x.trim()==='no-repeat')&&a.backgroundSize.includes('cover')}""")
+            if tab=='characters':
+                assert p.locator('.character-card').count()==50
+                assert p.locator('.character-card').evaluate_all("""cards=>cards.every(c=>{
+                    const b=c.getBoundingClientRect(),cs=getComputedStyle(c),edge=parseFloat(cs.borderBottomWidth),items=[...c.querySelectorAll('.trait-item')];
+                    return edge>=10&&cs.borderImageSource.includes('P17-universal-content-panel')&&items.length===4&&items.every(e=>{const r=e.getBoundingClientRect(),bar=e.querySelector('i').getBoundingClientRect();return r.left>=b.left+edge-1&&r.right<=b.right-edge+1&&r.bottom<=b.bottom-edge-3&&bar.width>15&&bar.height>=8;})&&items[0].getBoundingClientRect().bottom<items[2].getBoundingClientRect().top;
+                })"""),(width,height)
+
             p.screenshot(path=f'/tmp/bas2-art-{width}-{tab}.png')
     ctx.close()
     # Real service worker install, offline reload, cache isolation and update gating.

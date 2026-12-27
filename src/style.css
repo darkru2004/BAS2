@@ -106,12 +106,17 @@ html,body{background:#14241e}
 body[data-archive-tab="characters"]{--wood:url('../data/archive-art/texture-02.webp')}
 body[data-archive-tab="league"]{--wood:url('../data/archive-art/texture-03.webp')}
 body[data-archive-tab="records"]{--wood:url('../data/archive-art/texture-04.webp')}
-#app{max-width:1050px;min-height:100dvh;margin:auto;position:relative;
+/* A single, viewport-height backing: never repeat a cropped full cabinet.
+   The textured backing and side columns stay behind scrollable content. */
+#app{max-width:1050px;min-height:100dvh;margin:auto;position:relative;isolation:isolate;
+ background-color:transparent;box-shadow:0 0 32px #000b}
+#app::before{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0 auto 0 50%;
+ width:min(100%,1050px);transform:translateX(-50%);
+ background-color:#35251a;
  background-image:var(--column),var(--column),var(--wood);
- background-position:left top,right top,center top;
- background-size:clamp(9px,2.5vw,24px) 100%,clamp(9px,2.5vw,24px) 100%,100% auto;
- background-repeat:no-repeat,no-repeat,repeat-y;
- background-color:#35251a;box-shadow:0 0 32px #000b}
+ background-position:left top,right top,center center;
+ background-size:clamp(9px,2.5vw,24px) 100%,clamp(9px,2.5vw,24px) 100%,cover;
+ background-repeat:no-repeat;}
 .topbar{height:calc(70px + env(safe-area-inset-top));padding:calc(10px + env(safe-area-inset-top)) 18px 10px;gap:10px;background:#38271c url('../data/archive-art/P05-header-backplate.webp') center/100% 100% no-repeat;backdrop-filter:none;border:0;}
 .brand{flex:1;min-width:0;justify-content:center;padding-left:34px;}
 .brand-logo{display:block;width:min(100%,300px);max-height:48px;object-fit:contain}
@@ -160,25 +165,28 @@ input::placeholder{color:#dbcbb1;opacity:.88}
 :is(#modal,#library-picker) button[data-close],#library-picker .library-choice-close{width:34px;height:34px;min-height:34px;background:var(--close-art) center/22px 22px no-repeat;border:0;}
 .library-choice-actions button{white-space:normal;line-height:1.15}
 .character-grid{gap:13px;grid-template-columns:repeat(2,minmax(0,1fr))}
-#app .character-card{display:block;padding:5px 5px 9px;border:0;border-radius:0;background:var(--panel-art) center/100% 100% no-repeat;box-shadow:0 2px 5px #0008;min-width:0;}
+/* Nine-slice the actual frame instead of stretching its bottom edge under the
+   traits; both rows now occupy the protected central panel area. */
+#app .character-card{display:block;padding:1px 1px 5px;border:10px solid transparent;border-image:var(--panel-art) 82 fill / 10px stretch;border-radius:0;background:none;box-shadow:0 2px 5px #0008;min-width:0;align-self:start;}
 .portrait{background:transparent;border:0;border-radius:0;overflow:visible;aspect-ratio:768/931;color:#fff0d7}
 .portrait:before{content:"";position:absolute;inset:8% 11% 9%;background:var(--avatar-color,#70614a);box-shadow:inset 0 0 20px #0009;z-index:0}
 .portrait img{position:absolute;inset:8% 11% 9%;width:78%;height:83%;object-fit:contain;object-position:center bottom;z-index:1;}
 .portrait:after{content:"";position:absolute;inset:0;box-shadow:none;background:url('../data/archive-art/P14-universal-portrait-frame.webp') center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .portrait .initial{position:relative;z-index:1}
 .portrait .level{right:2%;top:auto;bottom:2%;width:39px;height:39px;display:grid;place-items:center;z-index:3;background:url('../data/archive-art/P16-universal-medallion.webp') center/contain no-repeat;color:#39200b;font-size:10px;font-weight:900;padding:0;border:0;text-shadow:0 1px #e8bb70}
-.character-meta{padding:0 6px}
+.character-meta{padding:0 3px}
 .character-meta strong{background:var(--nameplate) center/100% 100% no-repeat;color:#41260e;font-size:14px;font-weight:850;min-height:26px;padding:4px 6px;line-height:1.25;overflow-wrap:anywhere}
-.trait-mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px;margin:5px 4px 0}
-.trait-item{display:flex;align-items:center;gap:3px;min-width:0}
+.trait-mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;margin:7px 1px 2px}
+.trait-item{display:flex;align-items:center;gap:4px;min-width:0;min-height:18px}
 .trait-item:before{content:"";width:14px;height:15px;flex:0 0 14px;background-position:center;background-size:contain;background-repeat:no-repeat}
 .trait-aggression:before{background-image:url('../data/archive-art/P37-aggression.webp')}
 .trait-risk:before{background-image:url('../data/archive-art/P38-risk.webp')}
 .trait-patience:before{background-image:url('../data/archive-art/P39-patience.webp')}
 .trait-bluff:before{background-image:url('../data/archive-art/P40-bluff.webp')}
-.trait-mini i{flex:1;height:6px;border-radius:0;}
+.trait-mini i{display:block;flex:1 1 0;min-width:0;height:8px;border-radius:0;}
 .trait-mini i,.progress{background:var(--progress-track) center/100% 100% no-repeat}
 .trait-mini i:before,.progress i{background:var(--progress-fill) center/100% 100% no-repeat;border-radius:0}
+.trait-mini i:before{width:100%;clip-path:inset(0 calc(100% - var(--v)) 0 0)}
 .progress{height:10px}
 .panel,.stat,.empty{border:14px solid transparent;border-image:var(--panel-art) 90 fill / 14px stretch;background:none;border-radius:0;box-shadow:none;}
 .panel{padding:5px 4px}
@@ -208,8 +216,9 @@ body[data-archive-tab="records"] .empty-mark{background-image:url('../data/archi
  .library-page{--spine-height:200px;--shelf-plank:17px}
  .spine-grid{column-gap:5px;padding-inline:12px;}
  .character-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+ #app .character-card{border-width:13px;border-image-width:13px;padding-bottom:6px}
  .character-meta strong{font-size:17px}
- .trait-mini i{height:8px}.trait-item:before{width:17px;height:18px;flex-basis:17px}
+ .trait-mini i{height:10px}.trait-item{min-height:22px}.trait-item:before{width:17px;height:18px;flex-basis:17px}
  .filter{font-size:14px;padding-inline:18px}
  .toolbar select{max-width:140px;font-size:13px}
  .title-left h1{padding-inline:24px}
@@ -217,6 +226,7 @@ body[data-archive-tab="records"] .empty-mark{background-image:url('../data/archi
 }
 @media(min-width:900px) and (orientation:landscape){
  #app,.topbar,main{max-width:1200px}
+ #app::before{width:min(100%,1200px)}
  .bottom-nav{width:min(100%,1200px)}
  .topbar{height:calc(70px + env(safe-area-inset-top))}
  #main{padding-top:15px}
