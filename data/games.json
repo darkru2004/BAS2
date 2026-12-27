@@ -344,6 +344,39 @@
       "entry": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/index.html",
       "bytes": 9172218,
       "sha256": "e9da3650269bbc85053b1d8a552a057043148086567de1339e446148138a1934"
+    },
+    {
+      "id": "7-wonders-duel",
+      "nameKo": "세븐 원더스 듀얼",
+      "nameEn": "7 Wonders Duel",
+      "title": "7 Wonders Duel",
+      "titleKo": "세븐 원더스 듀얼",
+      "version": "1.0.0",
+      "uiRevision": 1,
+      "entry": "https://darkru2004.github.io/BAG1/7-wonders-duel/index.html",
+      "supportedPlayers": [
+        2
+      ],
+      "leaguePlayers": [
+        2
+      ],
+      "players": {
+        "min": 2,
+        "max": 2
+      },
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "onlineBots": false,
+      "cover": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/spine.png",
+      "bgm": "assets/bgm.mp3",
+      "bytes": 10516853,
+      "sha256": "9365adb702c3994e09fb9e9765cf9adb6be2f0d69ed659d54d35fff567533a9e"
     }
   ]
 }
