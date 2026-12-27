@@ -310,6 +310,40 @@
       "sha256": "771c4d76ed089f5ffec5a0181b89ec935e5f5c011aa8f753c6e29c65b4ae6907",
       "onlineBots": true,
       "uiRevision": 1
+    },
+    {
+      "id": "quacks-of-quedlinburg",
+      "nameKo": "돌팔이 약장수들",
+      "nameEn": "The Quacks of Quedlinburg",
+      "version": "1.0.0",
+      "players": {
+        "min": 2,
+        "max": 4
+      },
+      "supportedPlayers": [
+        2,
+        3,
+        4
+      ],
+      "leaguePlayers": [
+        2,
+        3,
+        4
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "onlineBots": true,
+      "uiRevision": 1,
+      "cover": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/spine.png",
+      "entry": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/index.html",
+      "bytes": 9169926,
+      "sha256": "3004a20a34a85d89600859229eb23578a43aace44f924304851780c941c129bb"
     }
   ]
 }
