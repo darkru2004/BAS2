@@ -177,11 +177,30 @@ with sync_playwright() as pw:
     p.set_viewport_size({'width':800,'height':1200})
     assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
     ctx.close()
+    # Archive art: all shipped images decode, all four tabs fit the three target
+    # orientations, and no image-based controls disappear on resize.
+    ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers='block')
+    p=init_page(ctx);p.goto(base);wait_for_catalog(p)
+    art_paths=['/'+str(x.relative_to(root)) for x in sorted((root/'data/archive-art').glob('*.webp'))]
+    assert len(art_paths)==49
+    assert p.evaluate("""async paths=>{const decoded=await Promise.all(paths.map(async path=>{const im=new Image();im.src=path;await im.decode();return im.naturalWidth>0&&im.naturalHeight>0}));return decoded.every(Boolean)}""",art_paths)
+    for width,height in [(390,844),(750,1200),(1200,750)]:
+        p.set_viewport_size({'width':width,'height':height})
+        for tab in ['library','characters','league','records']:
+            p.locator(f'.bottom-nav [data-tab="{tab}"]').click()
+            p.wait_for_function("(tab)=>document.body.dataset.archiveTab===tab",arg=tab)
+            assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth'),(width,height,tab)
+            assert p.locator('.nav-icon').count()==4
+            assert p.locator('.brand-logo').evaluate('im=>im.complete&&im.naturalWidth>0')
+            assert p.locator('.topbar').evaluate("e=>getComputedStyle(e).backgroundImage.includes('P05-header-backplate')")
+            p.screenshot(path=f'/tmp/bas2-art-{width}-{tab}.png')
+    ctx.close()
     # Real service worker install, offline reload, cache isolation and update gating.
     ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True)
     p=init_page(ctx);p.goto(base);wait_for_catalog(p)
     p.wait_for_function("navigator.serviceWorker.controller !== null")
     assert p.evaluate("async () => (await navigator.serviceWorker.getRegistration()).scope") == base+"/"
+    assert p.evaluate("""async()=>{const c=await caches.open('bas2-shell-test-a');return (await c.keys()).filter(r=>r.url.includes('/data/archive-art/')).length===49}""")
     p.evaluate("async () => {const c=await caches.open('boardarchive-s1-test');await c.put('/s1-test',new Response('keep'));await fetch('/tests/fixtures/index.html')}")
     assert p.evaluate("""async () => {const c=await caches.open('bas2-shell-test-a');return !(await c.match('/tests/fixtures/index.html'))&&(await caches.keys()).includes('boardarchive-s1-test')}""")
     p.get_by_role('link',name='캐릭터').click();p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth > 0")
