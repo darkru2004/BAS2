@@ -19,6 +19,7 @@ export function connectGame({match,container,onStatus=()=>{},onResult,onSaved,on
    }
    if(!started||p?.matchId!==match.id)return;
    if(m.type==='ERROR'){finish(Error(typeof p.message==='string'?p.message.slice(0,150):'게임에서 오류가 발생했습니다.'));return;}
+   // Only a persisted match can request a new archive-owned match or exit.
    if(m.type==='REMATCH'||m.type==='EXIT'){
     if(!saved||auto||p?.gameId!==match.gameId)return;
     if(m.type==='REMATCH'){if(typeof onRematch!=='function')return;onRematch(normalized);}

@@ -143,9 +143,9 @@ with sync_playwright() as pw:
     p.locator('#game-overlay').wait_for(state='hidden')
     p.remove_listener('dialog',on_dlg)
     assert not dialogs, f'Unexpected confirm dialog after save: {dialogs}'
-    p.get_by_role('link',name='기록').click();p.locator('.record-row').wait_for()
+    p.get_by_role('link',name='기록').click();p.locator('.record-row').first.wait_for()
     assert p.locator('.record-row').count()==2
-    p.reload();p.locator('.record-row').wait_for();assert p.locator('.record-row').count()==2
+    p.reload();p.locator('.record-row').first.wait_for();assert p.locator('.record-row').count()==2
     p.get_by_role('link',name='리그').click();p.get_by_role('button',name='새 시즌').click();p.locator('#season-n').select_option('4');p.get_by_role('button',name='시즌 생성').click()
     p.get_by_text('정규리그 순위표').wait_for()
     p.get_by_role('button',name='AI 경기 진행').click()
