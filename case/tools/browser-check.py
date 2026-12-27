@@ -17,7 +17,7 @@ window.addEventListener('message',e=>{
  if(type==='NET_SEND'&&!off.has(seat)&&!off.has(payload.to)&&f[payload.to])
   send(payload.to,'NET_RECEIVE',{matchId:payload.matchId,from:seat,data:payload.data});
 });
-window.status=(matchId,n)=>{for(let i=0;i<n;i++)send(i,'NET_STATUS',{matchId,seat:i,online:!off.has(i),locked:true,count:n,seats:Array.from({length:n},(_,seat)=>({seat,online:!off.has(seat),compatible:!off.has(seat)}))})};
+window.sendPresence=(matchId,n)=>{for(let i=0;i<n;i++)send(i,'NET_STATUS',{matchId,seat:i,online:!off.has(i),locked:true,count:n,seats:Array.from({length:n},(_,seat)=>({seat,online:!off.has(seat),compatible:!off.has(seat)}))})};
 window.summaries=()=>f.map(x=>{const t=x.contentWindow.__BAS2_CASE_TEST__;const {view,context}=t.inspect();return {managed:t.managed,phase:context?.phase,matchId:context?.matchId,revision:context?.revision,actors:view?.actors,waiting:context?.waiting,acked:context?.acked,seat:context?.seat,error:context?.error};});
 window.step=()=>{for(const x of f){const t=x.contentWindow.__BAS2_CASE_TEST__;if(t.inspect().context?.phase==='running')t.step();}};
 </script><body></body>"""
@@ -88,7 +88,7 @@ def main():
                     packet=dict(s)
                     if online:packet.update(seed=s['seed'] if seat==0 else 0,network={'version':1,'seat':seat,'hostSeat':0})
                     page.evaluate('([seat,p])=>send(seat,"START",p)',[seat,packet])
-                if online:page.evaluate('([id,h])=>status(id,h)',[s['matchId'],h])
+                if online:page.evaluate('([id,h])=>sendPresence(id,h)',[s['matchId'],h])
             try:
                 if name=='standalone':
                     page.goto(base+'/game/index.html?baCaseTest=1')
@@ -113,8 +113,8 @@ def main():
                     launch(s,max(1,h),online)
                     if online:
                         page.wait_for_function("()=>summaries().every(x=>['running','completed'].includes(x.phase))",timeout=15000)
-                        page.evaluate('id=>{off.add(1);status(id,f.length)}',s['matchId']);page.wait_for_timeout(100)
-                        page.evaluate('id=>{off.delete(1);status(id,f.length)}',s['matchId'])
+                        page.evaluate('id=>{off.add(1);sendPresence(id,f.length)}',s['matchId']);page.wait_for_timeout(100)
+                        page.evaluate('id=>{off.delete(1);sendPresence(id,f.length)}',s['matchId'])
                         page.wait_for_function("()=>messages.filter(m=>m.type==='NET_SEND'&&m.seat===1&&m.payload.data.kind==='sync').length>=2",timeout=15000)
                     deadline=time.monotonic()+args.timeout
                     while True:
