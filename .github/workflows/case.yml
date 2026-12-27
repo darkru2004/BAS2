@@ -1,0 +1,40 @@
+name: BAS2 case pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'case/**'
+      - 'tools/register-game.mjs'
+      - '.github/workflows/case.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'case/**'
+      - 'tools/register-game.mjs'
+      - '.github/workflows/case.yml'
+      - 'src/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test case/tests/controller.test.mjs tests/core.test.mjs tests/network.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: node case/tests/build-fixture.mjs "$RUNNER_TEMP/case-fixture"
+      - run: python case/tools/browser-check.py "$RUNNER_TEMP/case-fixture" "$RUNNER_TEMP/case-report.json" --fixture --timeout 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bas2-case-fixture-report
+          path: ${{ runner.temp }}/case-report.json
