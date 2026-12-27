@@ -95,7 +95,7 @@
       "id": "jaipur",
       "nameKo": "자이푸르",
       "nameEn": "Jaipur",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "players": {
         "min": 2,
         "max": 2
@@ -111,11 +111,11 @@
       "networkVersion": 1,
       "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.png",
       "protocolVersion": 1,
-      "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 4411677,
-      "sha256": "951e27e17426873608b9e318559b65bf405f5752b12b3ebec29cda0f5c109c4c",
       "uiRevision": 3,
-      "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.png"
+      "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.png",
+      "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
+      "bytes": 4419898,
+      "sha256": "c5f3cdfa87e0e72fa7c40bae942de89fec6cc0145ab9ce2e99c7e740ed65f111"
     },
     {
       "id": "exploding-kittens",
