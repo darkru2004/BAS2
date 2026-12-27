@@ -111,11 +111,11 @@
       "networkVersion": 1,
       "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.png",
       "protocolVersion": 1,
-      "uiRevision": 4,
+      "uiRevision": 5,
       "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 4422168,
-      "sha256": "8f47551b80d18f4be8e0d87ed14ff854265772f1b58b6451823c42472f232286"
+      "bytes": 4427619,
+      "sha256": "8c1cf420c0f75710f15896b0e1dd67fea39485caec66da620a5b83beef05616c"
     },
     {
       "id": "exploding-kittens",
@@ -208,10 +208,10 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
-      "bytes": 3888042,
-      "sha256": "0655c0e6b747bbbf6c06f6b07f040b17c7f45241f17c78bbfd67261be26d6241",
+      "bytes": 3893594,
+      "sha256": "6044a13d1bb1e94f1b5c75595930bd35d7a35bcd62c0cb5e9e8763c25992f782",
       "spine": "https://darkru2004.github.io/BAG1/cartographers/assets/spine.png",
-      "uiRevision": 2,
+      "uiRevision": 3,
       "onlineBots": true
     },
     {
@@ -237,10 +237,10 @@
       "networkVersion": 1,
       "orientation": "portrait",
       "entry": "https://darkru2004.github.io/BAG1/patchwork/index.html",
-      "bytes": 6294457,
-      "sha256": "c61fc010468cb328914cbf189bca21d8287b6f7071ceec59ea9e5e2c73638657",
+      "bytes": 6300040,
+      "sha256": "3bccd2229e8594dd9271021bce7198d913de7de8f457644ecfbe034598c88968",
       "spine": "https://darkru2004.github.io/BAG1/patchwork/assets/spine.png",
-      "uiRevision": 3
+      "uiRevision": 4
     },
     {
       "id": "ticket-to-ride-nordic",
