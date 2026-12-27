@@ -338,12 +338,12 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "onlineBots": true,
-      "uiRevision": 1,
+      "uiRevision": 2,
       "cover": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/index.html",
-      "bytes": 9169926,
-      "sha256": "3004a20a34a85d89600859229eb23578a43aace44f924304851780c941c129bb"
+      "bytes": 9172218,
+      "sha256": "e9da3650269bbc85053b1d8a552a057043148086567de1339e446148138a1934"
     }
   ]
 }
