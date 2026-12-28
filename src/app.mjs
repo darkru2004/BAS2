@@ -1,6 +1,6 @@
 import {networkCounts,readInvite} from './network.mjs?v=__BAS2_BUILD__';
 import {openLobby,probe} from './network-ui.mjs?v=__BAS2_BUILD__';
-import {normalizeResult as normalizeNetworkResult,HUMAN,TRAITS,uid,shuffle,rng,validateCharacters,validImage,catalogEntry,makeMatch,createSeason,regularStandings,pendingRound,stageName,standings,acceptLeague,label as originalLabel,normalizeProfile,gameFrameURL} from './core.mjs?v=__BAS2_BUILD__';
+import {normalizeResult as normalizeNetworkResult,HUMAN,TRAITS,uid,shuffle,rng,validateCharacters,validImage,catalogEntry,makeMatch,createSeason,regularStandings,pendingRound,stageName,standings,acceptLeague,label as originalLabel,normalizeProfile,gameFrameURL,gameOptionSpecs,gameOptionValues} from './core.mjs?v=__BAS2_BUILD__';
 import {readState,mutate,exportBackup,mergeBackup,initialState} from './storage.mjs?v=__BAS2_BUILD__';
 import {connectGame} from './connection.mjs?v=__BAS2_BUILD__';
 import {initPwa,mountPwaSettings} from './pwa.mjs?v=__BAS2_BUILD__';
@@ -184,19 +184,20 @@ async function liveMatch(m){
   return {...p,character:{...p.character,portrait,...(expressions?{expressions:{...expressions,neutral:portrait}}:{})}};
  }))};
 }
-function openGame(g){if(!g)return;if(navigator.onLine===false){toast('오프라인에서는 아카이브 본체만 사용할 수 있습니다. 연결 후 게임을 실행하세요.');return;}if(g.launchMode==='standalone'){void runStandalone(g);return;}const counts=g.supportedPlayers;let kind=g.modes.includes('competitive')?'competitive':g.modes.includes('coop')?'coop':'solo';let count=kind==='solo'?1:(counts.includes(4)?4:counts[0]);let picked=[];
+function openGame(g){if(!g)return;if(navigator.onLine===false){toast('오프라인에서는 아카이브 본체만 사용할 수 있습니다. 연결 후 게임을 실행하세요.');return;}if(g.launchMode==='standalone'){void runStandalone(g);return;}const counts=g.supportedPlayers;let kind=g.modes.includes('competitive')?'competitive':g.modes.includes('coop')?'coop':'solo';let count=kind==='solo'?1:(counts.includes(4)?4:counts[0]);let picked=[],gameOptions=gameOptionValues(g);
  const saved=state.pending.filter(m=>!m.seasonId&&m.gameId===g.id);
  const availableKinds=g.modes.filter(v=>['competitive','coop','solo'].includes(v));
  function form(){
   const usable=counts.filter(n=>kind==='solo'?n===1:kind==='competitive'?n>=2:true);if(!usable.includes(count))count=usable[0];
   while(picked.length<count-1){const id=shuffle(characters.filter(c=>!picked.includes(c.id)),rng((Math.random()*2**32)>>>0))[0]?.id;if(!id)break;picked.push(id);}picked=picked.slice(0,count-1);
-  showModal(g.nameKo,'<div class="form"><label>플레이 방식'+selection('game-mode',availableKinds.map(x=>[x,({competitive:'경쟁전',solo:'솔로',coop:'협력전'})[x]]),kind)+'</label><label>참가 인원'+selection('game-count',usable.map(n=>[n,n+'인']),count)+'</label><div id="opponents">'+picked.map((id,i)=>'<label>상대 '+(i+1)+selection('opponent-'+i,characters.map(c=>[c.id,c.name+' · Lv.'+c.skill]),id)+'</label>').join('')+'</div><button id="randomize">상대 무작위 선택</button><button id="launch" class="primary" '+(!count||storageError?'disabled':'')+'>경기 시작</button><div class="form-error" id="launch-error"></div></div>'+
-   (networkCounts(g).length?'<div class="button-row"><button class="primary" id="network-play">온라인 대전</button></div>':'')+
+  showModal(g.nameKo,'<div class="form"><label>플레이 방식'+selection('game-mode',availableKinds.map(x=>[x,({competitive:'경쟁전',solo:'솔로',coop:'협력전'})[x]]),kind)+'</label><label>참가 인원'+selection('game-count',usable.map(n=>[n,n+'인']),count)+'</label><div id="opponents">'+picked.map((id,i)=>'<label>상대 '+(i+1)+selection('opponent-'+i,characters.map(c=>[c.id,c.name+' · Lv.'+c.skill]),id)+'</label>').join('')+'</div><button id="randomize">상대 무작위 선택</button>'+gameOptionSpecs(g).map(o=>'<label>'+esc(o.label)+selection('game-option-'+o.id,o.choices.map(c=>[c.value,c.label]),gameOptions[o.id])+'</label>').join('')+'<button id="launch" class="primary" '+(!count||storageError?'disabled':'')+'>경기 시작</button><div class="form-error" id="launch-error"></div></div>'+
+   (networkCounts(g).length?'<div class="button-row"><button class="primary" id="network-play">온라인 '+(g.networkVariant==='coop'?'협력전':'대전')+'</button></div>':'')+
    (saved.length?'<h3 style="margin-top:18px">진행 중 경기</h3>'+saved.map(m=>'<div class="record-row"><div><strong>'+esc(m.gameName)+'</strong><p class="muted">'+stamp(m.createdAt)+'</p></div><button data-resume="'+esc(m.id)+'" '+(m.gameVersion!==g.version?'disabled':'')+'>이어하기</button><button class="danger" data-discard="'+esc(m.id)+'">정리</button></div>').join(''):''));
   if($('#network-play'))$('#network-play').onclick=()=>showNetwork(g);
+  for(const o of gameOptionSpecs(g))$('#game-option-'+o.id).onchange=e=>{gameOptions[o.id]=e.target.value;};
   $('#game-mode').onchange=e=>{kind=e.target.value;form();};$('#game-count').onchange=e=>{count=Number(e.target.value);form();};picked.forEach((_,i)=>$('#opponent-'+i).onchange=e=>{picked[i]=e.target.value;});
   $('#randomize').onclick=()=>{picked=[];form();};
-  $('#launch').onclick=async()=>{if(new Set(picked).size!==picked.length){$('#launch-error').textContent='서로 다른 캐릭터를 선택하세요.';return;}try{const players=[humanPlayer(),...picked.map(id=>addPortrait(charOf(id)))];const m=makeMatch(g,players,{competition:kind==='competitive'});m.options={variant:kind};await runMatch(m);}catch(e){toast(e.message);}};
+  $('#launch').onclick=async()=>{if(new Set(picked).size!==picked.length){$('#launch-error').textContent='서로 다른 캐릭터를 선택하세요.';return;}try{const players=[humanPlayer(),...picked.map(id=>addPortrait(charOf(id)))];const m=makeMatch(g,players,{competition:kind==='competitive'});m.options={variant:kind,...gameOptionValues(g,gameOptions)};await runMatch(m);}catch(e){toast(e.message);}};
   mb.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>runMatch(saved.find(m=>m.id===b.dataset.resume)).catch(e=>toast(e.message)));
   mb.querySelectorAll('[data-discard]').forEach(b=>b.onclick=async()=>{if(!confirm('아카이브의 진행 중 경기 항목을 정리할까요? 게임 내부 저장 파일은 삭제하지 않습니다.'))return;try{await update(s=>{s.pending=s.pending.filter(m=>m.id!==b.dataset.discard);});openGame(g);}catch(e){toast(e.message);}});
  }if(!availableKinds.length&&networkCounts(g).length){showNetwork(g);return;}if(!availableKinds.length){showModal(g.nameKo,'<p class="muted">이 게임은 독립 실행만 지원합니다.</p><div class="button-row"><a class="gold" href="'+esc(g.entry)+'" target="_blank" rel="noopener">독립 실행</a></div>');return;}form();
@@ -206,11 +207,12 @@ function matchForSeason(s,f,auto){const game=gameOf(s.gameId);if(!game||game.ver
 }
 async function persistResult(m,result){await update(s=>{
  const existing=s.records.find(r=>r.id===m.id);
- if(existing){const {id,players,gameName,createdAt,completedAt,seasonId,...prev}=existing;if(JSON.stringify(prev)!==JSON.stringify(result))throw Error('이미 다른 경기 결과가 저장되었습니다.');return;}
+ if(existing){const {id,players,gameName,createdAt,completedAt,seasonId,recordMode,...prev}=existing;if(JSON.stringify(prev)!==JSON.stringify(result))throw Error('이미 다른 경기 결과가 저장되었습니다.');return;}
  if(m.seasonId){const season=s.seasons.find(x=>x.id===m.seasonId);if(!season)throw Error('시즌 없음');acceptLeague(season,m.id,result);}
  const participants=m.players.map(p=>({seat:p.seat,type:p.type,characterId:p.character?.id??null,name:p.character?.name??p.profile?.name??(m.mode==='multiplayer'&&p.seat!==0?'참가자 '+(p.seat+1):'나')}));
- s.records.push({...result,id:m.id,gameName:m.gameName,players:participants,seasonId:m.seasonId,createdAt:m.createdAt,completedAt:new Date().toISOString()});
+ s.records.push({...result,id:m.id,gameName:m.gameName,players:participants,seasonId:m.seasonId,createdAt:m.createdAt,completedAt:result.endedAt||new Date().toISOString(),...(m.mode==='multiplayer'&&!m.competition?{recordMode:'online-coop'}:{})});
  s.pending=s.pending.filter(x=>x.id!==m.id);
+ if(m.mode==='multiplayer'&&!m.competition)s.settings.recent[m.gameId]=m.createdAt;
  });}
 const gameOverlay=$('#game-overlay'),gameFullscreen=$('#game-fullscreen'),gameRestore=$('#game-restore');
 let gameFillFallback=false;
@@ -249,7 +251,7 @@ async function runMatch(m){
 }
 function showNetwork(g,code=''){
  if(activeController||autoController){toast('진행 중 경기를 먼저 종료하세요.');return;}
- openLobby({game:g,code,modal,showModal,toast,profile:normalizeProfile(state.settings.profile,{online:true}),characters,makeStart:(session,game,botIds=[])=>{const m=makeMatch(game,[...Array.from({length:session.count},()=>({id:HUMAN})),...botIds.map(id=>addPortrait(charOf(id)))],{mode:'multiplayer'});return {matchId:m.id,gameId:m.gameId,gameVersion:m.gameVersion,mode:m.mode,seed:m.seed,players:m.players};},onStart:(session,m)=>g.id===probe.id?runProbe(session):void runNetwork(g,session,m)});
+ openLobby({game:g,code,modal,showModal,toast,profile:normalizeProfile(state.settings.profile,{online:true}),characters,makeStart:(session,game,botIds=[],options={})=>{const m=makeMatch(game,[...Array.from({length:session.count},()=>({id:HUMAN})),...botIds.map(id=>addPortrait(charOf(id)))],{mode:'multiplayer',competition:game.networkVariant!=='coop'});return {matchId:m.id,gameId:m.gameId,gameVersion:m.gameVersion,mode:m.mode,seed:m.seed,players:m.players,...(game.networkVariant==='coop'||game.gameOptions?{options:{variant:game.networkVariant||'competitive',...gameOptionValues(game,options)},...(game.networkVariant==='coop'?{createdAt:m.createdAt}:{})}:{})};},onStart:(session,m)=>g.id===probe.id?runProbe(session):void runNetwork(g,session,m)});
 }
 function runProbe(session){
  let received=0;showModal('네트워크 연결 테스트','<div class="form"><p id="probe-status">연결됨 · 좌석 '+(session.seat+1)+'</p><button class="primary" id="probe-send">테스트 신호 보내기</button><p id="probe-received">수신 0회</p></div>');
@@ -259,13 +261,14 @@ function runProbe(session){
 }
 async function runNetwork(g,session,start){
  if(activeController||autoController){session.close();return;}const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy='1';
- const m={...makeMatch(g,start.players.map(p=>p.type==='human'?{id:HUMAN,profile:p.profile}:{...p.character,lines:charOf(p.character.id)?.lines||{}}),{id:start.matchId,seed:start.seed,mode:'multiplayer'}),createdAt:new Date().toISOString()};
- let fullStart;try{fullStart={...start,players:(await liveMatch(m)).players};}catch(e){session.close();activeController=null;delete document.documentElement.dataset.baBusy;toast(e.message);return;}
+ const m={...makeMatch(g,start.players.map(p=>p.type==='human'?{id:HUMAN,profile:p.profile}:{...p.character,lines:charOf(p.character.id)?.lines||{}}),{id:start.matchId,seed:start.seed,mode:'multiplayer',competition:g.networkVariant!=='coop'}),createdAt:g.networkVariant==='coop'&&typeof start.createdAt==='string'&&Number.isFinite(Date.parse(start.createdAt))?new Date(start.createdAt).toISOString():new Date().toISOString()};
+ if(g.networkVariant==='coop'||g.gameOptions)m.options={variant:g.networkVariant||'competitive',...gameOptionValues(g,start.options)};
+ let fullStart;try{fullStart={...start,...(m.options?{options:m.options}:{}),players:(await liveMatch(m)).players};}catch(e){session.close();activeController=null;delete document.documentElement.dataset.baBusy;toast(e.message);return;}
  const origin=new URL(g.entry).origin,frame=document.createElement('iframe');frame.title=g.nameKo;frame.allow='autoplay; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
  const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=g.nameKo;$('#game-status').textContent='온라인 연결 중';$('#game-close').onclick=()=>{if(confirm('온라인 경기에서 나갈까요?'))ctrl.abort();};
- let ready=false,saving=false,finish,timer,off;
+ let ready=false,saving=false,saved=false,finish,timer,off;
  const post=(type,payload)=>frame.contentWindow?.postMessage({type,protocolVersion:1,payload},origin);
- const status=()=>{if(ready)post('NET_STATUS',{matchId:m.id,...session.info});$('#game-status').textContent=session.room.ready?'온라인 경기':'서버 연결 끊김';};
+ const status=()=>{if(ready)post('NET_STATUS',{matchId:m.id,...session.info});if(saved)return;$('#game-status').textContent=session.room.ready?'온라인 경기':'서버 연결 끊김';};
  try{await new Promise((resolve,reject)=>{
   finish=(e)=>e?reject(e):resolve();const queue=[];
   const receive=async e=>{
@@ -273,7 +276,9 @@ async function runNetwork(g,session,start){
    if(type==='READY'&&p?.gameId===g.id&&p.gameVersion===g.version&&p.networkVersion===1){post('START',{...fullStart,network:{version:1,seat:session.seat,hostSeat:0}});if(!ready){ready=true;clearTimeout(timer);status();for(const x of queue)post('NET_RECEIVE',x);queue.length=0;}return;}
    if(!ready||p?.matchId!==m.id)return;
    if(type==='NET_SEND'){try{session.send(p.to,p.data);}catch(err){post('NET_ERROR',{matchId:m.id,message:err.message});}return;}
-   if(type==='RESULT'&&!saving){saving=true;try{if(session.seat===0)await persistResult(m,normalizeNetworkResult(p,m));post('ACK',{matchId:m.id});$('#game-status').textContent='저장 완료 · 결과 확인 후 나가기';$('#game-close').onclick=()=>finish();toast('경기 결과 저장 완료');}catch(err){saving=false;post('NET_ERROR',{matchId:m.id,message:err.message});}}
+   if(type==='ERROR'&&g.networkVariant==='coop'){finish(Error(String(p.message||'게임 오류').slice(0,150)));return;}
+   if(type==='EXIT'&&saved&&p?.gameId===m.gameId){finish();return;}
+   if(type==='RESULT'&&!saving){saving=true;try{if(session.seat===0||g.networkVariant==='coop')await persistResult(m,normalizeNetworkResult(p,m));saved=true;post('ACK',{matchId:m.id});$('#game-status').textContent='저장 완료 · 결과 확인 후 나가기';$('#game-close').onclick=()=>finish();toast('경기 결과 저장 완료');}catch(err){saving=false;post('NET_ERROR',{matchId:m.id,message:err.message});}}
   };
   window.addEventListener('message',receive);ctrl.signal.addEventListener('abort',()=>finish(Error('온라인 경기 종료')),{once:true});
   off=()=>window.removeEventListener('message',receive);
@@ -321,7 +326,7 @@ function renderRecords(){
  const all=state.records,hasHuman=r=>r.players?.some(p=>p.type==='human'),mine=all.filter(hasHuman),league=all.filter(r=>r.seasonId),wins=mine.reduce((v,r)=>{const p=r.players.find(p=>p.type==='human'),a=r.ranking?.find(x=>x.seat===p.seat);return v+(a?.rank===1?1:r.result?.outcome==='win'?1:0);},0);
  const list=all.filter(r=>recordFilter==='all'||(recordFilter==='league'?r.seasonId:hasHuman(r))).slice().sort((a,b)=>b.completedAt.localeCompare(a.completedAt));
  main.innerHTML=page('개인 전적 & 기록',all.length+'경기')+'<div class="stat-grid"><div class="stat"><b>'+mine.length+'</b><small>내 경기</small></div><div class="stat"><b>'+(mine.length?Math.round(100*wins/mine.length)+'%':'—')+'</b><small>승률</small></div><div class="stat"><b>'+league.length+'</b><small>리그 경기</small></div></div><div class="toolbar"><div class="filters">'+[['personal','개인 전적'],['league','리그'],['all','전체']].map(([v,t])=>'<button data-rfilter="'+v+'" class="filter '+(recordFilter===v?'selected':'')+'">'+t+'</button>').join('')+'</div></div>'+
- (list.length?'<section class="panel">'+list.map(r=>{const p=r.players?.find(p=>p.type==='human'),rank=r.ranking?.find(x=>x.seat===p?.seat),out=rank?rank.rank+'위':r.result?({win:'승리',lose:'패배',draw:'무승부',completed:'완료'})[r.result.outcome]:r.ranking?.filter(x=>x.rank===1).map(x=>r.players.find(p=>p.seat===x.seat)?.name).join(' · ')||'완료';return '<div class="record-row"><div><strong>'+esc(r.gameName)+'</strong><p class="muted">'+esc(stamp(r.completedAt))+' · '+(r.seasonId?'슈퍼리그':'일반 경기')+'</p></div><span class="pill">'+esc(out)+'</span></div>';}).join('')+'</section>':empty('기록이 없습니다','게임을 완료하면 경기 기록이 자동으로 저장됩니다.'))+
+ (list.length?'<section class="panel">'+list.map(r=>{const p=r.players?.find(p=>p.type==='human'),rank=r.ranking?.find(x=>x.seat===p?.seat),out=rank?rank.rank+'위':r.result?({win:'승리',lose:'패배',draw:'무승부',completed:'완료'})[r.result.outcome]:r.ranking?.filter(x=>x.rank===1).map(x=>r.players.find(p=>p.seat===x.seat)?.name).join(' · ')||'완료';return '<div class="record-row"><div><strong>'+esc(r.gameName)+'</strong><p class="muted">'+esc(stamp(r.completedAt))+' · '+(r.seasonId?'슈퍼리그':r.recordMode==='online-coop'?'온라인 협력전':'일반 경기')+(r.result?.score!=null&&gameOf(r.gameId)?.resultScoreLabel?' · '+esc(gameOf(r.gameId).resultScoreLabel)+' '+esc(r.result.score):'')+'</p></div><span class="pill">'+esc(out)+'</span></div>';}).join('')+'</section>':empty('기록이 없습니다','게임을 완료하면 경기 기록이 자동으로 저장됩니다.'))+
  (state.pending.length?'<section class="panel"><h2>진행 중 경기</h2>'+state.pending.map(m=>'<div class="record-row"><div><strong>'+esc(m.gameName)+'</strong><p class="muted">'+stamp(m.createdAt)+'</p></div><button data-pending="'+esc(m.id)+'" '+(gameOf(m.gameId)?.version!==m.gameVersion?'disabled':'')+'>이어하기</button></div>').join('')+'</section>':'');
  main.querySelectorAll('[data-rfilter]').forEach(b=>b.onclick=()=>{recordFilter=b.dataset.rfilter;render();});main.querySelectorAll('[data-pending]').forEach(b=>b.onclick=()=>runMatch(state.pending.find(x=>x.id===b.dataset.pending)).catch(e=>toast(e.message)));
 }

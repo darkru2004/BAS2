@@ -422,8 +422,8 @@
       "id": "castle-panic",
       "nameKo": "캐슬 패닉",
       "nameEn": "Castle Panic",
-      "version": "1.0.0",
-      "uiRevision": 2,
+      "version": "1.1.0",
+      "uiRevision": 3,
       "entry": "https://darkru2004.github.io/BAG1/castle-panic/index.html",
       "players": {
         "min": 2,
@@ -438,20 +438,52 @@
       ],
       "leaguePlayers": [],
       "modes": [
-        "standalone"
+        "coop",
+        "multiplayer"
       ],
       "protocolVersion": 1,
-      "onlineBots": false,
+      "onlineBots": true,
       "cover": "https://darkru2004.github.io/BAG1/castle-panic/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/castle-panic/spine.png",
       "bgm": "bgm.ogg",
-      "launchMode": "standalone",
-      "localModes": [
-        "competitive",
-        "coop"
+      "networkVersion": 1,
+      "networkVariant": "coop",
+      "integration": "native-host",
+      "gameOptions": [
+        {
+          "id": "ruleMode",
+          "label": "규칙 모드",
+          "default": "coop",
+          "choices": [
+            {
+              "value": "coop",
+              "label": "순수 협동"
+            },
+            {
+              "value": "standard",
+              "label": "표준 (점수 경쟁 + 공동 승패)"
+            }
+          ]
+        },
+        {
+          "id": "difficulty",
+          "label": "난이도",
+          "default": "normal",
+          "choices": [
+            {
+              "value": "normal",
+              "label": "보통"
+            },
+            {
+              "value": "hard",
+              "label": "어려움"
+            }
+          ]
+        }
       ],
-      "bytes": 9054848,
-      "sha256": "c9a396c100ba8e767d5a406f25572dbe15003ad7d74ee02e9ebc9299b559a882"
+      "resultScoreLabel": "남은 타워",
+      "bytes": 9071403,
+      "sha256": "639a989ab2ad85f8bc45c6d820ca09e6b300fe69dd979e50d3306fc28fecfd9e"
     }
   ]
 }

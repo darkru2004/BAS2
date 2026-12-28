@@ -17,8 +17,24 @@ export function normalizeProfile(p,{online=false,fallback='나'}={}){
 }
 export function gameFrameURL(entry,uiRevision,gameVersion){const u=new URL(entry);if(typeof gameVersion==='string'&&gameVersion)u.searchParams.set('v',gameVersion);if(Number.isInteger(uiRevision)&&uiRevision>0)u.searchParams.set('ui',String(uiRevision));return u.href;}
 export function validateCharacters(data){const ids=new Set();return (data?.characters||[]).filter(c=>{if(!isId(c.id)||ids.has(c.id)||typeof c.name!=='string'||!validInt(c.skill,1,10)||!TRAITS.every(([k])=>validInt(c.traits?.[k],0,10)))return false;ids.add(c.id);return true;});}
+// Optional bounded game-owned settings. Only declared enum values cross START.
+export function gameOptionSpecs(g){
+ if(!Array.isArray(g?.gameOptions))return [];
+ const ids=new Set();
+ return g.gameOptions.slice(0,6).filter(o=>{
+  if(!o||!/^[-a-zA-Z][a-zA-Z0-9_-]{0,31}$/.test(o.id)||['variant','__proto__','constructor','prototype'].includes(o.id)||ids.has(o.id)||typeof o.label!=='string'||o.label.length>80||!Array.isArray(o.choices)||!o.choices.length||o.choices.length>12)return false;
+  if(o.choices.some(c=>!c||typeof c.value!=='string'||c.value.length>40||typeof c.label!=='string'||c.label.length>80)||new Set(o.choices.map(c=>c.value)).size!==o.choices.length||!o.choices.some(c=>c.value===o.default))return false;
+  ids.add(o.id);return true;
+ });
+}
+export function gameOptionValues(g,values={}){
+ return Object.fromEntries(gameOptionSpecs(g).map(o=>[o.id,o.choices.some(c=>c.value===values?.[o.id])?values[o.id]:o.default]));
+}
 export function catalogEntry(g,base){
  if(!obj(g)||!isId(g.id)||typeof g.nameKo!=='string'||!g.nameKo.trim()||typeof g.version!=='string'||g.protocolVersion!==1||!Array.isArray(g.modes)||!validInt(g.players?.min,1,16)||!validInt(g.players?.max,g.players.min,16))return null;
+ if(g.networkVariant!=null&&(!['coop','competitive'].includes(g.networkVariant)||!g.modes.includes(g.networkVariant)||!g.modes.includes('multiplayer')||g.networkVersion!==1))return null;
+ if(g.gameOptions!=null&&(!Array.isArray(g.gameOptions)||gameOptionSpecs(g).length!==g.gameOptions.length))return null;
+ if(g.integration==='native-host'&&(g.modes.includes('auto')||(g.leaguePlayers||[]).length||g.caseVersion!=null||g.networkVariant!=='coop'))return null;
  if(g.launchMode==='standalone'||g.modes.includes('standalone')){
   if(g.launchMode!=='standalone'||g.modes.length!==1||g.modes[0]!=='standalone'||(g.leaguePlayers||[]).length||g.onlineBots!==false||g.networkVersion!=null||g.caseVersion!=null)return null;
  }
@@ -42,7 +58,7 @@ export function normalizeResult(payload,match){
   return {...base,ranking:a.map(x=>({seat:x.seat,rank:x.rank,score:x.score})).sort((a,b)=>a.seat-b.seat)};
  }
  const r=payload.result;if(!obj(r)||!['win','lose','draw','completed'].includes(r.outcome)||(r.score!==null&&!Number.isFinite(r.score)))throw Error('솔로/협력 결과 오류');
- return {...base,result:{outcome:r.outcome,score:r.score}};
+ return {...base,result:{outcome:r.outcome,score:r.score},...(match.mode==='multiplayer'&&typeof payload.endedAt==='string'&&Number.isFinite(Date.parse(payload.endedAt))?{endedAt:new Date(payload.endedAt).toISOString()}:{})};
 }
 export function makeMatch(game,players,{id=uid(),seed=(Math.random()*2**32)>>>0,mode='play',competition=true,seasonId=null}={}){
  if(game.launchMode==='standalone')throw Error('이 게임은 독립 실행 전용입니다.');

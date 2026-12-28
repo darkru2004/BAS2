@@ -27,3 +27,9 @@ test('mixed roster: two humans, two AI, only human connections',async()=>{
  assert.deepEqual(networkCounts(mixed),[2,3,4]);assert.deepEqual(networkTotals(mixed,2),[2,4,5]);assert.equal(validOnlineRoster(game,2,players),false);assert.equal(validOnlineRoster(mixed,2,players),true);
  try{await flush();await h.start({matchId:'mixed',gameId:'sample',gameVersion:'1',mode:'multiplayer',seed:42,players});await flush();assert.deepEqual(g.match.players.map(p=>p.type),['human','human','ai','ai']);assert.equal(g.match.seed,0);assert.equal(h.match.seed,42);assert.equal(g.match.players[2].character.id,'bot-2');assert.equal(g.match.players[2].character.portrait,undefined);assert.throws(()=>h.send(2,{}));}finally{h.close();g.close();}
 });
+test('cooperative room supports two to four humans and six total with optional AI',()=>{
+ const g={...game,modes:['coop','multiplayer'],networkVariant:'coop',onlineBots:true,supportedPlayers:[2,3,4,5,6]};
+ assert.deepEqual(networkCounts(g),[2,3,4]);assert.deepEqual(networkTotals(g,4),[4,5,6]);
+ const roster=[...Array.from({length:4},(_,seat)=>({seat,type:'human',character:null})),...Array.from({length:2},(_,i)=>({seat:4+i,type:'ai',character:{id:'bot-'+i,name:'AI',skill:i+1}}))];
+ assert(validOnlineRoster(g,4,roster));assert(!validOnlineRoster(g,3,roster));
+});

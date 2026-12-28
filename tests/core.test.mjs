@@ -52,3 +52,15 @@ test('standalone-only cannot claim a managed match or online mode',()=>{
  for(const patch of [{modes:['standalone','auto']},{leaguePlayers:[2]},{networkVersion:1},{onlineBots:true},{caseVersion:'0.1.0'},{launchMode:null}])assert.equal(catalogEntry({...g,...patch},base),null);
  assert.throws(()=>makeMatch(g,[{id:HUMAN}]),/독립 실행 전용/);
 });
+test('native cooperative integration opts into multiplayer and never league',async()=>{
+ const {gameOptionValues}=await import('../src/core.mjs');
+ const g={...game,id:'native-coop',protocolVersion:1,players:{min:2,max:6},cover:'https://example.com/cover.png',modes:['coop','multiplayer'],leaguePlayers:[],networkVersion:1,networkVariant:'coop',integration:'native-host',onlineBots:true,gameOptions:[{id:'difficulty',label:'난이도',default:'normal',choices:[{value:'normal',label:'보통'},{value:'hard',label:'어려움'}]}]};
+ assert(catalogEntry(g,'https://example.com/BAS2/'));assert.equal(catalogEntry({...g,modes:[...g.modes,'auto']},'https://example.com/BAS2/'),null);
+ assert.deepEqual(gameOptionValues(g,{difficulty:'hard',unknown:'no'}),{difficulty:'hard'});
+ assert.deepEqual(gameOptionValues(g,{difficulty:'fake'}),{difficulty:'normal'});
+ const m=makeMatch(g,[{id:HUMAN},{id:HUMAN}],{id:'coop',mode:'multiplayer',competition:false});
+ const p={matchId:m.id,gameId:g.id,gameVersion:g.version,status:'completed',durationMs:100,endedAt:'2026-12-28T00:01:00.000Z',result:{outcome:'win',score:3}};
+ assert.deepEqual(normalizeResult(p,m).result,{outcome:'win',score:3});
+ assert.equal(normalizeResult(p,m).endedAt,p.endedAt);
+ assert.throws(()=>normalizeResult({...p,result:undefined,ranking:[{seat:0,rank:1,score:3}]},m));
+});
