@@ -377,6 +377,46 @@
       "bgm": "assets/bgm.mp3",
       "bytes": 10520128,
       "sha256": "d0c41d894f5f32a22dadc49fafd64594bafa22787e59c9f8ad90aec31c62a5b4"
+    },
+    {
+      "id": "lama",
+      "nameKo": "라마",
+      "nameEn": "L.A.M.A.",
+      "version": "2.0.0",
+      "caseVersion": "0.1.0",
+      "uiRevision": 11,
+      "entry": "https://darkru2004.github.io/BAG1/lama/index.html",
+      "players": {
+        "min": 2,
+        "max": 6
+      },
+      "supportedPlayers": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leaguePlayers": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "onlineBots": true,
+      "cover": "https://darkru2004.github.io/BAG1/lama/assets/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/lama/assets/spine.png",
+      "bgm": "assets/bgm.ogg",
+      "bytes": 3881768,
+      "sha256": "78540f12710fcc387fe19dfffed2fe2e3cebf37dcc34b41a8bb3f7b097399a87"
     }
   ]
 }
