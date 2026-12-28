@@ -19,6 +19,9 @@ export function gameFrameURL(entry,uiRevision,gameVersion){const u=new URL(entry
 export function validateCharacters(data){const ids=new Set();return (data?.characters||[]).filter(c=>{if(!isId(c.id)||ids.has(c.id)||typeof c.name!=='string'||!validInt(c.skill,1,10)||!TRAITS.every(([k])=>validInt(c.traits?.[k],0,10)))return false;ids.add(c.id);return true;});}
 export function catalogEntry(g,base){
  if(!obj(g)||!isId(g.id)||typeof g.nameKo!=='string'||!g.nameKo.trim()||typeof g.version!=='string'||g.protocolVersion!==1||!Array.isArray(g.modes)||!validInt(g.players?.min,1,16)||!validInt(g.players?.max,g.players.min,16))return null;
+ if(g.launchMode==='standalone'||g.modes.includes('standalone')){
+  if(g.launchMode!=='standalone'||g.modes.length!==1||g.modes[0]!=='standalone'||(g.leaguePlayers||[]).length||g.onlineBots!==false||g.networkVersion!=null||g.caseVersion!=null)return null;
+ }
  try{const entry=new URL(g.entry,base),cover=new URL(g.cover,base),spine=g.spine==null?null:new URL(g.spine,base),baseURL=new URL(base);
  if(!['http:','https:'].includes(entry.protocol)||!['http:','https:'].includes(cover.protocol)||!entry.pathname.endsWith('/index.html')||entry.username||entry.password||cover.username||cover.password)return null;
  // Deployed game pages must be on the archive's GitHub Pages origin or an explicitly registered HTTPS origin.
@@ -42,6 +45,7 @@ export function normalizeResult(payload,match){
  return {...base,result:{outcome:r.outcome,score:r.score}};
 }
 export function makeMatch(game,players,{id=uid(),seed=(Math.random()*2**32)>>>0,mode='play',competition=true,seasonId=null}={}){
+ if(game.launchMode==='standalone')throw Error('이 게임은 독립 실행 전용입니다.');
  return {id,gameId:game.id,gameName:game.nameKo,gameVersion:game.version,entry:game.entry,mode,seed:seed>>>0,competition,seasonId,players:players.map((p,seat)=>({seat,type:p.id===HUMAN?'human':'ai',character:p.id===HUMAN?null:p,...(p.id===HUMAN&&p.profile?{profile:normalizeProfile(p.profile)}:{})})),createdAt:new Date().toISOString()};
 }
 export function startPayload(m){return {matchId:m.id,gameId:m.gameId,gameVersion:m.gameVersion,mode:m.mode,seed:m.seed,players:m.players,...(m.options?{options:m.options}:{})};}

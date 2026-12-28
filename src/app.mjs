@@ -184,7 +184,7 @@ async function liveMatch(m){
   return {...p,character:{...p.character,portrait,...(expressions?{expressions:{...expressions,neutral:portrait}}:{})}};
  }))};
 }
-function openGame(g){if(!g)return;if(navigator.onLine===false){toast('오프라인에서는 아카이브 본체만 사용할 수 있습니다. 연결 후 게임을 실행하세요.');return;}const counts=g.supportedPlayers;let kind=g.modes.includes('competitive')?'competitive':g.modes.includes('coop')?'coop':'solo';let count=kind==='solo'?1:(counts.includes(4)?4:counts[0]);let picked=[];
+function openGame(g){if(!g)return;if(navigator.onLine===false){toast('오프라인에서는 아카이브 본체만 사용할 수 있습니다. 연결 후 게임을 실행하세요.');return;}if(g.launchMode==='standalone'){void runStandalone(g);return;}const counts=g.supportedPlayers;let kind=g.modes.includes('competitive')?'competitive':g.modes.includes('coop')?'coop':'solo';let count=kind==='solo'?1:(counts.includes(4)?4:counts[0]);let picked=[];
  const saved=state.pending.filter(m=>!m.seasonId&&m.gameId===g.id);
  const availableKinds=g.modes.filter(v=>['competitive','coop','solo'].includes(v));
  function form(){
@@ -220,8 +220,24 @@ gameFullscreen.onclick=async()=>{if(gameOverlay.hidden)return;if(gameOverlay.cla
 gameRestore.onclick=leaveGameFullscreen;
 document.addEventListener('fullscreenchange',syncGameFullscreen);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gameFillFallback){e.preventDefault();leaveGameFullscreen();}});
+// Local-only migration: do not fabricate managed START/RESULT or pending records.
+async function runStandalone(g){
+ if(activeController||autoController){toast('진행 중 경기를 먼저 종료하세요.');return;}
+ const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy='1';
+ const frame=document.createElement('iframe');frame.title=g.nameKo;frame.allow='autoplay; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
+ try{
+  cancelModal();gameOverlay.hidden=false;$('#game-title').textContent=g.nameKo;$('#game-status').textContent='로컬 전용 · 전적 미연동';
+  $('#game-close').onclick=()=>{if(confirm('게임을 나갈까요? 진행 중인 로컬 경기가 종료됩니다.'))ctrl.abort();};
+  const finished=new Promise(resolve=>ctrl.signal.addEventListener('abort',resolve,{once:true}));
+  frame.src=gameFrameURL(g.entry,g.uiRevision,g.version);$('#game-frame').replaceChildren(frame);
+  try{await update(s=>{s.settings.recent[g.id]=new Date().toISOString();});}catch(e){toast(e.message);}
+  await finished;
+ }finally{
+  await leaveGameFullscreen();frame.remove();activeController=null;delete document.documentElement.dataset.baBusy;gameOverlay.hidden=true;render();
+ }
+}
 async function runMatch(m){
- if(navigator.onLine===false)throw Error('게임은 인터넷 연결 후 실행할 수 있습니다.');if(!m||activeController||autoController)throw Error('이미 실행 중인 경기가 있습니다.');const game=gameOf(m.gameId);if(!game||game.version!==m.gameVersion||game.entry!==m.entry)throw Error('현재 등록된 게임 및 버전만 실행 가능합니다.');const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy="1";
+ if(navigator.onLine===false)throw Error('게임은 인터넷 연결 후 실행할 수 있습니다.');if(!m||activeController||autoController)throw Error('이미 실행 중인 경기가 있습니다.');const game=gameOf(m.gameId);if(!game||game.launchMode==='standalone'||game.version!==m.gameVersion||game.entry!==m.entry)throw Error('현재 등록된 연동 게임 및 버전만 실행 가능합니다.');const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy="1";
  m={...m,players:m.players.map(p=>p.type==='human'?{...p,profile:normalizeProfile(p.profile||state.settings.profile)}:p),uiRevision:game.uiRevision};
  let rematchRequested=false;
  try{await update(s=>{if(s.records.some(r=>r.id===m.id))throw Error('이미 완료된 경기입니다.');if(!s.pending.some(x=>x.id===m.id))s.pending.push(m);if(!m.seasonId)s.settings.recent[m.gameId]=new Date().toISOString();});cancelModal();const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=m.gameName;$('#game-close').onclick=()=>{if(confirm('경기를 나갈까요? 저장된 진행은 동일 경기에서 다시 시작할 수 있습니다.'))ctrl.abort();};let savedOnce=false;await connectGame({match:await liveMatch(m),container:$('#game-frame'),onStatus:x=>$('#game-status').textContent=x,signal:ctrl.signal,onResult:r=>persistResult(m,r),onRematch:!m.seasonId&&m.mode==='play'?()=>{rematchRequested=true;}:undefined,onSaved:()=>{savedOnce=true;$('#game-close').onclick=()=>ctrl.abort();toast('경기 결과 저장 완료');}});if(!savedOnce)toast('경기 결과 저장 완료');}catch(e){toast(e.message);}finally{await leaveGameFullscreen();activeController=null;delete document.documentElement.dataset.baBusy;$('#game-overlay').hidden=true;$('#game-frame').replaceChildren();render();}

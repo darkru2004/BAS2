@@ -44,3 +44,11 @@ test('PWA manifest has independent identity and valid launcher icons',async()=>{
  }
  const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');assert(sw.includes("bas2-shell-")&&sw.includes("__BAS2_BUILD__")&&!sw.includes("BAG1"));
 });
+
+test('standalone-only cannot claim a managed match or online mode',()=>{
+ const g={id:'local-fixture',nameKo:'로컬 검증',version:'1.0.0',protocolVersion:1,entry:'https://example.com/local/index.html',cover:'https://example.com/local/cover.png',players:{min:2,max:6},modes:['standalone'],launchMode:'standalone',leaguePlayers:[],onlineBots:false};
+ const base='https://example.com/BAS2/';
+ assert.ok(catalogEntry(g,base));
+ for(const patch of [{modes:['standalone','auto']},{leaguePlayers:[2]},{networkVersion:1},{onlineBots:true},{caseVersion:'0.1.0'},{launchMode:null}])assert.equal(catalogEntry({...g,...patch},base),null);
+ assert.throws(()=>makeMatch(g,[{id:HUMAN}]),/독립 실행 전용/);
+});

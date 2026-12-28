@@ -417,6 +417,41 @@
       "bgm": "assets/bgm.ogg",
       "bytes": 3881768,
       "sha256": "78540f12710fcc387fe19dfffed2fe2e3cebf37dcc34b41a8bb3f7b097399a87"
+    },
+    {
+      "id": "castle-panic",
+      "nameKo": "캐슬 패닉",
+      "nameEn": "Castle Panic",
+      "version": "1.0.0",
+      "uiRevision": 2,
+      "entry": "https://darkru2004.github.io/BAG1/castle-panic/index.html",
+      "players": {
+        "min": 2,
+        "max": 6
+      },
+      "supportedPlayers": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leaguePlayers": [],
+      "modes": [
+        "standalone"
+      ],
+      "protocolVersion": 1,
+      "onlineBots": false,
+      "cover": "https://darkru2004.github.io/BAG1/castle-panic/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/castle-panic/spine.png",
+      "bgm": "bgm.ogg",
+      "launchMode": "standalone",
+      "localModes": [
+        "competitive",
+        "coop"
+      ],
+      "bytes": 9054848,
+      "sha256": "c9a396c100ba8e767d5a406f25572dbe15003ad7d74ee02e9ebc9299b559a882"
     }
   ]
 }

@@ -155,6 +155,25 @@ with sync_playwright() as pw:
     assert p.locator('body').evaluate('(el)=>el.scrollWidth===innerWidth')
     p.screenshot(path='/tmp/bas2-league.png')
     ctx.close()
+    # Standalone migration: real iframe with no managed handshake, no records.
+    ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers='block')
+    p=init_page(ctx)
+    local={**fixture,"id":"local-fixture","nameKo":"로컬 검증","entry":base+"/standalone-fixture/index.html","modes":["standalone"],"launchMode":"standalone","leaguePlayers":[],"onlineBots":False}
+    p.route('**/data/games.json',lambda route: route.fulfill(json={"version":1,"games":[local]}))
+    p.route('**/standalone-fixture/index.html*',lambda route: route.fulfill(content_type='text/html',body='<!doctype html><button id="local-ready">Local game</button><script>window.addEventListener("message",()=>document.body.dataset.message="unexpected")</script>'))
+    p.goto(base);p.locator('[data-game="local-fixture"]').first.wait_for()
+    p.locator('.shelf-face[data-game="local-fixture"]').click();p.locator('#library-play').click()
+    p.locator('#game-overlay').wait_for()
+    p.frame_locator('#game-frame iframe').locator('#local-ready').wait_for()
+    assert p.locator('#game-status').inner_text()=='로컬 전용 · 전적 미연동'
+    assert p.frame_locator('#game-frame iframe').locator('body').get_attribute('data-message') is None
+    p.locator('#game-fullscreen').click();p.locator('#game-restore').wait_for();p.locator('#game-restore').click()
+    p.once('dialog',lambda d:d.accept());p.locator('#game-close').click()
+    p.locator('#game-overlay').wait_for(state='hidden')
+    assert p.locator('#game-frame iframe').count()==0
+    p.get_by_role('link',name='기록').click()
+    assert p.locator('.record-row').count()==0
+    ctx.close()
     # Large collection: narrow independent spines, no squeezed front images,
     # no horizontal page overflow on the phone or an 8-inch tablet viewport.
     ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers='block')
