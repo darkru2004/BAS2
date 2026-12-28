@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BA Case fixture</title>
+<!-- BA_CASE_MANIFEST -->
+<!-- BA_CASE_RUNTIME -->
+<style>body{font:16px system-ui;margin:0;padding:1rem}button{padding:.5rem}</style></head><body>
+<p id="status"></p><button id="turn" disabled>테스트 행동</button>
+<script>
+// A tiny original counter-state test fixture, not a registered or intended production game.
+const status=document.querySelector('#status'),button=document.querySelector('#turn');
+const fixture={
+ create({seed,players,variant}){return {counts:players.map(()=>0),turn:0,hiddenMarker:'NOT_FOR_OTHER_SEATS:'+seed,variant,last:players.length*2};},
+ actors(s){return [s.turn%s.counts.length];},
+ view(s,seat){return {counts:s.counts,turn:s.turn,own:seat};},
+ legalActions(s,seat){return [{type:'increment',value:1},{type:'increment',value:2}];},
+ validateAction(s,seat,a){return a?.type==='increment'&&[1,2].includes(a.value)&&seat===s.turn%s.counts.length;},
+ apply(s,seat,a){return {...s,counts:s.counts.map((x,i)=>i===seat?x+a.value:x),turn:s.turn+1};},
+ chooseAction(v,{random}){return {type:'increment',value:random()<.5?1:2};},
+ result(s){if(s.turn<s.last)return null;if(s.variant!=='competitive')return {result:{outcome:'win',score:s.counts.reduce((a,b)=>a+b,0)}};const vals=[...s.counts].sort((a,b)=>b-a);return {ranking:s.counts.map((score,seat)=>({seat,rank:vals.indexOf(score)+1,score}))};}
+};
+BAS2Case.attach({engine:fixture,ui:{
+ render(v,c,controls){status.textContent=c.phase+' / '+v.revision+' / '+c.seat;button.disabled=c.phase!=='running'||!v.actors.includes(c.seat)||c.waiting;button.onclick=()=>controls.submit({action:{type:'increment',value:1},revision:v.revision});},
+ onStatus(c){status.textContent=c.phase;},onError(e){status.textContent=e.code;}
+},standalone(controls){const b=document.createElement('button');b.textContent='독립 실행';b.onclick=()=>controls.startLocal({players:[{seat:0,type:'human',character:null,profile:{name:'테스트'}}],options:{variant:'solo'},seed:11});document.body.append(b);}});
+</script></body></html>

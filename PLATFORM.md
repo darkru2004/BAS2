@@ -1,4 +1,4 @@
-# BA S2 — 플랫폼 및 운영 설계 V2.11
+# BA S2 — 플랫폼 및 운영 설계 V2.14
 
 개정일: 2026-12-27 · 최상위 원칙은 [AGENTS.md](AGENTS.md), 게임 계약은 [GAME-DEVELOPMENT.md](GAME-DEVELOPMENT.md) 참조.
 
@@ -68,7 +68,7 @@
 - 기존 10게임의 사운드·이펙트 실제 활용 실태 확인 및 부족한 이벤트별 FX 연결은 별도 개선 트랙. 신규·이전 게임은 V2.11의 공용 엔진 내장·실제 이벤트별 연출/SFX·BGM 실검증이 필수이며 보류 대상이 아니다. 기존 `smoke.py`에는 FX 실행 검증이 없으므로 실제 게임별 브라우저 검증을 요구하고 공용 검사 연동을 후속 구현한다.
 - 호환성 문제 없는 비표준 메타데이터/버전 표기 강제 통일 (제외)
 
-## 다음 신규 게임 한정 — BAS2 CASE 파일럿
-
-- [BAS2-CASE-0.1.0.zip](https://drive.google.com/file/d/1LMoqctIThbvS4bzRfv0dgUYLabAmHiKH/view?usp=drivesdk) ([공식 안내](https://github.com/darkru2004/BAS2/tree/main/case))의 원본 케이스를 게임 HTML에 빌드 시 정적 삽입. BAS2 플랫폼 런타임이나 기존 게임은 변경하지 않는다.
-- 파일럿 등록은 아카이브 담당자가 최종 파일을 직접 검증한 뒤 `register-game.mjs ... --case-pilot --report <archive-generated-report.json>`를 사용한다. caseVersion 등록본은 리포트 없이는 차단한다. BAG1 실제 배포 URL 확인 후 BAS2 공개, 실패 시 등록 중단.
+## 공식 CASE — 경쟁형과 협력형 (V2.14)
+- 경쟁형 [BAS2-CASE-0.1.0.zip](https://drive.google.com/file/d/1LMoqctIThbvS4bzRfv0dgUYLabAmHiKH/view?usp=drivesdk) ([case/](https://github.com/darkru2004/BAS2/tree/main/case)) 유지. 협력형은 [BAS2-COOP-CASE-0.1.0.zip](https://drive.google.com/file/d/103NBKxBnJWuMiun1Zc17fLhkptBZlVGE/view?usp=drivesdk) ([case-coop/](https://github.com/darkru2004/BAS2/tree/main/case-coop))으로 분리한다. `caseVersion: "0.1.0-coop"`, `networkVariant: "coop"`, `networkVersion: 1`, `leaguePlayers: []` 및 auto 미선언. 경쟁/구 등록 게임·native-host 승인 이관 게임은 소급 변경하지 않는다.
+- 기존 BAS2 방번호/Cloudflare 중계와 온라인 협력 결과 저장 경로를 재사용한다. 방장만 실제 상태·난수·AI를 진행하고 좌석별 공개 뷰를 보내며, 인간 참가자 모두 동일 팀 승패와 점수를 저장하고 ACK한다. 2~4인 인간 및 선언된 혼합 AI, 재동기화, 부정 행동 차단을 검증한다. 호스트 교체 및 새로고침 자동 복구는 아직 지원하지 않는다.
+- `tools/register-game.mjs`는 caseVersion 별 공식 검증기를 선택한다. 동일 HTML 바이트의 검수 리포트와 게임별 실제 Worker 검증 필수. 브라우저 모의 릴레이 검증은 Worker 실증을 대체하지 않는다. 게임별 체크포인트 JSON/원본 파일을 보존하고 최종 ZIP은 사용자 검수본 해시와 일치해야 한다.

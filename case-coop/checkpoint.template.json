@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "gameId": "replace-with-original-game-id",
+  "gameVersion": "1.0.0",
+  "uiRevision": 1,
+  "standardVersion": "2.14",
+  "caseVersion": "0.1.0-coop",
+  "updatedAt": null,
+  "stage": "feasibility",
+  "scope": {
+    "supportedPlayers": [],
+    "modes": [],
+    "options": [],
+    "rulesDataPath": null
+  },
+  "approvedDesigns": [],
+  "assets": [],
+  "files": [],
+  "validation": {
+    "passed": [],
+    "failed": [],
+    "notRun": []
+  },
+  "latestReviewedHtml": null,
+  "blockers": [],
+  "nextAction": null
+}

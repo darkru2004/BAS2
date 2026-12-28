@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>신규 게임</title>
+<!-- BA_CASE_MANIFEST -->
+<!-- BA_CASE_RUNTIME -->
+<style>
+/* 승인된 게임별 UI를 여기에 작성. BAS2 케이스는 화면/색상/배치를 소유하지 않음. */
+</style>
+</head>
+<body>
+<main id="game"></main>
+<script>
+'use strict';
+// STARTER ONLY — 아래 미구현 함수를 채워야 한다. 가짜 PASS나 임시 게임 납품 금지.
+// 모든 규칙, AI, 이미지/폰트/음원, 공용 FX의 실제 연결은 이 게임 코드 내부에 둔다.
+const engine = {
+  create({seed, mode, variant, options, players}) {
+    // BAS2Case.rng(seed) 사용 가능. JSON 상태에 이후 규칙 RNG 상태를 보관.
+    throw new Error('IMPLEMENT_CREATE');
+  },
+  actors(state) {
+    // 현재 행동할 수 있는 좌석 배열. 종료 시 result가 먼저 호출됨.
+    throw new Error('IMPLEMENT_ACTORS');
+  },
+  view(state, seat) {
+    // 해당 좌석에 허용된 공개 상태 + 자신의 정보만 반환. 다른 손패/숨은 덱 금지.
+    throw new Error('IMPLEMENT_VIEW');
+  },
+  // 선택 사항: legalActions(state, seat) { return [/* JSON action */]; },
+  validateAction(state, seat, action) {
+    throw new Error('IMPLEMENT_VALIDATE_ACTION');
+  },
+  apply(state, seat, action) {
+    // 입력은 읽기 전용. 새 상태 객체 반환. DOM/타이머/음원 호출 금지.
+    throw new Error('IMPLEMENT_APPLY');
+  },
+  chooseAction(snapshot, {seat, character, skill, random, options, test}) {
+    // AI는 다른 좌석의 비공개 정보 없이 동일 규칙으로 합법 행동을 선택.
+    // test=true는 브라우저 검증의 인간 좌석 자동 조작용.
+    throw new Error('IMPLEMENT_AI');
+  },
+  result(state, {variant, players}) {
+    // 미종료 null. 협력전은 팀 결과만 반환한다. ranking 금지.
+    // 솔로/협력 {result:{outcome:'win'|'lose'|'draw'|'completed',score}}.
+    throw new Error('IMPLEMENT_RESULT');
+  }
+};
+const ui = {
+  render(snapshot, context, controls) {
+    // 실제 UI에 접속자/AI 프로필, 대사, 상태, 합법 행동, 결과를 반영.
+    // 동작 예: controls.submit({action: {...}, revision: snapshot.revision});
+    // context.acked 이후 controls.rematch()/controls.exit() 사용.
+    throw new Error('IMPLEMENT_RENDER');
+  },
+  onStatus(context) {
+    // 연결/저장 상태를 실제 게임 UI에 반영.
+  },
+  onError(error, context) {
+    // 오류를 사용자에게 표시하고 완료/승리로 위장하지 않음.
+  }
+};
+function standalone(controls) {
+  // 독립 실행 첫 화면에서 인원/캐릭터/옵션 선택 UI 제공.
+  // 조작 후 controls.startLocal({seed, players:[...], options:{variant:'coop'}})
+  // 실제 기본 캐릭터, 초상화와 대사를 게임에 내장.
+  document.querySelector('#game').textContent = '미구현 개발 템플릿 — 납품 불가';
+}
+BAS2Case.attach({engine, ui, standalone});
+</script>
+</body>
+</html>

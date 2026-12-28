@@ -1,0 +1,30 @@
+{
+  "id": "replace-with-original-game-id",
+  "nameKo": "신규 게임 이름",
+  "nameEn": "New Game Name",
+  "version": "1.0.0",
+  "caseVersion": "0.1.0-coop",
+  "uiRevision": 1,
+  "entry": "index.html",
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "supportedPlayers": [
+    2,
+    3,
+    4
+  ],
+  "leaguePlayers": [],
+  "modes": [
+    "coop",
+    "multiplayer"
+  ],
+  "protocolVersion": 1,
+  "networkVersion": 1,
+  "onlineBots": true,
+  "cover": "cover.png",
+  "spine": "spine.png",
+  "bgm": "bgm.ogg",
+  "networkVariant": "coop"
+}
