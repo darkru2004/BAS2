@@ -178,15 +178,18 @@ with sync_playwright() as pw:
     # contract reach durable personal records, not the league.
     ctx=browser.new_context(viewport={'width':393,'height':852},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers='block')
     p=init_page(ctx)
-    coop={**fixture,"id":"coop-fixture","nameKo":"협력 검증","entry":base+"/coop-fixture/index.html","modes":["coop","multiplayer"],"integration":"native-host","networkVariant":"coop","networkVersion":1,"leaguePlayers":[],"onlineBots":True,"resultScoreLabel":"남은 타워","gameOptions":[{"id":"difficulty","label":"난이도","default":"normal","choices":[{"value":"normal","label":"보통"},{"value":"hard","label":"어려움"}]}]}
+    coop={**fixture,"id":"coop-fixture","nameKo":"협력 검증","entry":base+"/coop-fixture/index.html","modes":["coop","multiplayer"],"integration":"native-host","networkVariant":"coop","networkVersion":1,"leaguePlayers":[],"onlineBots":True,"resultScoreLabel":"남은 타워","localSeatSelection":True,"gameOptions":[{"id":"difficulty","label":"난이도","default":"normal","choices":[{"value":"normal","label":"보통"},{"value":"hard","label":"어려움"}]}]}
     p.route('**/data/games.json',lambda route: route.fulfill(json={"version":1,"games":[coop]}))
-    p.route('**/coop-fixture/index.html*',lambda route: route.fulfill(content_type='text/html',body="""<!doctype html><button id="finish" disabled>Finish</button><script>let cur;const send=(type,payload)=>parent.postMessage({type,protocolVersion:1,payload},location.origin);addEventListener('message',e=>{if(e.source!==parent)return;if(e.data.type==='START'){cur=e.data.payload;document.body.dataset.option=cur.options.difficulty;document.querySelector('#finish').disabled=false;}});document.querySelector('#finish').onclick=()=>send('RESULT',{matchId:cur.matchId,gameId:cur.gameId,gameVersion:cur.gameVersion,status:'completed',durationMs:100,result:{outcome:'win',score:3}});send('READY',{gameId:'coop-fixture',gameVersion:'0.0.1',networkVersion:1});</script>"""))
+    p.route('**/coop-fixture/index.html*',lambda route: route.fulfill(content_type='text/html',body="""<!doctype html><button id="finish" disabled>Finish</button><script>let cur;const send=(type,payload)=>parent.postMessage({type,protocolVersion:1,payload},location.origin);addEventListener('message',e=>{if(e.source!==parent)return;if(e.data.type==='START'){cur=e.data.payload;document.body.dataset.option=cur.options.difficulty;document.body.dataset.humanSeat=cur.players.find(p=>p.type==='human').seat;document.querySelector('#finish').disabled=false;}});document.querySelector('#finish').onclick=()=>send('RESULT',{matchId:cur.matchId,gameId:cur.gameId,gameVersion:cur.gameVersion,status:'completed',durationMs:100,result:{outcome:'win',score:3}});send('READY',{gameId:'coop-fixture',gameVersion:'0.0.1',networkVersion:1});</script>"""))
     p.goto(base);p.locator('.library-spine[data-game="coop-fixture"]').click();p.locator('#library-play').click()
     assert p.locator('#network-play').inner_text()=='온라인 협력전'
     p.locator('#game-count').select_option('2');p.locator('#game-option-difficulty').select_option('hard')
+    assert p.locator('#local-seat').input_value()=='random'
+    p.locator('#local-seat').select_option('1')
     p.locator('#launch').click()
     cf=p.frame_locator('#game-frame iframe');cf.locator('#finish:not([disabled])').wait_for()
     assert cf.locator('body').get_attribute('data-option')=='hard'
+    assert cf.locator('body').get_attribute('data-human-seat')=='1'
     cf.locator('#finish').click();p.locator('#game-status').get_by_text('저장 완료 · 결과 확인 후 나가기').wait_for()
     p.locator('#game-close').click();p.locator('#game-overlay').wait_for(state='hidden');p.get_by_role('link',name='기록').click()
     p.get_by_text('남은 타워 3',exact=False).wait_for()
