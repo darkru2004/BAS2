@@ -162,7 +162,7 @@ with sync_playwright() as pw:
     p.route('**/data/games.json',lambda route: route.fulfill(json={"version":1,"games":[local]}))
     p.route('**/standalone-fixture/index.html*',lambda route: route.fulfill(content_type='text/html',body='<!doctype html><button id="local-ready">Local game</button><script>window.addEventListener("message",()=>document.body.dataset.message="unexpected")</script>'))
     p.goto(base);p.locator('[data-game="local-fixture"]').first.wait_for()
-    p.locator('.shelf-face[data-game="local-fixture"]').click();p.locator('#library-play').click()
+    p.locator('.library-spine[data-game="local-fixture"]').click();p.locator('#library-play').click()
     p.locator('#game-overlay').wait_for()
     p.frame_locator('#game-frame iframe').locator('#local-ready').wait_for()
     assert p.locator('#game-status').inner_text()=='로컬 전용 · 전적 미연동'
