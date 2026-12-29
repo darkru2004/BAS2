@@ -12,10 +12,12 @@
 ## 2. 자산·캐싱·보관소 (50게임 확장 기준)
 - **저장소 분리:** `BAS2`(본체), `BAG1`(게임 보관소). 필요 시 `BAG2` 이후 순차 확장. 게임별 저장소 생성 금지.
 - **용량 기준:** 보관소 배포 크기 700MB 미만 정상 / 700~850MB 신규 보관소 준비 / 850MB 초과 등록 거부(`register-game.mjs` 자동 차단, 1GB 한계 보호). 현재 `BAG1` 10게임 약 52MB(신규 박스 PNG 반영).
-- **박스·측면 아트 단일 출처:** 각 게임의 `cover.png`와 `spine.png`는 해당 게임 폴더(`BAG1/<id>/...`)에 둔다. cover의 좌측면은 동일 `spine.png` 원본을 GAME-DEVELOPMENT.md의 V2.2 고정 템플릿에 투영한 것이다. 중앙 중복 사본 및 게임별 보정 금지. 기존 10게임은 사용자 제공 PNG로 교체하고 외곽/투명 배경/측면 원본 일치 검사를 통과했다. 카탈로그에서 구버전 아트 경로·개별 보정을 제거한다. 독립 게임 호환용으로 필요한 파일만 유지한다. 등록 검증기 자동화 강화는 후속 작업이다.
+- **박스·측면 아트 단일 출처:** 각 게임의 `cover.png`와 `spine.png`는 해당 게임 폴더(`BAG1/<id>/...`)에 둔다. cover의 좌측면은 동일 `spine.png` 원본을 GAME-DEVELOPMENT.md의 V2.2 고정 템플릿에 투영한 것이다. 저장소 중앙 중복 원본 및 게임별 보정 금지. 배포 산출물에는 오프라인 실행을 위한 읽기 전용 복제본을 생성한다. 기존 10게임은 사용자 제공 PNG로 교체하고 외곽/투명 배경/측면 원본 일치 검사를 통과했다. 카탈로그에서 구버전 아트 경로·개별 보정을 제거한다. 독립 게임 호환용으로 필요한 파일만 유지한다. 등록 검증기 자동화 강화는 후속 작업이다.
 - **캐시 전략 (`sw.js`):**
-  - 쉘/앱 코드는 배포 커밋 버전으로 캐시 갱신(구버전 실행 방지).
-  - **캐릭터 아트(50종, ~13MB)는 `data/character-art/index.json`의 `version` 기반 별도 캐시(`bas2-shell-art-v<N>`)로 분리**한다. 앱 배포마다 50종 이미지를 재다운로드하지 않고 아트 버전이 바뀔 때만 갱신한다.
+  - **온라인 멀티플레이·실시간 연결 테스트 외 모든 기능은 기기 저장 후 완전 오프라인으로 작동한다.** 로컬 플레이, AI 리그, 전적, 박스·측면 아트, 캐릭터 표정, BGM 등 전부 포함한다.
+  - `tools/build-offline.py`가 BAG1 등록본을 BAS2 Pages 배포 산출물의 `offline-games/`에 읽기 전용으로 복제하고, 전체 파일의 SHA-256 목록을 생성한다. 원본 저장소 분리와 기존 경기 저장 키는 그대로 유지한다.
+  - 서비스워커는 전체 SHA-256 검증 및 Cache Storage 준비가 완료된 빌드만 활성화한다. 파일별 해시 캐시(`bas2-content-v1`)를 업데이트 사이에 유지하여 변경된 파일만 다운로드하고, 이전 버전 파일은 새 빌드 활성화 후 정리한다. 게임 목록은 네트워크 우선 조회 금지. 미등록 외부 사이트 및 온라인 중계는 캐싱하지 않는다.
+  - 최초 준비 및 변경 파일 수신에는 인터넷이 필요하다. 브라우저의 영구 저장 승인 요청과 준비 상태를 설정에 표시한다. 운영체제·사용자가 사이트 데이터 삭제 시 다시 준비해야 한다.
 - **등록 파이프라인:** `node tools/register-game.mjs <게임폴더> <공개HTTPS폴더URL>`가 `game.json` 계약, `cover`(1024×1024), `spine`(256×1024), 상대 경로, 개발용 폴더(`.git`/`node_modules`) 제외, 850MB 한도, `bytes`/`sha256`을 자동 검증 후 `data/games.json`을 갱신한다. V2.2 PNG 전환 시 투명 배경·고정 투영 외곽·좌측면 원본 일치 자동검사를 추가한다(현재 해상도 검사만으로는 부족).
 - **배포 순서:** `BAG1` 변경 → `Deploy BAG1` 완료(CI `smoke.py` 포함) → `BAS2/data/games.json` 갱신 및 `BAS2` 배포。
 - **납품·보관:** [Board Archive 신규 게임 제출](https://drive.google.com/drive/folders/1_b0-JmrlCTQNdtR5zo4LMoLlNtTRjoWy)의 게임별 기존 폴더 `최신 제출본/`에 실행 자료 전체 ZIP 및 동일 게임별 HANDOFF.md를 함께 보관한다. 게임 개발·수정·사용자 플레이 검수는 채팅방의 동일 단일 독립 HTML 연속 개정본으로 진행한다. V2.11은 대사 실검수와 엔진 빌드 전 실제 에셋 전수 검수와 첫 HTML 전달 전 승인 시안 대비 3종 실화면 대조를 강제한다. 아트/음원은 품질을 유지하며 실행용 최적화하고 필수 자료 삭제로 용량을 줄이지 않는다. ZIP은 최종 검수 HTML을 그대로 포함하여 사용자 완료 선언 후에만 납품하며, 등록 후 패치가 발생하면 실제 배포본의 버전/`uiRevision`·내용과 일치하는 최신 자료로 갱신한다. 기존 제출 자료는 보존한다. 개인 데이터 Drive 자동 백업과 별개의 업무다.
@@ -72,3 +74,4 @@
 - 경쟁형 [BAS2-CASE-0.1.0.zip](https://drive.google.com/file/d/1LMoqctIThbvS4bzRfv0dgUYLabAmHiKH/view?usp=drivesdk) ([case/](https://github.com/darkru2004/BAS2/tree/main/case)) 유지. 협력형은 [BAS2-COOP-CASE-0.1.0.zip](https://drive.google.com/file/d/103NBKxBnJWuMiun1Zc17fLhkptBZlVGE/view?usp=drivesdk) ([case-coop/](https://github.com/darkru2004/BAS2/tree/main/case-coop))으로 분리한다. `caseVersion: "0.1.0-coop"`, `networkVariant: "coop"`, `networkVersion: 1`, `leaguePlayers: []` 및 auto 미선언. 경쟁/구 등록 게임·native-host 승인 이관 게임은 소급 변경하지 않는다.
 - 기존 BAS2 방번호/Cloudflare 중계와 온라인 협력 결과 저장 경로를 재사용한다. 방장만 실제 상태·난수·AI를 진행하고 좌석별 공개 뷰를 보내며, 인간 참가자 모두 동일 팀 승패와 점수를 저장하고 ACK한다. 2~4인 인간 및 선언된 혼합 AI, 재동기화, 부정 행동 차단을 검증한다. 호스트 교체 및 새로고침 자동 복구는 아직 지원하지 않는다.
 - `tools/register-game.mjs`는 caseVersion 별 공식 검증기를 선택한다. 동일 HTML 바이트의 검수 리포트와 게임별 실제 Worker 검증 필수. 브라우저 모의 릴레이 검증은 Worker 실증을 대체하지 않는다. 게임별 체크포인트 JSON/원본 파일을 보존하고 최종 ZIP은 사용자 검수본 해시와 일치해야 한다.
+

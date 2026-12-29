@@ -36,7 +36,8 @@ function render(keepFocus=false){const old=keepFocus?document.activeElement?.id:
  if(old&&document.getElementById(old)){const input=document.getElementById(old);input.focus();try{if(pos!==null)input.setSelectionRange(pos,pos);}catch{}}
 }
 function nav(){const h=location.hash.slice(1);tab=titles[h]?h:'library';closeLibraryPicker();cancelModal();render();window.scrollTo(0,0);}
-async function fetchJSON(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('파일을 읽을 수 없습니다: '+url);return r.json();}
+function localEntry(g){return g?.localEntry?new URL(g.localEntry,location.href).href:g?.entry;}
+async function fetchJSON(url){const r=await fetch(url);if(!r.ok)throw Error('파일을 읽을 수 없습니다: '+url);return r.json();}
 async function init(){
  try{state=await readState();}catch(e){storageError='기기 저장소 연결 실패. 저장과 경기 실행을 제한합니다. '+e.message;}
  const [c,g,a]=await Promise.allSettled([fetchJSON('data/characters.json'),fetchJSON('data/games.json'),fetchJSON('data/character-art/index.json')]);
@@ -78,7 +79,7 @@ function openLibraryPicker(g,source){
  }
  libraryPickerBody.querySelector('[data-picker-close]').onclick=closeLibraryPicker;
  $('#library-play').onclick=()=>{closeLibraryPicker();openGame(g);};
- libraryPickerBody.querySelector('[data-picker-direct]').onclick=()=>{if(navigator.onLine===false){toast('게임은 인터넷 연결 후 실행할 수 있습니다.');return;}window.open(gameFrameURL(g.entry,g.uiRevision),'_blank','noopener');};
+ libraryPickerBody.querySelector('[data-picker-direct]').onclick=()=>{window.open(gameFrameURL(localEntry(g),g.uiRevision,g.version),'_blank','noopener');};
  libraryPickerBody.querySelector('[data-picker-fav]').onclick=async e=>{const b=e.currentTarget;try{await update(s=>{const set=new Set(s.settings.favorites);set.has(g.id)?set.delete(g.id):set.add(g.id);s.settings.favorites=[...set];});pickerDirty=true;const selected=state.settings.favorites.includes(g.id);b.setAttribute('aria-pressed',String(selected));b.textContent='즐겨찾기';if(!libraryPicker.open){pickerDirty=false;render();}}catch(e){toast(e.message);}};
  libraryPickerBody.querySelector('[data-picker-hide]').onclick=async()=>{try{await update(s=>{const set=new Set(s.settings.hidden);set.has(g.id)?set.delete(g.id):set.add(g.id);s.settings.hidden=[...set];});pickerDirty=true;if(libraryPicker.open)closeLibraryPicker();else{pickerDirty=false;render();}}catch(e){toast(e.message);}};
 }
@@ -173,7 +174,7 @@ function openCharacter(c){if(!c)return;const rel=(c.relations||[]).map(r=>({...r
 }
 function addPortrait(c){return {...c,portrait:null};}
 async function liveMatch(m){
- return {...m,players:await Promise.all(m.players.map(async p=>{
+ return {...m,entry:localEntry(gameOf(m.gameId))||m.entry,players:await Promise.all(m.players.map(async p=>{
   if(p.type==='human')return {...p,profile:normalizeProfile(p.profile||state.settings.profile)};
   if(!p.character)return p;
   // Headless automatic matches need identity and skill, not image payloads.
@@ -184,7 +185,7 @@ async function liveMatch(m){
   return {...p,character:{...p.character,portrait,...(expressions?{expressions:{...expressions,neutral:portrait}}:{})}};
  }))};
 }
-function openGame(g){if(!g)return;if(navigator.onLine===false){toast('오프라인에서는 아카이브 본체만 사용할 수 있습니다. 연결 후 게임을 실행하세요.');return;}if(g.launchMode==='standalone'){void runStandalone(g);return;}const counts=g.supportedPlayers;let kind=g.modes.includes('competitive')?'competitive':g.modes.includes('coop')?'coop':'solo';let count=kind==='solo'?1:(counts.includes(4)?4:counts[0]);let picked=[],gameOptions=gameOptionValues(g),seatChoice='random';
+function openGame(g){if(!g)return;if(g.launchMode==='standalone'){void runStandalone(g);return;}const counts=g.supportedPlayers;let kind=g.modes.includes('competitive')?'competitive':g.modes.includes('coop')?'coop':'solo';let count=kind==='solo'?1:(counts.includes(4)?4:counts[0]);let picked=[],gameOptions=gameOptionValues(g),seatChoice='random';
  const saved=state.pending.filter(m=>!m.seasonId&&m.gameId===g.id);
  const availableKinds=g.modes.filter(v=>['competitive','coop','solo'].includes(v));
  function form(){
@@ -202,7 +203,7 @@ function openGame(g){if(!g)return;if(navigator.onLine===false){toast('오프라�
   $('#launch').onclick=async()=>{if(new Set(picked).size!==picked.length){$('#launch-error').textContent='서로 다른 캐릭터를 선택하세요.';return;}try{const players=[humanPlayer(),...picked.map(id=>addPortrait(charOf(id)))];if(g.localSeatSelection){const seat=seatChoice==='random'?Math.floor(Math.random()*players.length):Number(seatChoice);players.splice(seat,0,players.shift());}const m=makeMatch(g,players,{competition:kind==='competitive'});if(g.localSeatSelection)m.localSeatChoice=seatChoice;m.options={variant:kind,...gameOptionValues(g,gameOptions)};await runMatch(m);}catch(e){toast(e.message);}};
   mb.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>runMatch(saved.find(m=>m.id===b.dataset.resume)).catch(e=>toast(e.message)));
   mb.querySelectorAll('[data-discard]').forEach(b=>b.onclick=async()=>{if(!confirm('아카이브의 진행 중 경기 항목을 정리할까요? 게임 내부 저장 파일은 삭제하지 않습니다.'))return;try{await update(s=>{s.pending=s.pending.filter(m=>m.id!==b.dataset.discard);});openGame(g);}catch(e){toast(e.message);}});
- }if(!availableKinds.length&&networkCounts(g).length){showNetwork(g);return;}if(!availableKinds.length){showModal(g.nameKo,'<p class="muted">이 게임은 독립 실행만 지원합니다.</p><div class="button-row"><a class="gold" href="'+esc(g.entry)+'" target="_blank" rel="noopener">독립 실행</a></div>');return;}form();
+ }if(!availableKinds.length&&networkCounts(g).length){showNetwork(g);return;}if(!availableKinds.length){showModal(g.nameKo,'<p class="muted">이 게임은 독립 실행만 지원합니다.</p><div class="button-row"><a class="gold" href="'+esc(localEntry(g))+'" target="_blank" rel="noopener">독립 실행</a></div>');return;}form();
 }
 function matchForSeason(s,f,auto){const game=gameOf(s.gameId);if(!game||game.version!==s.gameVersion)throw Error('시즌의 게임 버전이 현재 등록본과 다릅니다.');const players=f.ids.map(id=>id===HUMAN?humanPlayer():addPortrait(s.roster.find(c=>c.id===id)));
  return makeMatch(game,players,{id:f.id,seed:f.seed,mode:auto?'auto':'play',competition:true,seasonId:s.id});
@@ -233,7 +234,7 @@ async function runStandalone(g){
   cancelModal();gameOverlay.hidden=false;$('#game-title').textContent=g.nameKo;$('#game-status').textContent='로컬 전용 · 전적 미연동';
   $('#game-close').onclick=()=>{if(confirm('게임을 나갈까요? 진행 중인 로컬 경기가 종료됩니다.'))ctrl.abort();};
   const finished=new Promise(resolve=>ctrl.signal.addEventListener('abort',resolve,{once:true}));
-  frame.src=gameFrameURL(g.entry,g.uiRevision,g.version);$('#game-frame').replaceChildren(frame);
+  frame.src=gameFrameURL(localEntry(g),g.uiRevision,g.version);$('#game-frame').replaceChildren(frame);
   try{await update(s=>{s.settings.recent[g.id]=new Date().toISOString();});}catch(e){toast(e.message);}
   await finished;
  }finally{
@@ -241,7 +242,7 @@ async function runStandalone(g){
  }
 }
 async function runMatch(m){
- if(navigator.onLine===false)throw Error('게임은 인터넷 연결 후 실행할 수 있습니다.');if(!m||activeController||autoController)throw Error('이미 실행 중인 경기가 있습니다.');const game=gameOf(m.gameId);if(!game||game.launchMode==='standalone'||game.version!==m.gameVersion||game.entry!==m.entry)throw Error('현재 등록된 연동 게임 및 버전만 실행 가능합니다.');const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy="1";
+ if(!m||activeController||autoController)throw Error('이미 실행 중인 경기가 있습니다.');const game=gameOf(m.gameId);if(!game||game.launchMode==='standalone'||game.version!==m.gameVersion||game.entry!==m.entry)throw Error('현재 등록된 연동 게임 및 버전만 실행 가능합니다.');const ctrl=new AbortController();activeController=ctrl;document.documentElement.dataset.baBusy="1";
  m={...m,players:m.players.map(p=>p.type==='human'?{...p,profile:normalizeProfile(p.profile||state.settings.profile)}:p),uiRevision:game.uiRevision};
  let rematchRequested=false;
  try{await update(s=>{if(s.records.some(r=>r.id===m.id))throw Error('이미 완료된 경기입니다.');if(!s.pending.some(x=>x.id===m.id))s.pending.push(m);if(!m.seasonId)s.settings.recent[m.gameId]=new Date().toISOString();});cancelModal();const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=m.gameName;$('#game-close').onclick=()=>{if(confirm('경기를 나갈까요? 저장된 진행은 동일 경기에서 다시 시작할 수 있습니다.'))ctrl.abort();};let savedOnce=false;await connectGame({match:await liveMatch(m),container:$('#game-frame'),onStatus:x=>$('#game-status').textContent=x,signal:ctrl.signal,onResult:r=>persistResult(m,r),onRematch:!m.seasonId&&m.mode==='play'?()=>{rematchRequested=true;}:undefined,onSaved:()=>{savedOnce=true;$('#game-close').onclick=()=>ctrl.abort();toast('경기 결과 저장 완료');}});if(!savedOnce)toast('경기 결과 저장 완료');}catch(e){toast(e.message);}finally{await leaveGameFullscreen();activeController=null;delete document.documentElement.dataset.baBusy;$('#game-overlay').hidden=true;$('#game-frame').replaceChildren();render();}
@@ -254,6 +255,7 @@ async function runMatch(m){
  }
 }
 function showNetwork(g,code=''){
+ if(navigator.onLine===false){toast('온라인 모드에는 인터넷 연결이 필요합니다.');return;}
  if(activeController||autoController){toast('진행 중 경기를 먼저 종료하세요.');return;}
  openLobby({game:g,code,modal,showModal,toast,profile:normalizeProfile(state.settings.profile,{online:true}),characters,makeStart:(session,game,botIds=[],options={})=>{const m=makeMatch(game,[...Array.from({length:session.count},()=>({id:HUMAN})),...botIds.map(id=>addPortrait(charOf(id)))],{mode:'multiplayer',competition:game.networkVariant!=='coop'});return {matchId:m.id,gameId:m.gameId,gameVersion:m.gameVersion,mode:m.mode,seed:m.seed,players:m.players,...(game.networkVariant==='coop'||game.gameOptions?{options:{variant:game.networkVariant||'competitive',...gameOptionValues(game,options)},...(game.networkVariant==='coop'?{createdAt:m.createdAt}:{})}:{})};},onStart:(session,m)=>g.id===probe.id?runProbe(session):void runNetwork(g,session,m)});
 }
@@ -268,7 +270,7 @@ async function runNetwork(g,session,start){
  const m={...makeMatch(g,start.players.map(p=>p.type==='human'?{id:HUMAN,profile:p.profile}:{...p.character,lines:charOf(p.character.id)?.lines||{}}),{id:start.matchId,seed:start.seed,mode:'multiplayer',competition:g.networkVariant!=='coop'}),createdAt:g.networkVariant==='coop'&&typeof start.createdAt==='string'&&Number.isFinite(Date.parse(start.createdAt))?new Date(start.createdAt).toISOString():new Date().toISOString()};
  if(g.networkVariant==='coop'||g.gameOptions)m.options={variant:g.networkVariant||'competitive',...gameOptionValues(g,start.options)};
  let fullStart;try{fullStart={...start,...(m.options?{options:m.options}:{}),players:(await liveMatch(m)).players};}catch(e){session.close();activeController=null;delete document.documentElement.dataset.baBusy;toast(e.message);return;}
- const origin=new URL(g.entry).origin,frame=document.createElement('iframe');frame.title=g.nameKo;frame.allow='autoplay; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
+ const origin=new URL(localEntry(g)).origin,frame=document.createElement('iframe');frame.title=g.nameKo;frame.allow='autoplay; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
  const overlay=$('#game-overlay');overlay.hidden=false;$('#game-title').textContent=g.nameKo;$('#game-status').textContent='온라인 연결 중';$('#game-close').onclick=()=>{if(confirm('온라인 경기에서 나갈까요?'))ctrl.abort();};
  let ready=false,saving=false,saved=false,finish,timer,off;
  const post=(type,payload)=>frame.contentWindow?.postMessage({type,protocolVersion:1,payload},origin);
@@ -287,7 +289,7 @@ async function runNetwork(g,session,start){
   window.addEventListener('message',receive);ctrl.signal.addEventListener('abort',()=>finish(Error('온라인 경기 종료')),{once:true});
   off=()=>window.removeEventListener('message',receive);
   const stop=session.on((type,p)=>{if(type==='message'){const x={matchId:m.id,...p};if(ready)post('NET_RECEIVE',x);else if(queue.length<128)queue.push(x);}else if(type==='presence'||type==='peer-ready')status();});const prior=off;off=()=>{prior();stop();};
-  frame.src=gameFrameURL(g.entry,g.uiRevision,g.version);$('#game-frame').append(frame);timer=setTimeout(()=>finish(Error('게임의 온라인 준비 신호가 없습니다.')),15000);
+  frame.src=gameFrameURL(localEntry(g),g.uiRevision,g.version);$('#game-frame').append(frame);timer=setTimeout(()=>finish(Error('게임의 온라인 준비 신호가 없습니다.')),15000);
  });}catch(e){toast(e.message);}finally{clearTimeout(timer);off?.();session.close();await leaveGameFullscreen();activeController=null;delete document.documentElement.dataset.baBusy;overlay.hidden=true;frame.remove();render();}
 }
 function seasonForm(){const eligible=games.filter(g=>g.leaguePlayers.length);if(!eligible.length)return;let game=eligible[0];
@@ -318,7 +320,7 @@ function renderLeague(){
  if($('#stop-auto'))$('#stop-auto').onclick=()=>autoController?.abort();
 }
 async function runAuto(id){
- if(navigator.onLine===false){toast('자동 경기는 인터넷 연결 후 실행할 수 있습니다.');return;}if(autoController||activeController)return;const ctrl=new AbortController();autoController=ctrl;document.documentElement.dataset.baBusy="1";render();let done=0;
+ if(autoController||activeController)return;const ctrl=new AbortController();autoController=ctrl;document.documentElement.dataset.baBusy="1";render();let done=0;
  try{while(!ctrl.signal.aborted){const s=seasonOf(id);const f=pendingRound(s).find(m=>!m.ids.includes(HUMAN));if(!f)break;const m=matchForSeason(s,f,true);
    // Automatic jobs do not require in-progress game saves, but preserve IDs and seeds in season schedule.
    await connectGame({match:await liveMatch(m),container:document.body,auto:true,signal:ctrl.signal,onResult:r=>persistResult(m,r),onStatus:x=>{const e=$('#auto-progress');if(e)e.textContent='자동 경기 '+(done+1)+' · '+x;}});
@@ -365,3 +367,4 @@ function openSettings(){showModal('아카이브 설정','<section class="setting
 
 }
 $('#settings').onclick=openSettings;window.addEventListener('hashchange',nav);initPwa();init();
+

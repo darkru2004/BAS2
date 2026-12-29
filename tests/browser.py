@@ -4,15 +4,25 @@ from pathlib import Path
 from threading import Thread
 import json, tempfile, sys, os
 from playwright.sync_api import sync_playwright
-root=Path(__file__).resolve().parent.parent
+source_root=Path(__file__).resolve().parent.parent
+root=Path(os.environ.get('BAS2_TEST_ROOT',source_root))
 class Silent(SimpleHTTPRequestHandler):
     build="test-a"
     def log_message(self,*args): pass
+    def translate_path(self,path):
+        if path.split("?")[0].startswith("/tests/fixtures/"):
+            return str(source_root/path.split("?")[0].lstrip("/"))
+        return super().translate_path(path)
     def do_GET(self):
-        if self.path.split("?")[0]=="/sw.js":
-            body=(root/"sw.js").read_text().replace("__BAS2_BUILD__",type(self).build).encode()
+        path=self.path.split("?")[0]
+        if path in ("/sw.js","/offline-manifest.json"):
+            if path=="/sw.js":
+                body=(root/"sw.js").read_text().replace(os.environ.get("GITHUB_SHA","__BAS2_BUILD__"),type(self).build).encode()
+            else:
+                m=json.loads((root/"offline-manifest.json").read_text());m["build"]=type(self).build
+                body=json.dumps(m).encode()
             self.send_response(200)
-            self.send_header("Content-Type","text/javascript")
+            self.send_header("Content-Type","text/javascript" if path=="/sw.js" else "application/json")
             self.send_header("Cache-Control","no-store")
             self.send_header("Content-Length",str(len(body)))
             self.end_headers()
@@ -251,14 +261,27 @@ with sync_playwright() as pw:
     p=init_page(ctx);p.goto(base);wait_for_catalog(p)
     p.wait_for_function("navigator.serviceWorker.controller !== null")
     assert p.evaluate("async () => (await navigator.serviceWorker.getRegistration()).scope") == base+"/"
-    assert p.evaluate("""async()=>{const c=await caches.open('bas2-shell-test-a');return (await c.keys()).filter(r=>r.url.includes('/data/archive-art/')).length===49}""")
+    assert p.evaluate("""async()=>{const c=await caches.open('bas2-content-v1');return (await c.keys()).filter(r=>r.url.includes('/data/archive-art/')).length===49}""")
+    assert p.evaluate("""async()=>{const c=await caches.open('bas2-content-v1');const keys=await c.keys();return keys.filter(r=>r.url.includes('/offline-games/')).length>0&&keys.filter(r=>r.url.includes('/data/character-art/')&&r.url.includes('ba-hash=')).length>=51}""")
     p.evaluate("async () => {const c=await caches.open('boardarchive-s1-test');await c.put('/s1-test',new Response('keep'));await fetch('/tests/fixtures/index.html')}")
-    assert p.evaluate("""async () => {const c=await caches.open('bas2-shell-test-a');return !(await c.match('/tests/fixtures/index.html'))&&(await caches.keys()).includes('boardarchive-s1-test')}""")
+    assert p.evaluate("""async () => {const c=await caches.open('bas2-content-v1');return !(await c.match('/tests/fixtures/index.html'))&&(await caches.keys()).includes('boardarchive-s1-test')}""")
     p.get_by_role('link',name='캐릭터').click();p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth > 0")
-    p.wait_for_function("async ()=>{const c=await caches.open('bas2-shell-art-v1');return !!(await c.match('/data/character-art/rapi.json'))}")
+    p.wait_for_function("async ()=>{const c=await caches.open('bas2-content-v1');return (await c.keys()).some(r=>r.url.includes('/data/character-art/rapi.json?ba-hash='))}")
     p.get_by_role('link',name='라이브러리').click()
     ctx.set_offline(True);p.reload(wait_until='domcontentloaded');wait_for_catalog(p)
-    p.get_by_text('오프라인 · 본체만 사용 가능').wait_for()
+    p.get_by_text('오프라인 · 로컬 게임·리그·기록 사용 가능').wait_for()
+    # Cold, offline launch of every registered standalone page; no BAG1 network request.
+    for g in catalog:
+        assert g.get('localEntry'),g['id']
+        q=ctx.new_page()
+        response=q.goto(base+'/'+g['localEntry'],wait_until='domcontentloaded')
+        assert response and response.ok,g['id']
+        assert q.locator('body').count()==1,g['id']
+        q.close()
+    # Start a real managed game while offline, using the original canonical match entry.
+    p.locator('.library-spine[data-game="scout"]').click();p.locator('#library-play').click();p.locator('#launch').click()
+    p.locator('#game-status').get_by_text('경기 진행 중',exact=True).wait_for(timeout=20000)
+    p.once('dialog',lambda d:d.accept());p.locator('#game-close').click();p.locator('#game-overlay').wait_for(state='hidden')
     p.get_by_role('link',name='캐릭터').click();p.get_by_text('50명').wait_for()
     p.wait_for_function("document.querySelector('[data-portrait=rapi] img')?.naturalWidth > 0")
     Silent.build="test-b"
@@ -271,11 +294,12 @@ with sync_playwright() as pw:
     p.evaluate("delete document.documentElement.dataset.baBusy")
     with p.expect_navigation(wait_until='domcontentloaded'):p.locator('#apply-update').click()
     p.get_by_text('50명').wait_for()
-    p.wait_for_function("async () => (await caches.keys()).includes('bas2-shell-test-b') && !(await caches.keys()).includes('bas2-shell-test-a') && (await caches.keys()).includes('bas2-shell-art-v1')")
+    p.wait_for_function("async () => (await caches.keys()).includes('bas2-shell-test-b') && !(await caches.keys()).includes('bas2-shell-test-a') && (await caches.keys()).includes('bas2-content-v1')")
     assert p.evaluate("async () => (await caches.keys()).includes('boardarchive-s1-test')")
     p.get_by_role('button',name='아카이브 설정').click();p.get_by_text('앱 설치 및 오프라인').wait_for()
-    p.get_by_text('본체 오프라인 준비 완료',exact=False).wait_for()
+    p.get_by_text('전체 오프라인 준비 완료',exact=False).wait_for()
     browser.close()
 server.shutdown()
 assert not errors, errors
-print('Browser verification passed: catalog, 4 tabs, 50 active characters, search, backup, real iframe START/RESULT/ACK, duplicate result idempotence, reload, league automatic matches, PWA offline reload, cache isolation and update gating.')
+print('Browser verification passed: catalog, 4 tabs, 50 active characters, search, backup, real iframe START/RESULT/ACK, duplicate result idempotence, reload, league automatic matches, PWA full offline library, cache isolation and update gating.')
+

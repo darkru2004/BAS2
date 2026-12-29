@@ -10,6 +10,9 @@ on:
       - 'icons/**'
       - 'src/**'
       - 'data/**'
+      - 'tools/build-offline.py'
+      - 'tests/browser.py'
+      - 'tests/offline.test.mjs'
       - '.github/workflows/pages.yml'
 permissions:
   contents: read
@@ -29,23 +32,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/core.test.mjs tests/network.test.mjs
+      - run: node --test tests/core.test.mjs tests/network.test.mjs tests/offline.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: python tests/browser.py
+      - uses: actions/checkout@v4
+        with:
+          repository: darkru2004/BAG1
+          ref: main
+          path: _bag1
+          persist-credentials: false
+      - run: python tools/build-offline.py _bag1 _site "$GITHUB_SHA"
+      - run: BAS2_TEST_ROOT="$PWD/_site" python tests/browser.py
       - uses: actions/configure-pages@v5
-      - run: |
-          mkdir -p _site
-          cp -r index.html manifest.webmanifest sw.js src data icons _site/
-          sed -i "s/__BAS2_BUILD__/${GITHUB_SHA}/g" _site/sw.js _site/index.html _site/src/*.mjs
-          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
 

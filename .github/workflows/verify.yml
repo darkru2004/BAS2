@@ -24,10 +24,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/core.test.mjs
+      - run: node --test tests/core.test.mjs tests/offline.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: python tests/browser.py
+      - uses: actions/checkout@v4
+        with:
+          repository: darkru2004/BAG1
+          ref: main
+          path: _bag1
+          persist-credentials: false
+      - run: python tools/build-offline.py _bag1 _site "$GITHUB_SHA"
+      - run: BAS2_TEST_ROOT="$PWD/_site" python tests/browser.py
+
