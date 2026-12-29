@@ -527,6 +527,42 @@
       "bgm": "assets/bgm.ogg",
       "bytes": 6185201,
       "sha256": "b8193ea0bf64ee9365caee8d17024de08fd32da23bcb0cb876ade948b93b3add"
+    },
+    {
+      "id": "splendor-full",
+      "nameKo": "스플렌더 풀확장",
+      "nameEn": "Splendor Full Expansion",
+      "version": "1.0.0",
+      "caseVersion": "0.1.1",
+      "uiRevision": 22,
+      "entry": "https://darkru2004.github.io/BAG1/splendor-full/index.html",
+      "players": {
+        "min": 2,
+        "max": 4
+      },
+      "supportedPlayers": [
+        2,
+        3,
+        4
+      ],
+      "leaguePlayers": [
+        2,
+        3,
+        4
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "onlineBots": true,
+      "cover": "https://darkru2004.github.io/BAG1/splendor-full/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/splendor-full/spine.png",
+      "bgm": "bgm.ogg",
+      "bytes": 5238644,
+      "sha256": "8fe9eb4719aac4afe1ab41f0a90161dd85167a79b40c748f9273554298135c0c"
     }
   ]
 }
