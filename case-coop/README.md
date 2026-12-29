@@ -5,7 +5,7 @@
 BAS2(V2.16)의 아카이브 연동을 게임 제작자가 다시 구현하지 않게 한다. 완성된 게임은 기존처럼 단일 `index.html`이고, 아카이브 외부에서도 자체 실행한다. 케이스는 화면을 그리지 않으며 장르/규칙/AI 품질/아트 스타일을 정하지 않는다. 현재 등록된 게임은 변경하지 않는다.
 
 - **BAS2 담당:** `runtime.js` 및 빌더/검증기 원본 관리. READY/START/RESULT/ACK/ERROR, 버전·좌석·경기 ID 검사, 프로필/AI 데이터, AI 팀원 실행 루프, 호스트 권위/좌석별 스냅샷/재동기화, 중복·오래된 행동 차단, 결과 저장 전 재대전/나가기 방지 담당.
-- **게임 담당:** 실제 규칙, AI 선택 품질, 게임 전용 UI·아트·음원·FX·대사·저장, 옵션, 공개 정보 필터 및 실기기 플레이 담당. `runtime.js` 수정 및 플랫폼 메시지 직접 송수신 금지.
+- **게임 담당:** 실제 규칙, AI 선택 품질, 게임 전용 UI·아트·음원·FX·이벤트 매핑·저장, 옵션, 공개 정보 필터 및 실기기 플레이 담당. `runtime.js` 수정 및 플랫폼 메시지 직접 송수신 금지.
 - **범위:** 순수 협력 게임 전용 CASE. `caseVersion: "0.1.1-coop"`, `modes: ["coop", "multiplayer"]`, `networkVariant: "coop"`, `networkVersion: 1`, `leaguePlayers: []`. 실제 1좌석 솔로를 지원하면 `solo` 추가 및 1인 지원 선언. 3인 이상 지원 시 혼합 온라인 `onlineBots: true` 필수. 팀 결과는 `{result:{outcome,score}}`이며 경쟁 순위와 리그 auto는 금지. 일반 전적과 온라인 전적은 모든 인간 참가자에게 저장한다. 별도 승인받은 로컬 전용만 multiplayer/networkVariant/networkVersion을 제거하고 onlineBots:false로 선언한다. 기존 경쟁 CASE 0.1.1 및 이미 등록된 게임은 변경하지 않는다. 인간 온라인 2~4명, 실제 지원 인원 내 AI 팀원, 방장 권위 상태/좌석 검증/게스트 스냅샷/재동기화. 방장 새로고침/이탈 후 승계는 미지원이다.
 
 ## 필수 플레이 흐름 (0.1.1)
@@ -57,7 +57,7 @@ node case-coop/tools/verify-game.mjs my-build
 `BAS2Case.attach({engine,ui,standalone})` 한 번만 호출한다.
 - `ui.render(snapshot,context,controls)`: snapshot은 `{revision,actors,view,legalActions,completion}`. context의 `players,seat,mode,variant,phase,acked,waiting,network,options`를 사용. phase는 idle/running/syncing/completed/error. 결과 및 ACK 상태는 render에 재반영된다. 협력 모드에서는 팀 결과와 ACK 상태를 표시한다.
 - 인간 조작: `controls.submit({action,revision:snapshot.revision})`. 결과 false는 거절/아직 조작 불가. 화면은 authoritative snapshot에만 맞춘다. 바로 화면에 임의 이동 결과를 확정하지 않는다.
-- `context.players[seat].profile`은 인간 이름/초상화, `character`는 AI 이름·레벨·traits·portrait·expressions·lines. 실제 이미지/내부 fallback 및 대사 이벤트는 UI가 연결한다. 초상화/UI 대사·음원을 snapshot에 넣지 않는다.
+- `context.players[seat].profile`은 인간 이름/초상화, `character`는 AI 이름·레벨·traits·portrait·expressions·lines. 실제 이미지와 공개 대사 이벤트는 UI가 연결한다. V2.17부터 대사는 GPT 중앙 전담이며 `BADialogue.say(seat,eventKey,{actor:context.players[seat],targetSeat,eventId})`만 호출한다. 자체 대사/랜덤 선택/fallback 금지. 독립 HTML에는 공식 `tools/dialogue_build.py <gameId> --embed index.html`로 생성한 스냅샷을 내장한다. 초상화/UI 대사·음원을 snapshot에 넣지 않는다.
 - `controls.rematch()/exit()`는 BAS2 허용 및 ACK 후에만 동작. `controls.retryResult()`는 ACK 실패/누락 시 동일 결과 재전송 전용. `standalone(controls)`의 시작 UI에서 `controls.startLocal({seed,players,options})` 호출. 독립 핫시트는 `controls.setLocalSeat(seat)`로 공개 뷰 전환. 로컬 재시작은 startLocal.
 - `ui.onStatus(context)`, `ui.onError({code,message},context)`를 실제 게임에 표시한다. 온라인 상태와 대기 상태 표시; 게스트는 실제 호스트의 동기화 전 행동하지 않는다. 게임별 저장은 플랫폼 전적과 별도이고, 케이스가 임의로 게임 진행 상태를 복원하지 않는다.
 - BAS2의 실제 parent/referrer 출처만 관리 모드 허용. 직접 iframe 메시지 처리는 금지. 온라인 액션/스냅샷은 JSON만, 전체 봉투 60,000바이트 이내(64KiB 서버 한계 대비 여유). 공개 뷰의 의미상 비공개 정보 제거는 반드시 게임별 검증한다.

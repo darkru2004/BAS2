@@ -277,6 +277,8 @@ with sync_playwright() as pw:
         response=q.goto(base+'/'+g['localEntry'],wait_until='domcontentloaded')
         assert response and response.ok,g['id']
         assert q.locator('body').count()==1,g['id']
+        assert q.evaluate("Boolean(window.BADialogue && window.BADialogue.version===1)"),g['id']
+        assert q.evaluate("Boolean(window.BADialogue.say(1,'start',{actor:{id:'rapi'}}))"),g['id']
         q.close()
     # Start a real managed game while offline, using the original canonical match entry.
     p.locator('.library-spine[data-game="scout"]').click();p.locator('#library-play').click();p.locator('#launch').click()

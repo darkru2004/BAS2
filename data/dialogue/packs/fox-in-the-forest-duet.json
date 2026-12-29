@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "gameId": "fox-in-the-forest-duet",
+  "events": {
+    "start": {
+      "target": "none",
+      "priority": "high",
+      "lines": {
+        "erwin": [
+          "좋아. 함께 숲을 빠져나가자."
+        ]
+      }
+    },
+    "good": {
+      "target": "none",
+      "priority": "normal",
+      "lines": {
+        "erwin": [
+          "보석을 확보했다.",
+          "한 걸음 더 나아갔군."
+        ]
+      }
+    },
+    "bad": {
+      "target": "none",
+      "priority": "normal",
+      "lines": {
+        "erwin": [
+          "길이 좁아졌군. 아직 끝나지 않았다."
+        ]
+      }
+    },
+    "duet.round": {
+      "target": "none",
+      "priority": "normal",
+      "lines": {
+        "erwin": [
+          "다음 구간이군. 계속 가자."
+        ]
+      }
+    },
+    "win": {
+      "target": "none",
+      "priority": "high",
+      "lines": {
+        "erwin": [
+          "임무를 완수했다. 수고했네."
+        ]
+      }
+    },
+    "lose": {
+      "target": "none",
+      "priority": "high",
+      "lines": {
+        "erwin": [
+          "이번에는 여기까지군."
+        ]
+      }
+    }
+  }
+}

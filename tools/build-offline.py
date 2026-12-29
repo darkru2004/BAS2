@@ -6,6 +6,7 @@ import shutil
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
+from dialogue_build import stage as stage_dialogue
 
 root=Path(__file__).resolve().parent.parent
 bag=Path(sys.argv[1]).resolve()
@@ -19,6 +20,7 @@ for name in ("index.html","manifest.webmanifest","sw.js","src","data","icons"):
         shutil.copytree(source,target,dirs_exist_ok=True)
     else:
         shutil.copy2(source,target)
+shutil.rmtree(site/"data/dialogue",ignore_errors=True) # authoring source remains in BAS2; only compiled snapshots are shipped
 for file in [site/"sw.js",site/"index.html",*(site/"src").glob("*.mjs")]:
     file.write_text(file.read_text().replace("__BAS2_BUILD__",build),encoding="utf-8")
 catalog=site/"data/games.json"
@@ -45,6 +47,7 @@ for game in data["games"]:
         if game.get(field):
             game[field]=local_path(game[field],gid)
     shutil.copytree(source,dest,dirs_exist_ok=True)
+    stage_dialogue(gid,dest)
     # Register the actual package integrity using the same sorted-file convention.
     h=hashlib.sha256()
     size=0

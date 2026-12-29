@@ -11,6 +11,8 @@ on:
       - 'src/**'
       - 'data/**'
       - 'tools/build-offline.py'
+      - 'tools/dialogue_build.py'
+      - 'tests/dialogue.test.mjs'
       - 'tests/browser.py'
       - 'tests/offline.test.mjs'
       - '.github/workflows/pages.yml'
@@ -36,6 +38,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: node --test tests/dialogue.test.mjs
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - uses: actions/checkout@v4

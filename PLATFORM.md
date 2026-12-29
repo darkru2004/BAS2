@@ -1,4 +1,4 @@
-# BA S2 — 플랫폼 및 운영 설계 V2.14
+# BA S2 — 플랫폼 및 운영 설계 V2.15
 
 개정일: 2026-12-27 · 최상위 원칙은 [AGENTS.md](AGENTS.md), 게임 계약은 [GAME-DEVELOPMENT.md](GAME-DEVELOPMENT.md) 참조.
 
@@ -26,7 +26,8 @@
 - **운영 캐릭터 50명:** S1 고유 ID·이름·성격·말투·기본 관계를 계승하되 S1 은퇴자는 제외한다. 개발 배포팩은 [BAS2-CHARACTER-PNG-50.zip](https://drive.google.com/file/d/1_plJ9ErJXuXlDEIHiOnu6ziTYuxUo3gK/view?usp=drivesdk). 공식 Drive ZIP은 개발자가 직접 내려받아 Nano Banana 3으로 생성하는 최초 3종 완성 목표 이미지와 50종 실검수에 사용한다(로컬 미첨부 ≠ 자료 없음). 게임 완성 조건을 충족하지 못한 fallback 전용 검수는 불합격. 플랫폼 배포 자산(`data/character-art/`)으로만 관리하며 개인 백업에 포함하지 않는다.
 - **내 프로필:** 아카이브 설정에서 닉네임(최대 16자)·초상화 등록/변경/삭제. AI ID/능력치 없음. 미등록 시 이니셜 대체. 기기 로컬 데이터 및 백업에 포함.
 - **능력치·성향:** `skill` 1~10, `aggression`/`risk`/`patience`/`bluff` 각 0~10. 인간 집중 공격 및 리그 고의 편들기 금지.
-- **공통 대사 이벤트:** `start`/`good`/`bad`/`block`/`overtaken`/`assist`/`win`/`lose`/`draw`. 경기 생성 시 스냅샷 전달(실시간 LLM 호출 없음). 대사 표시·이벤트 매핑·독립 실행 fallback은 각 게임 내부 필수 기능이며 본체가 덮어쓰지 않는다. 자동 경기 무출력 및 실제 플레이 출력 검증은 GAME-DEVELOPMENT.md를 따른다.
+- **중앙 대사 소유권:** `data/dialogue/characters.json`·`profiles.json`·`packs/`는 S1 원본 복구 자료, `supplement.json`은 GPT 관리 신규 대사. S1 저장소는 읽기 전용, 실제 화자는 S2 활성 50명 기준. 전용팩·관계별 대사·게임 tweak·기본 대사를 동일 화자 ID로 해석한다. 우선순위는 실제 대상 전용/관계 대사 → 정확한 게임 이벤트팩 → 게임 tweak → 기본 키 → 의미가 맞는 중앙 fallback, 없으면 무출력. 시작 시 실제 동석한 관계 캐릭터의 대사만 선택할 수 있다.
+- **공통 대사 API:** `BADialogue.say(seat,eventKey,{actor,targetSeat,eventId})`. 플랫폼이 데이터를 선택하며 게임은 공개 확정 이벤트 매핑/말풍선만 소유한다. 독립 BAG1 HTML에 중앙 스냅샷과 엔진 내장, BAS2 배포 시 `tools/dialogue_build.py`가 최신 데이터로 해당 게임 로컬 `ba-dialogue-live.js` 생성. 동일한 원본 게임/아트의 해시 유지, 대사 변경은 이후 로컬 번들만 재다운로드. 등록본 원본 카탈로그 패키지 해시가 비어 있는 경우에도 배포 빌드에서 정확한 실파일 SHA-256·bytes 재계산. 자동 경기 무출력, 규칙/AI RNG 분리, 온라인 실제 공개 대상만 허용.
 
 ## 4. 슈퍼리그 및 데이터·백업
 - **리그 구조:** 50명, 5포트(각 10명). 인간 참가 시 중간 포트 1인을 대체해 총 50명(AI 전용도 지원). 시즌 개시 시 캐릭터·버전·인원·규칙·대진·시드를 고정한다.
