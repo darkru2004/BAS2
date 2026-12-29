@@ -19,6 +19,9 @@
 const engine = {
   create({seed, mode, variant, options, players}) {
     // BAS2Case.rng(seed) 사용 가능. JSON 상태에 이후 규칙 RNG 상태를 보관.
+    // 게임 규칙의 선턴 조건을 적용. 별도 조건이 없다면 시드 기반 균등 무작위.
+    // 예: const firstPlayer = Math.floor(BAS2Case.rng(seed)() * players.length);
+    // 인간/seat 0/hostSeat를 선턴으로 고정하지 말고 actors에서 실제 행동 좌석을 반환.
     throw new Error('IMPLEMENT_CREATE');
   },
   actors(state) {
@@ -51,6 +54,7 @@ const engine = {
 const ui = {
   render(snapshot, context, controls) {
     // 실제 UI에 접속자/AI 프로필, 대사, 상태, 합법 행동, 결과를 반영.
+    // CASE가 봇 행동을 기본 800ms 간격으로 처리하므로 각 revision을 순차 표시.
     // 동작 예: controls.submit({action: {...}, revision: snapshot.revision});
     // context.acked 이후 controls.rematch()/controls.exit() 사용.
     throw new Error('IMPLEMENT_RENDER');

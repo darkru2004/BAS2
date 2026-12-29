@@ -1,12 +1,18 @@
-# BAS2 COOP CASE 0.1.0 — 협력 전용 개발 표준
+# BAS2 COOP CASE 0.1.1 — 협력 전용 개발 표준
 
 ## 목적
 
-BAS2(V2.14)의 아카이브 연동을 게임 제작자가 다시 구현하지 않게 한다. 완성된 게임은 기존처럼 단일 `index.html`이고, 아카이브 외부에서도 자체 실행한다. 케이스는 화면을 그리지 않으며 장르/규칙/AI 품질/아트 스타일을 정하지 않는다. 현재 등록된 게임은 변경하지 않는다.
+BAS2(V2.16)의 아카이브 연동을 게임 제작자가 다시 구현하지 않게 한다. 완성된 게임은 기존처럼 단일 `index.html`이고, 아카이브 외부에서도 자체 실행한다. 케이스는 화면을 그리지 않으며 장르/규칙/AI 품질/아트 스타일을 정하지 않는다. 현재 등록된 게임은 변경하지 않는다.
 
 - **BAS2 담당:** `runtime.js` 및 빌더/검증기 원본 관리. READY/START/RESULT/ACK/ERROR, 버전·좌석·경기 ID 검사, 프로필/AI 데이터, AI 팀원 실행 루프, 호스트 권위/좌석별 스냅샷/재동기화, 중복·오래된 행동 차단, 결과 저장 전 재대전/나가기 방지 담당.
 - **게임 담당:** 실제 규칙, AI 선택 품질, 게임 전용 UI·아트·음원·FX·대사·저장, 옵션, 공개 정보 필터 및 실기기 플레이 담당. `runtime.js` 수정 및 플랫폼 메시지 직접 송수신 금지.
-- **범위:** 순수 협력 게임 전용 CASE. `caseVersion: "0.1.0-coop"`, `modes: ["coop", "multiplayer"]`, `networkVariant: "coop"`, `networkVersion: 1`, `leaguePlayers: []`. 실제 1좌석 솔로를 지원하면 `solo` 추가 및 1인 지원 선언. 3인 이상 지원 시 혼합 온라인 `onlineBots: true` 필수. 팀 결과는 `{result:{outcome,score}}`이며 경쟁 순위와 리그 auto는 금지. 일반 전적과 온라인 전적은 모든 인간 참가자에게 저장한다. 별도 승인받은 로컬 전용만 multiplayer/networkVariant/networkVersion을 제거하고 onlineBots:false로 선언한다. 기존 경쟁 CASE 0.1.0 및 이미 등록된 게임은 변경하지 않는다. 인간 온라인 2~4명, 실제 지원 인원 내 AI 팀원, 방장 권위 상태/좌석 검증/게스트 스냅샷/재동기화. 방장 새로고침/이탈 후 승계는 미지원이다.
+- **범위:** 순수 협력 게임 전용 CASE. `caseVersion: "0.1.1-coop"`, `modes: ["coop", "multiplayer"]`, `networkVariant: "coop"`, `networkVersion: 1`, `leaguePlayers: []`. 실제 1좌석 솔로를 지원하면 `solo` 추가 및 1인 지원 선언. 3인 이상 지원 시 혼합 온라인 `onlineBots: true` 필수. 팀 결과는 `{result:{outcome,score}}`이며 경쟁 순위와 리그 auto는 금지. 일반 전적과 온라인 전적은 모든 인간 참가자에게 저장한다. 별도 승인받은 로컬 전용만 multiplayer/networkVariant/networkVersion을 제거하고 onlineBots:false로 선언한다. 기존 경쟁 CASE 0.1.1 및 이미 등록된 게임은 변경하지 않는다. 인간 온라인 2~4명, 실제 지원 인원 내 AI 팀원, 방장 권위 상태/좌석 검증/게스트 스냅샷/재동기화. 방장 새로고침/이탈 후 승계는 미지원이다.
+
+## 필수 플레이 흐름 (0.1.1)
+
+- 일반 플레이 및 혼합 온라인의 봇 행동은 CASE가 기본 800ms 간격으로 순차 처리한다. 각 상태 갱신을 UI에서 실제로 보여준다. 자동 리그(auto)는 대기 없이 처리한다(협력 CASE에는 auto 없음).
+- 초기 선턴은 게임 규칙에 따라 engine.create에서 결정한다. 특별한 선턴 규칙이 없다면 경기 시드 기반 균등 무작위(예: Math.floor(BAS2Case.rng(seed)() * players.length)). 인간/seat 0/호스트를 선턴으로 고정하지 않는다. actors는 실제 규칙의 행동 좌석을 반환한다.
+- 기존 0.1.0 납품은 기존 검증기로 검수 가능하다. 새 개발은 이 버전을 사용한다.
 
 ## 1. 개발자가 받는 것
 

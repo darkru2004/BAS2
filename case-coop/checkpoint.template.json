@@ -3,8 +3,8 @@
   "gameId": "replace-with-original-game-id",
   "gameVersion": "1.0.0",
   "uiRevision": 1,
-  "standardVersion": "2.14",
-  "caseVersion": "0.1.0-coop",
+  "standardVersion": "2.16",
+  "caseVersion": "0.1.1-coop",
   "updatedAt": null,
   "stage": "feasibility",
   "scope": {

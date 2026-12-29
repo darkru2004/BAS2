@@ -3,7 +3,7 @@
   "nameKo": "케이스 검증용 가상 엔진",
   "nameEn": "BA Case Test Fixture",
   "version": "1.0.0",
-  "caseVersion": "0.1.0",
+  "caseVersion": "0.1.1",
   "uiRevision": 1,
   "entry": "index.html",
   "players": {"min":1,"max":4},

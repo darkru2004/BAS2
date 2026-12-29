@@ -1,4 +1,4 @@
-/* BAS2 COOP CASE 0.1.0 — archive-owned, UI-free runtime. Do not modify in game projects. */
+/* BAS2 COOP CASE 0.1.1 — archive-owned, UI-free runtime. Do not modify in game projects. */
 (function(root,factory){
   'use strict';
   const api=factory();
@@ -6,7 +6,7 @@
   else Object.defineProperty(root,'BAS2Case',{value:api,writable:false,configurable:false});
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
-const VERSION='0.1.0-coop', PROTOCOL=1, PROD='https://darkru2004.github.io';
+const VERSION='0.1.1-coop', PROTOCOL=1, PROD='https://darkru2004.github.io';
 const MAX_PACKET=60000, MAX_ACTION=12000, AUTO_LIMIT=150000, MAX_STEPS=50000;
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -110,7 +110,7 @@ function createController({manifest,engine,ui={},emit=()=>{},clock=()=>Date.now(
   const meta=validateManifest(manifest);
   for(const k of ['create','actors','view','validateAction','apply','chooseAction','result'])if(typeof engine?.[k]!=='function')fail('MISSING_ENGINE_'+k);
   let ctx=null,state=null,revision=0,phase='idle',startedAt=0,packet=null,resultSent=false,acked=false,job=null,generation=0,remote=null,waiting=false,seq=0,error=null,steps=0,networkOnline=false,peerStatus=new Map(),lastIds=new Map(),visibleSeat=0;
-  const stepLimit=limits.maxSteps??MAX_STEPS,autoMs=limits.autoMs??AUTO_LIMIT,aiDelay=limits.aiDelay??80;
+  const stepLimit=limits.maxSteps??MAX_STEPS,autoMs=limits.autoMs??AUTO_LIMIT,aiDelay=limits.aiDelay??800;
   const output=(type,payload)=>{if(!ctx?.local)emit({type,protocolVersion:1,payload});};
   const stop=()=>{if(job!==null){cancel(job);job=null;}generation++;};
   const authority=()=>ctx?.mode!=='multiplayer'||ctx.seat===0;

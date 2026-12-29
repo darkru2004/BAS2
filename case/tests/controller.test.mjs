@@ -26,12 +26,12 @@ function engine(leak=false){
 }
 function fixture(e=engine(),limits={}){
  const q=[],messages=[],rendered=[],status=[],errors=[];let id=0,now=0;
- const ctl=C.createController({manifest,engine:e,emit:m=>messages.push(m),clock:()=>now,schedule:fn=>{const item={id:++id,fn};q.push(item);return item.id;},cancel:i=>{const at=q.findIndex(x=>x.id===i);if(at>=0)q.splice(at,1);},ui:{render:(v,c)=>rendered.push({v,c}),onStatus:c=>status.push(c),onError:e=>errors.push(e)},limits});
- return {ctl,e,q,messages,rendered,status,errors,start:x=>ctl.receive(msg('START',x)),get:()=>ctl.controls.inspect(),tick(){if(q.length){now++;q.shift().fn();return true;}return false;},flush(){for(let i=0;i<1000&&this.tick();i++);},received(type,p){ctl.receive(msg(type,p));},send(){return messages.splice(0);}};
+ const ctl=C.createController({manifest,engine:e,emit:m=>messages.push(m),clock:()=>now,schedule:(fn,ms)=>{const item={id:++id,fn,ms};q.push(item);return item.id;},cancel:i=>{const at=q.findIndex(x=>x.id===i);if(at>=0)q.splice(at,1);},ui:{render:(v,c)=>rendered.push({v,c}),onStatus:c=>status.push(c),onError:e=>errors.push(e)},limits});
+ return {ctl,e,q,messages,rendered,status,errors,start:x=>ctl.receive(msg('START',x)),get:()=>ctl.controls.inspect(),tick(){if(q.length){const item=q.shift();now+=item.ms;item.fn();return true;}return false;},flush(){for(let i=0;i<1000&&this.tick();i++);},received(type,p){ctl.receive(msg(type,p));},send(){return messages.splice(0);}};
 }
 const result=f=>f.messages.filter(x=>x.type==='RESULT');
 test('manifest and existing BAS2 catalog contract agree',()=>{
- assert.equal(C.validateManifest(manifest).caseVersion,'0.1.0');
+ assert.equal(C.validateManifest(manifest).caseVersion,'0.1.1');
  assert(catalogEntry({...manifest,entry:'https://darkru2004.github.io/BAG1/fixture/index.html',cover:'https://darkru2004.github.io/BAG1/fixture/cover.png'},'https://darkru2004.github.io/BAS2/'));
  for(const patch of [{caseVersion:'0.0.1'},{supportedPlayers:[1,2,4] ,players:{min:1,max:3}},{onlineBots:false},{networkVersion:2},{leaguePlayers:[1]}])assert.throws(()=>C.validateManifest({...manifest,...patch}));
 });
@@ -118,4 +118,47 @@ test('canonical build pins bytes and refuses edited runtime or manifest',async()
   await writeFile(path,s.replace('const VERSION=','const VERSION ='));await assert.rejects(verifyStatic(dir,{fixture:true}),/바이트/);
   await writeFile(path,s);const m=join(dir,'game.json');await writeFile(m,JSON.stringify({...manifest,version:'2.0.0'}));await assert.rejects(verifyStatic(dir,{fixture:true}),/매니페스트/);
  }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+test('visible default pacing: each bot gets a separate 800ms scheduled action and render',()=>{
+ const f=fixture();f.start(p('play',4,1));
+ assert(f.ctl.controls.submit({action:valid,revision:0}));
+ for(let seat=1;seat<4;seat++){
+  assert.equal(f.get().view.actors[0],seat);
+  assert.equal(f.q.length,1);assert.equal(f.q[0].ms,800);
+  assert.equal(f.rendered.at(-1).v.revision,seat);
+  assert.equal(f.ctl.controls.submit({action:valid,revision:seat}),false);
+  assert(f.tick());assert.equal(f.get().context.revision,seat+1);
+ }
+ assert.equal(f.get().view.actors[0],0);assert.equal(f.q.length,0);
+ assert.equal(f.rendered.at(-1).v.revision,4);
+});
+test('rule-engine starting actor is preserved, including AI-first and later human turns',()=>{
+ for(const seed of [0,1,2,3]){
+  const e=engine(),create=e.create;
+  e.create=c=>({...create(c),turn:c.seed% c.players.length});
+  const f=fixture(e);f.start(p('play',4,1,0,seed));
+  assert.equal(f.get().view.actors[0],seed);
+  if(seed!==0){assert.equal(f.q[0].ms,800);f.flush();}
+  assert.equal(f.get().view.actors[0],0);
+ }
+});
+
+test('auto simulation uses zero-delay scheduling, not visible bot pacing',()=>{
+ const f=fixture();f.start(p('auto',4,0));
+ assert.equal(f.q[0].ms,0);f.flush();assert.equal(result(f).length,1);
+ assert.equal(f.rendered.length,0);
+});
+
+test('mixed online makes every bot revision visible to host and guest at 800ms intervals',()=>{
+ const {a,relay}=net(4,2);
+ for(let seat=0;seat<2;seat++){
+  assert(a[seat].ctl.controls.submit({action:valid,revision:seat}));relay();
+ }
+ for(let seat=2;seat<4;seat++){
+  assert.equal(a[0].q[0].ms,800);assert(a[0].tick());relay();
+  assert(a.every(f=>f.get().context.revision===seat+1));
+  assert(a.every(f=>f.rendered.at(-1).v.revision===seat+1));
+ }
+ assert(a.every(f=>f.get().view.actors[0]===0));
 });

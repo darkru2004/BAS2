@@ -1,10 +1,10 @@
-# BA S2 — 독립 게임 개발 및 납품 표준 V2.15
+# BA S2 — 독립 게임 개발 및 납품 표준 V2.16
 
 개정일: 2026-12-29 · 신규/수정 게임 개발 담당용 단일 계약. 아카이브 내부 코드를 읽거나 S1 문서를 학습할 필요 없다.
 
 **최신 규격 원본:** [BAS2 main의 GAME-DEVELOPMENT.md](https://github.com/darkru2004/BAS2/blob/main/GAME-DEVELOPMENT.md). 작업 착수 시 현재 버전을 확인한다. Drive 사본이 오래되었거나 이전 ZIP/HANDOFF의 규격과 충돌하면 main이 우선한다. V1.x의 차콜/네이비 배경, 860~900px 높이 허용 범위, 임의 박스 폭·각도, 별도 책등 생성 규칙은 폐기되었다.
 
-**신규 게임은 실제 모드에 맞는 BAS2 CASE 기반 선행 개발을 표준으로 한다.** 경쟁형/리그 게임은 [BAS2-CASE-0.1.0.zip](https://drive.google.com/file/d/1LMoqctIThbvS4bzRfv0dgUYLabAmHiKH/view?usp=drivesdk) ([case/](https://github.com/darkru2004/BAS2/tree/main/case)), 순수 협력 다인 게임은 [BAS2-COOP-CASE-0.1.0.zip](https://drive.google.com/file/d/103NBKxBnJWuMiun1Zc17fLhkptBZlVGE/view?usp=drivesdk) ([case-coop/](https://github.com/darkru2004/BAS2/tree/main/case-coop))을 다운로드·압축 해제하고 각 README와 starter를 사용한다. 원본 runtime/검증기는 개발자가 수정하지 않는다. CASE는 마지막 포장재가 아니라 개발 골격이다. 기존 등록 게임·승인된 native-host 게임은 소급 변경하지 않는다. 이후 §3은 케이스 내부 계약이므로 재구현하지 않는다.
+**신규 게임은 실제 모드에 맞는 BAS2 CASE 기반 선행 개발을 표준으로 한다.** 경쟁형/리그 게임은 [BAS2-CASE-0.1.1.zip](https://drive.google.com/file/d/1t4bQzJ7uiFjnFEjhgNdTPwqhwxwB_9Hb/view?usp=drivesdk) ([case/](https://github.com/darkru2004/BAS2/tree/main/case)), 순수 협력 다인 게임은 [BAS2-COOP-CASE-0.1.1.zip](https://drive.google.com/file/d/1nItpfceJ5RA14smk8pBhtiqPcghctiD0/view?usp=drivesdk) ([case-coop/](https://github.com/darkru2004/BAS2/tree/main/case-coop))을 다운로드·압축 해제하고 각 README와 starter를 사용한다. 원본 runtime/검증기는 개발자가 수정하지 않는다. CASE는 마지막 포장재가 아니라 개발 골격이다. 기존 등록 게임·승인된 native-host 게임은 소급 변경하지 않는다. 이후 §3은 케이스 내부 계약이므로 재구현하지 않는다.
 
 ### 개발 참고 자료
 - **필수 실제 캐릭터 PNG 50종:** [BAS2-CHARACTER-PNG-50.zip](https://drive.google.com/file/d/1_plJ9ErJXuXlDEIHiOnu6ziTYuxUo3gK/view?usp=drivesdk) (2026-12-27 확인: 9,245,373 bytes, 384×512 RGBA PNG 50장과 index.json, SHA-256 `e5b4d52c527acf0649e2a5a4ef64a51ff8a940000af047d077b6e2adb9f0dbcd`; 자료 갱신 시 최신 팩 우선). 작업 공간에 없으면 Drive에서 직접 내려받고 압축 해제한다. 링크 확인만으로 확보 완료가 아니다.
@@ -36,7 +36,7 @@
 > **[강제 금지 — 봇 프로필 원형 액자]** 모든 AI/봇 프로필에 원형 액자·원형 프레임·원형 마스크·원형 배경판·원형 아바타 슬롯을 사용하지 않는다. CSS `border-radius:50%`, 원형 crop, 원형 fallback, 원형 장식도 금지한다. 봇 캐릭터는 공식 3:4 세로 스탠딩 PNG를 투명 배경 그대로 직사각형/세로형 슬롯에 `object-fit: contain`, `object-position: center bottom`으로 표시한다. 원형 액자가 시안·런처·게임 화면·온라인 좌석 중 어느 곳에서든 발견되면 불합격이며, 사용자 승인 없이 원형으로 되돌릴 수 없다.
 ### 1단계 — 준비·범위
 - [ ] BAS2 main 최신 MD 버전 확인. 구버전 문서·ZIP 내부 옛 규격으로 작업하지 않는다.
-- [ ] 규칙·예외·지원 인원(`players`, `supportedPlayers`, `leaguePlayers`)·모드(`modes`) 확정. 경쟁 다인 게임은 온라인(`multiplayer`, `networkVersion: 1`)과 3인+ 혼합 온라인(`onlineBots: true`)을 초기 범위에 포함한다. 순수 협력·솔로는 리그 미대상이다. 협력 다인 게임은 협력 CASE 0.1.0-coop을 사용하고 일반 전적 및 온라인 연동을 제공한다. 순수 협력의 리그만 제외한다. 승인된 기존 원본 연동은 §2의 native-host 예외를 유지한다. 해당 모드와 예외는 아래 §2 기준으로 결정한다.
+- [ ] 규칙·예외·지원 인원(`players`, `supportedPlayers`, `leaguePlayers`)·모드(`modes`) 확정. 경쟁 다인 게임은 온라인(`multiplayer`, `networkVersion: 1`)과 3인+ 혼합 온라인(`onlineBots: true`)을 초기 범위에 포함한다. 순수 협력·솔로는 리그 미대상이다. 협력 다인 게임은 협력 CASE 0.1.1-coop을 사용하고 일반 전적 및 온라인 연동을 제공한다. 순수 협력의 리그만 제외한다. 승인된 기존 원본 연동은 §2의 native-host 예외를 유지한다. 해당 모드와 예외는 아래 §2 기준으로 결정한다.
 - [ ] CASE 원본과 스타터를 작업 시작 전에 확보하고 엔진·UI 경계를 설계한다. 2~3단계 시안/아트 승인 순서는 유지하되, 4단계에서 UI 구현 전에 실제 순수 규칙·AI 엔진을 먼저 구축한다.
 - [ ] 위 공식 Drive ZIP을 실제 작업 공간에 다운로드/압축 해제하여 50장 RGBA PNG와 index.json이 정상 열리는 것을 확인했다. 각 파일 치수·ID 일치 및 극단 프레이밍 사례를 확인할 수 있도록 실파일을 준비했다. 링크만 읽었거나 작업방에 미첨부라는 이유로 건너뛰면 실패다. 연결/권한 문제로 다운로드에 실패하면 실제 오류 및 확인한 링크를 사용자에게 알리고 시안 착수 전 중단하여 파일 제공을 요청한다. **fallback만으로 시안 제작하거나 검수 완료 처리 금지.** S1 자료는 S1 기반 작업에서 필요한 규칙·AI 튜닝·권한 있는 아트만 선택 활용한다(원본 유지·대조 의무 없음).
 
@@ -201,7 +201,7 @@ CODE ZERO는 제작 방식 규정이며, **최소 시각·플레이 품질 기�
 }
 ```
 - `id`: 영소문자·숫자·하이픈 고정. `supportedPlayers` 생략 시 `min..max` 연속 정수.
-- **순수 협력 다인 게임은 COOP CASE를 사용한다:** `caseVersion: "0.1.0-coop"`, `modes: ["coop", "multiplayer"]`, `networkVariant: "coop"`, `networkVersion: 1`, `leaguePlayers: []`, `onlineBots: true`(3인 이상 지원 시; 2인 전용은 false 가능). `supportedPlayers`는 실제 인원만 나열하고 `players.min/max`와 일치시킨다. 실지원 1좌석 솔로를 추가하면 `solo` 및 1인 지원을 추가한다. 순수 협력에서 `auto`, `competitive`, 개인 ranking 생성 금지. 일반/온라인 팀 전적을 모두 저장하며 온라인 참가 인간 전원이 `RESULT` → 저장 → `ACK`를 수행한다. 로컬 전용은 온라인·전적 범위 제외를 사용자가 구체적으로 승인한 예외에 한해서만 선언하고 `multiplayer/networkVariant/networkVersion`을 제거하며 `onlineBots: false`로 둔다. 단순히 리그가 없다는 이유로 온라인을 제거하지 않는다. 경쟁 CASE 0.1.0과 구 등록본은 그대로 유지한다.
+- **순수 협력 다인 게임은 COOP CASE를 사용한다:** `caseVersion: "0.1.1-coop"`, `modes: ["coop", "multiplayer"]`, `networkVariant: "coop"`, `networkVersion: 1`, `leaguePlayers: []`, `onlineBots: true`(3인 이상 지원 시; 2인 전용은 false 가능). `supportedPlayers`는 실제 인원만 나열하고 `players.min/max`와 일치시킨다. 실지원 1좌석 솔로를 추가하면 `solo` 및 1인 지원을 추가한다. 순수 협력에서 `auto`, `competitive`, 개인 ranking 생성 금지. 일반/온라인 팀 전적을 모두 저장하며 온라인 참가 인간 전원이 `RESULT` → 저장 → `ACK`를 수행한다. 로컬 전용은 온라인·전적 범위 제외를 사용자가 구체적으로 승인한 예외에 한해서만 선언하고 `multiplayer/networkVariant/networkVersion`을 제거하며 `onlineBots: false`로 둔다. 단순히 리그가 없다는 이유로 온라인을 제거하지 않는다. 경쟁 CASE와 구 등록본의 기존 모드/프로토콜은 유지한다.
 - **기존 완성본 원본 엔진 연동 예외:** 원본 HTML/빌드 소스와 해시를 보존한다. 검증된 동일 실제 엔진의 일반 경기 및 온라인 연동을 적용하며 `integration: "native-host"`, `modes: ["coop", "multiplayer"]`, `networkVariant: "coop"`, `networkVersion: 1`, `leaguePlayers: []`로 등록한다. 실제 방장 엔진 하나만 규칙·AI·난수를 실행하고 참가자는 좌석 검증된 행동 및 공개 스냅샷/선택 모달/FX를 동기화한다. `RESULT`는 해당 경기의 실제 팀 승패·점수로 호스트/참가자 모두 저장 후 ACK한다. `gameOptions`는 허용값이 있는 선택 항목만 선언한다. 리그용 가짜 엔진이나 임의 결과 생성은 금지한다. 온라인 인간 2~4명과 AI 혼합은 실제 지원 인원으로 검증한다. 로컬 전용은 사용자가 온라인/전적 제외까지 별도로 승인한 경우에만 가능하며 정식 연동 완료로 표시하지 않는다.
 - `onlineBots`: **3인+ 게임 혼합 온라인 검증 후 `true` 설정.** 이 값이 `true`여야 BAS2 로비에 `#net-bots` 선택 UI가 노출된다.
 - `version` / `uiRevision`: 규칙·AI·저장·네트워크 계약 변경 시 `version` 증가. 표시·호환 전용 패치는 `version` 유지하고 정수 `uiRevision` 증가. 호환성 깨지는 변경을 `uiRevision`으로 위장하지 않는다.
@@ -259,10 +259,10 @@ CODE ZERO는 제작 방식 규정이며, **최소 시각·플레이 품질 기�
 
 ## 4. 캐릭터·프로필·AI 기준
 
-### 필수 플레이 체감 — 봇 행동 템포와 선턴 결정 (V2.15)
+### 필수 플레이 체감 — 봇 행동 템포와 선턴 결정 (V2.16)
 - **봇은 상대 플레이어이지 자동 계산기가 아니다.** 일반/혼합 온라인 플레이에서는 현재 행동 중인 봇(좌석/캐릭터), 실제 공개 행동(카드 이동·배치·획득·패스 등)과 그 결과를 각 행동/턴마다 순차 표시하고 다음 봇에게 넘긴다. 권장 기본 간격은 턴 사이 약 700~1,000ms, 개별로 의미 있는 연속 행동 사이 약 500~700ms이며, 게임의 실제 연출 시간과 행동 밀도에 맞춰 조정한다. 사람이 식별할 수 없는 0ms·수십 ms 연속 진행, 중간 행동 생략 또는 봇 여러 명의 행동을 동시에 몰아 표시하는 방식은 금지한다. 규칙상 동시 행동은 순차 턴으로 바꾸지 않고 해당 공개 상태에 맞는 연출을 제공한다.
 - **시간 제어는 규칙과 분리:** 엔진의 동기 JSON/RNG/합법 행동 및 결과는 바꾸지 않는다. CASE가 확정한 공개 스냅샷/이벤트를 순서대로 표시하는 연출 큐로 구현하고 인간 조작은 실제 자기 턴 및 해당 공개 행동 재생 완료 후에 활성화한다. 이전 리비전의 입력·중복 실행·재접속 시 과거 연출 반복을 막고 재대전/종료/회전에서 큐와 타이머를 안전하게 처리한다. 비공개 정보 누출 금지. `auto` 및 자체 시뮬레이션은 의도적 대기·시각 연출·사운드 없이 최고속으로 동일 엔진을 실행한다. 온라인에서는 호스트만 권위 있는 행동을 결정하며 게스트는 공개 이벤트만 재생한다.
-- **CASE 공통 결함 확인(2026-12-29):** 현재 경쟁/협력 CASE `runtime.js`의 `aiDelay` 기본값은 모두 80ms로, 사용자에게 행동을 보여주기에는 지나치게 짧다. 개발자가 CASE 원본을 임의 변경하지 않는다. 현재 CASE에선 확정 이벤트/스냅샷을 잃지 않는 UI 재생 큐로 이 기준을 충족하거나, 공통 런타임의 지원이 부족하면 BAS2 담당자에게 공통 템포 API/기본값 개선을 요청한다. 80ms를 정상 게임 체감 기준으로 간주하거나 기능을 빼서 우회하지 않는다.
+- **CASE 0.1.1 / 0.1.1-coop 공통 개선(2026-12-29):** 일반 플레이 및 혼합 온라인에서는 런타임 기본 봇 행동 간격을 80ms → 800ms로 조정했다. 각 공개 행동을 적용하며 스냅샷과 render를 발생시킨 뒤 다음 봇을 예약한다. 경쟁 auto는 이전과 같이 무대기 처리한다. 게임의 UI는 각 revision을 순차 표시하고 별도로 의미 있는 연출을 제공한다. 선턴은 런타임이 강제하지 않으며 engine.create/actors가 규칙대로 결정한다. 개발자가 CASE 원본을 수정하지 않는다. 기존 CASE 0.1.0 / 0.1.0-coop 납품본은 legacy 검증기로 계속 검수 가능하지만 신규 제작은 최신 CASE를 사용한다.
 - **선턴·플레이 순서는 규칙으로 결정 (강제):** 초기 상태 생성 시 실제 규칙의 선턴 결정 조건을 적용한다. 특별한 조건이 없는 경우 매 경기 시드 기반 균등 무작위로 선턴을 결정하고 규칙에 맞춰 턴 순서 및 라운드별 선턴 변경을 구현한다. 인간/AI 여부, 난이도, UI 표시 순서, 내부 `seat: 0`, 온라인 `hostSeat: 0`은 선턴 결정 근거가 아니다. 인간 좌석이 항상 선턴인 하드코딩 및 재대전 시 인간 선턴 리셋 금지. 내부 좌석 ID 및 네트워크 인증/프로토콜 순서는 그대로 보존하고 `firstPlayer`/`turnOrder` 등 규칙 상태와 분리한다. 공개 규칙이 특정 선턴을 요구하면 해당 조건을 적용하고 HANDOFF에 근거를 적는다.
 
 - `skill`: 1(입문)~10(최상급). 숨은 정보/패/주사위 조작 없이 탐색·판단·오류율로 난이도 반영.
@@ -292,5 +292,5 @@ CODE ZERO는 제작 방식 규정이며, **최소 시각·플레이 품질 기�
 
 ## BAS2 CASE — 경쟁형 및 협력형 개발 표준
 
-- 경쟁 CASE: [BAS2-CASE-0.1.0.zip](https://drive.google.com/file/d/1LMoqctIThbvS4bzRfv0dgUYLabAmHiKH/view?usp=drivesdk) ([case/](https://github.com/darkru2004/BAS2/tree/main/case)). 협력 CASE: [BAS2-COOP-CASE-0.1.0.zip](https://drive.google.com/file/d/103NBKxBnJWuMiun1Zc17fLhkptBZlVGE/view?usp=drivesdk) ([case-coop/](https://github.com/darkru2004/BAS2/tree/main/case-coop)). 작업 시작 전 해당 원본 ZIP을 확보하고, 협력 CASE는 `case-coop/tools/build-game.mjs`, `case-coop/tools/verify-game.mjs`, `case-coop/tools/browser-check.py`를 사용한다. 등록기는 `caseVersion`에 따라 자동 분기한다. 실제 Worker에서 협력 인간/AI 조합별 완주 및 팀 결과/ACK를 별도로 검증한다. 케이스가 §3 메시지 계약을 소유하므로 게임 개발자는 직접 구현하지 않는다. 게임별 규칙·AI·UI·아트·음원·공용 FX·대사와 실검수 기준은 그대로 유지한다. 기존 등록 게임은 소급하지 않는다.
+- 경쟁 CASE: [BAS2-CASE-0.1.1.zip](https://drive.google.com/file/d/1t4bQzJ7uiFjnFEjhgNdTPwqhwxwB_9Hb/view?usp=drivesdk) ([case/](https://github.com/darkru2004/BAS2/tree/main/case)). 협력 CASE: [BAS2-COOP-CASE-0.1.1.zip](https://drive.google.com/file/d/1nItpfceJ5RA14smk8pBhtiqPcghctiD0/view?usp=drivesdk) ([case-coop/](https://github.com/darkru2004/BAS2/tree/main/case-coop)). 작업 시작 전 해당 원본 ZIP을 확보하고, 협력 CASE는 `case-coop/tools/build-game.mjs`, `case-coop/tools/verify-game.mjs`, `case-coop/tools/browser-check.py`를 사용한다. 등록기는 `caseVersion`에 따라 자동 분기한다. 실제 Worker에서 협력 인간/AI 조합별 완주 및 팀 결과/ACK를 별도로 검증한다. 케이스가 §3 메시지 계약을 소유하므로 게임 개발자는 직접 구현하지 않는다. 게임별 규칙·AI·UI·아트·음원·공용 FX·대사와 실검수 기준은 그대로 유지한다. 기존 등록 게임은 소급하지 않는다.
 - 케이스를 수정하지 않고 공식 빌더로 생성한 단일 HTML을 첫 플레이부터 마지막 검수까지 사용한다. 아카이브 담당이 최종 바이트의 브라우저 검사 리포트를 직접 생성한다. 신규 게임은 엔진 선행·단일 진실 원칙 및 실지원 모드 검증을 적용하고, 기존 게임 원본은 보존한다. 먼저 검증된 정상 CASE 게임의 구조를 참고한다. 임의의 케이스/검증기 변경이나 검증용 엔진 신설은 금지한다.
