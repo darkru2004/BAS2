@@ -24,12 +24,12 @@
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 6,
+      "uiRevision": 7,
       "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 4020395,
-      "sha256": "8a24654236f2e70bfd31ce161be6c975545b361ccb22939becba83e27df22e72"
+      "bytes": 4021743,
+      "sha256": "ce633027b8f41a6aca261391deb522c013a7d1fe9f9e5a75d1acc15e38ebb970"
     },
     {
       "id": "for-sale",
@@ -53,13 +53,13 @@
       ],
       "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.png",
       "protocolVersion": 1,
-      "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
-      "bytes": 4486848,
-      "sha256": "0e147150c0da7f71e8ad01701797ef3b7389d3dfb5fb83397cff8bf787ddad4e",
       "networkVersion": 1,
-      "uiRevision": 6,
+      "uiRevision": 7,
       "spine": "https://darkru2004.github.io/BAG1/for-sale/assets/spine.png",
-      "onlineBots": true
+      "onlineBots": true,
+      "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
+      "bytes": 4487885,
+      "sha256": "16e0c48afd83f405cd8e74165d8e930336c6d79a6ef9d284fabdb2ea138c285c"
     },
     {
       "id": "century-spice-road",
@@ -84,12 +84,12 @@
       "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 5,
+      "uiRevision": 6,
       "spine": "https://darkru2004.github.io/BAG1/century-spice-road/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
-      "bytes": 4493122,
-      "sha256": "3fb29d940d43fde42b81659b6b8f9e665ccde53b70d3b42baf9b5fc7420d59ef"
+      "bytes": 4493778,
+      "sha256": "973c159458b65a15dedded68b9723cd5a5912c0a65fa710c3807752ec9981a7d"
     },
     {
       "id": "jaipur",
@@ -111,11 +111,11 @@
       "networkVersion": 1,
       "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.png",
       "protocolVersion": 1,
-      "uiRevision": 5,
+      "uiRevision": 6,
       "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 4427619,
-      "sha256": "8c1cf420c0f75710f15896b0e1dd67fea39485caec66da620a5b83beef05616c"
+      "bytes": 4427735,
+      "sha256": "2dd77cd5ff717442826b1c81930c4eb67c484b290cabbae5a24a136fa8fc499e"
     },
     {
       "id": "exploding-kittens",
@@ -138,12 +138,12 @@
       "cover": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
-      "bytes": 4700663,
-      "sha256": "241757696cdef3293109faba4101ce044e43044234ba0eafa0b2f9a5a96072b1",
+      "uiRevision": 3,
+      "onlineBots": true,
       "spine": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/spine.png",
-      "uiRevision": 2,
-      "onlineBots": true
+      "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
+      "bytes": 4701182,
+      "sha256": "2adb73b8a4c4d395fa7586533297138372b472c3d01d61d64d2a635f8928a975"
     },
     {
       "id": "azul",
@@ -178,11 +178,11 @@
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
       "onlineBots": true,
-      "uiRevision": 4,
+      "uiRevision": 5,
       "spine": "https://darkru2004.github.io/BAG1/azul/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 6766908,
-      "sha256": "6c49b91cf1b55e17ee90afc3d37417e14508c8a061f84383ea1e5502d26f7b70"
+      "bytes": 6767453,
+      "sha256": "51978f673406f010bf6d70178b2d374e6679fa045753d7a72f38a9cfaf489695"
     },
     {
       "id": "cartographers",
@@ -264,11 +264,11 @@
       "cover": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/cover.png",
       "protocolVersion": 1,
       "spine": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/spine.png",
+      "uiRevision": 3,
+      "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/index.html",
-      "bytes": 9924578,
-      "sha256": "df9a138cfcba866950b84b2ff49c00c906e7b0a4631c9c6d22f5003e1d43ae05",
-      "uiRevision": 2,
-      "onlineBots": true
+      "bytes": 9925152,
+      "sha256": "a6269c080e61617bf837d78ec54000261e9888df1ee4faba75c99340322d2aff"
     },
     {
       "id": "lobo-77",
@@ -305,11 +305,11 @@
       },
       "relayId": "s2-lobo-77",
       "s1FrozenRef": "f07157073b7d38f3bbbe1a806d3bb2f57a0bf24e",
-      "entry": "https://darkru2004.github.io/BAG1/lobo-77/index.html",
-      "bytes": 2783616,
-      "sha256": "771c4d76ed089f5ffec5a0181b89ec935e5f5c011aa8f753c6e29c65b4ae6907",
       "onlineBots": true,
-      "uiRevision": 1
+      "uiRevision": 2,
+      "entry": "https://darkru2004.github.io/BAG1/lobo-77/index.html",
+      "bytes": 2784004,
+      "sha256": "97c53a0379be33d7dc9a01fc9f42bdca3cf75880e1c4d6b82a6a419ac1953e3f"
     },
     {
       "id": "quacks-of-quedlinburg",
@@ -338,12 +338,12 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "onlineBots": true,
-      "uiRevision": 2,
+      "uiRevision": 3,
       "cover": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/index.html",
-      "bytes": 9172218,
-      "sha256": "e9da3650269bbc85053b1d8a552a057043148086567de1339e446148138a1934"
+      "bytes": 9173408,
+      "sha256": "ed65bd6270e3e32befb8fa836478408b060128f34f5ca86fd218959283669b83"
     },
     {
       "id": "7-wonders-duel",
@@ -352,7 +352,7 @@
       "title": "7 Wonders Duel",
       "titleKo": "세븐 원더스 듀얼",
       "version": "1.0.1",
-      "uiRevision": 1,
+      "uiRevision": 2,
       "entry": "https://darkru2004.github.io/BAG1/7-wonders-duel/index.html",
       "supportedPlayers": [
         2
@@ -375,8 +375,8 @@
       "cover": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/spine.png",
       "bgm": "assets/bgm.mp3",
-      "bytes": 10520128,
-      "sha256": "d0c41d894f5f32a22dadc49fafd64594bafa22787e59c9f8ad90aec31c62a5b4"
+      "bytes": 10520232,
+      "sha256": "c0c506f9b3e103def4e2d112ad47945720ea430467b203ac3c895cdac78418ef"
     },
     {
       "id": "lama",
@@ -384,7 +384,7 @@
       "nameEn": "L.A.M.A.",
       "version": "2.0.0",
       "caseVersion": "0.1.0",
-      "uiRevision": 11,
+      "uiRevision": 12,
       "entry": "https://darkru2004.github.io/BAG1/lama/index.html",
       "players": {
         "min": 2,
@@ -415,8 +415,8 @@
       "cover": "https://darkru2004.github.io/BAG1/lama/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/lama/assets/spine.png",
       "bgm": "assets/bgm.ogg",
-      "bytes": 3881768,
-      "sha256": "78540f12710fcc387fe19dfffed2fe2e3cebf37dcc34b41a8bb3f7b097399a87"
+      "bytes": 3882567,
+      "sha256": "ee55cde7732a87c7594a4c6473a75c858bf8c270da773249d4195f349786058d"
     },
     {
       "id": "castle-panic",
