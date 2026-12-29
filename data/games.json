@@ -485,6 +485,48 @@
       "localSeatSelection": true,
       "bytes": 9072918,
       "sha256": "a3ed21cdd448122760faef88ecaba6eda397b9ce983c452e2945ba4e8bcdd51c"
+    },
+    {
+      "id": "faraway",
+      "nameKo": "파라웨이",
+      "nameEn": "Faraway",
+      "version": "1.6.2",
+      "caseVersion": "0.1.1",
+      "uiRevision": 9,
+      "entry": "https://darkru2004.github.io/BAG1/faraway/index.html",
+      "players": {
+        "min": 2,
+        "max": 7
+      },
+      "supportedPlayers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "leaguePlayers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "onlineBots": true,
+      "cover": "https://darkru2004.github.io/BAG1/faraway/assets/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/faraway/assets/spine.png",
+      "bgm": "assets/bgm.ogg",
+      "bytes": 6185201,
+      "sha256": "b8193ea0bf64ee9365caee8d17024de08fd32da23bcb0cb876ade948b93b3add"
     }
   ]
 }
