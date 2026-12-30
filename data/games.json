@@ -555,7 +555,7 @@
       "nameEn": "Nidavellir",
       "version": "0.1.8",
       "caseVersion": "0.1.1",
-      "uiRevision": 9,
+      "uiRevision": 10,
       "entry": "https://darkru2004.github.io/BAG1/nidavellir/index.html",
       "players": {
         "min": 2,
@@ -584,8 +584,8 @@
       "cover": "https://darkru2004.github.io/BAG1/nidavellir/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/nidavellir/spine.png",
       "bgm": "bgm.ogg",
-      "bytes": 6255898,
-      "sha256": "47164c7b882d02a15bd4b28c43fa1b9cfa72560771454a8abb1d15f9e8b1095a"
+      "bytes": 6305217,
+      "sha256": "b7b31424d241bef01e0fab89a506d128e01f733e83e175d9249aa94356cd4b77"
     }
   ]
 }
