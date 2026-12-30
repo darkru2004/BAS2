@@ -24,11 +24,12 @@
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 8,
+      "uiRevision": 9,
       "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 4070936
+      "bytes": 4081206,
+      "sha256": "59455031a221e9ac5610ecdfd1a08af74acc6f58e6578f3548d5551fc4cadadf"
     },
     {
       "id": "for-sale",
