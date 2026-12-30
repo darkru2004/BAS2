@@ -547,6 +547,40 @@
       "spine": "https://darkru2004.github.io/BAG1/splendor-full/spine.png",
       "bgm": "bgm.ogg",
       "bytes": 5293210
+    },
+    {
+      "id": "forbidden-island",
+      "nameKo": "포비든 아일랜드",
+      "nameEn": "Forbidden Island",
+      "version": "1.0.0",
+      "caseVersion": "0.1.1-coop",
+      "uiRevision": 12,
+      "entry": "https://darkru2004.github.io/BAG1/forbidden-island/index.html",
+      "players": {
+        "min": 1,
+        "max": 4
+      },
+      "supportedPlayers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leaguePlayers": [],
+      "modes": [
+        "coop",
+        "solo",
+        "multiplayer"
+      ],
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "onlineBots": true,
+      "cover": "https://darkru2004.github.io/BAG1/forbidden-island/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/forbidden-island/spine.png",
+      "bgm": "bgm.ogg",
+      "networkVariant": "coop",
+      "bytes": 4415836,
+      "sha256": "8e6b86f5f27f383fccfb0722954752fd52ae420e873134ffc2882a819bcb8f69"
     }
   ]
 }
