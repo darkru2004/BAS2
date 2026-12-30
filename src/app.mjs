@@ -1,6 +1,6 @@
 import {networkCounts,readInvite} from './network.mjs?v=__BAS2_BUILD__';
 import {openLobby,probe} from './network-ui.mjs?v=__BAS2_BUILD__';
-import {normalizeResult as normalizeNetworkResult,HUMAN,TRAITS,uid,shuffle,rng,validateCharacters,validImage,catalogEntry,makeMatch,createSeason,regularStandings,pendingRound,stageName,standings,acceptLeague,label as originalLabel,normalizeProfile,gameFrameURL,gameOptionSpecs,gameOptionValues} from './core.mjs?v=__BAS2_BUILD__';
+import {normalizeResult as normalizeNetworkResult,HUMAN,TRAITS,uid,shuffle,rng,validateCharacters,validImage,catalogEntry,makeMatch,createSeason,regularStandings,pendingRound,stageName,standings,acceptLeague,label as originalLabel,normalizeProfile,gameFrameURL,gameOptionSpecs,gameOptionValues,validateBggMap,weightTier,playerRecSummary,bggFitForCount,bggUrl} from './core.mjs?v=__BAS2_BUILD__';
 import {readState,mutate,exportBackup,mergeBackup,initialState} from './storage.mjs?v=__BAS2_BUILD__';
 import {connectGame} from './connection.mjs?v=__BAS2_BUILD__';
 import {initPwa,mountPwaSettings} from './pwa.mjs?v=__BAS2_BUILD__';
@@ -10,15 +10,29 @@ const safeColor=x=>/^#[a-f0-9]{6}$/i.test(x||'')?x:'#69594b';
 const titles={library:'라이브러리',characters:'캐릭터',league:'리그',records:'기록'};
 const moods=[['neutral','기본'],['happy','기쁨'],['thinking','고민'],['surprised','놀람'],['defeated','패배']];
 let artIndex={ids:[],framing:{}},artPacks=new Map(),artObserver;
-let state=initialState(),characters=[],games=[],catalogError='',characterError='',storageError='',tab='library',libQuery='',libFilter='all',libSort='title',libPlayers='all',charQuery='',charSort='default',recordFilter='personal',seasonId=null,activeController=null,autoController=null,toastTimer;
+let state=initialState(),characters=[],games=[],bggMap={},catalogError='',characterError='',storageError='',tab='library',libQuery='',libFilter='all',libSort='title',libPlayers='all',charQuery='',charSort='default',recordFilter='personal',seasonId=null,activeController=null,autoController=null,toastTimer;
 const myProfile=()=>normalizeProfile(state.settings.profile);
 const humanPlayer=()=>({id:HUMAN,profile:myProfile()});
 const label=(s,id)=>id===HUMAN?(s.humanName||myProfile().name):originalLabel(s,id);
 const gameOf=id=>games.find(g=>g.id===id);
+const bggOf=id=>bggMap[id]||null;
 const charOf=id=>characters.find(c=>c.id===id);
 const seasonOf=id=>state.seasons.find(s=>s.id===id);
 const stamp=x=>{try{return new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(x));}catch{return '—';}};
 const num=x=>Number.isInteger(x)?x:Number(x).toFixed(1);
+function bggStripHtml(g,compact=false){
+ const b=bggOf(g?.id);if(!b)return '';
+ const hasScore=b.rating!=null,hasWeight=b.weight!=null,rec=playerRecSummary(b,g.supportedPlayers||[]);
+ if(!hasScore&&!hasWeight&&!rec&&!b.note)return '';
+ const url=bggUrl(b),tier=weightTier(b.weight);
+ const chips=[];
+ if(hasScore)chips.push('<span class="bgg-chip bgg-rating" title="BoardGameGeek 평균 평점'+(b.rank?' · 전체 #'+b.rank:'')+'">★ <b>'+b.rating.toFixed(b.rating*10%1?2:1)+'</b>'+(b.rank&&!compact?'<small>#'+b.rank+'</small>':'')+'</span>');
+ if(hasWeight)chips.push('<span class="bgg-chip bgg-weight" title="BoardGameGeek 난이도(웨이트 1–5)">웨이트 <b>'+b.weight.toFixed(2)+'</b>'+(tier?'<small>'+esc(tier)+'</small>':'')+'</span>');
+ if(rec)chips.push('<span class="bgg-chip bgg-players" title="BoardGameGeek 인원 추천 투표">'+esc(rec)+'</span>');
+ const meta='<div class="bgg-row">'+chips.join('')+(url?'<a class="bgg-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="BoardGameGeek 페이지 열기">BGG↗</a>':'')+'</div>';
+ const note=b.note?'<p class="bgg-note">'+esc(b.note)+(b.updatedAt?' · '+esc(b.updatedAt)+' 기준':'')+'</p>':(b.updatedAt&&!compact?'<p class="bgg-note">BGG '+esc(b.updatedAt)+' 기준</p>':'');
+ return '<div class="bgg-strip'+(compact?' bgg-compact':'')+'">'+meta+note+'</div>';
+}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),4200);}
 function page(title,count='',action=''){return '<section class="page-title"><div class="title-left"><h1>'+esc(title)+'</h1>'+(count?'<span class="count">'+esc(count)+'</span>':'')+'</div>'+action+'</section>';}
 function empty(title,desc,action=''){return '<section class="empty"><span class="empty-mark" aria-hidden="true"></span><h2>'+esc(title)+'</h2><p class="muted">'+esc(desc)+'</p>'+action+'</section>';}
@@ -40,10 +54,11 @@ function localEntry(g){return g?.localEntry?new URL(g.localEntry,location.href).
 async function fetchJSON(url){const r=await fetch(url);if(!r.ok)throw Error('파일을 읽을 수 없습니다: '+url);return r.json();}
 async function init(){
  try{state=await readState();}catch(e){storageError='기기 저장소 연결 실패. 저장과 경기 실행을 제한합니다. '+e.message;}
- const [c,g,a]=await Promise.allSettled([fetchJSON('data/characters.json'),fetchJSON('data/games.json'),fetchJSON('data/character-art/index.json')]);
+ const [c,g,a,bg]=await Promise.allSettled([fetchJSON('data/characters.json'),fetchJSON('data/games.json'),fetchJSON('data/character-art/index.json'),fetchJSON('data/bgg.json')]);
  if(a.status==='fulfilled'&&Array.isArray(a.value?.ids))artIndex={ids:a.value.ids.filter(id=>/^[a-z0-9-]+$/.test(id)),framing:a.value.framing||{}};
  if(c.status==='fulfilled'){characters=validateCharacters(c.value);if(!characters.length)characterError='유효한 캐릭터 데이터가 없습니다.';}else characterError='캐릭터 목록 연결 실패.';
  if(g.status==='fulfilled'){const seen=new Set();games=(g.value?.games||[]).map(x=>catalogEntry(x,location.href)).filter(x=>x&&!seen.has(x.id)&&seen.add(x.id));}else catalogError='게임 목록 연결 실패. 다시 불러와 주세요.';
+ if(bg.status==='fulfilled')bggMap=validateBggMap(bg.value);
  nav();
  const invitation=readInvite(location.href);if(invitation){const u=new URL(location.href);u.searchParams.delete('online');u.searchParams.delete('game');history.replaceState(null,'',u.href);const g=invitation.id===probe.id?probe:gameOf(invitation.id);if(g&&networkCounts(g).length)showNetwork(g,invitation.code);else toast('해당 온라인 게임을 찾을 수 없습니다.');}
 }
@@ -69,7 +84,7 @@ function openLibraryPicker(g,source){
  const hidden=state.settings.hidden.includes(g.id),fav=state.settings.favorites.includes(g.id);
  const counts=g.supportedPlayers,people=counts.length===1?counts[0]+'인':counts[0]+'–'+counts.at(-1)+'인';
  pickedSource=source;pickedId=g.id;pickerDirty=false;
- libraryPickerBody.innerHTML='<div class="library-choice" role="document"><div class="library-pull-art"><div class="library-pull-box" style="--spine-color:'+spineTone(g)+'"><div class="library-pull-front cover-image">'+coverImage(g)+'</div><div class="library-pull-side" aria-hidden="true">'+spineLabel(g)+'</div></div></div><section class="library-choice-panel"><button type="button" class="library-choice-close bare" data-picker-close aria-label="닫기"></button><div class="library-choice-info"><h2 id="library-picked-title">'+esc(g.nameKo)+'</h2><p class="muted">'+esc(people)+(g.nameEn?' · '+esc(g.nameEn):'')+(g.launchMode==='standalone'?' · 로컬 전용':'')+'</p></div><button class="primary library-play" id="library-play" type="button">게임 시작</button><div class="library-choice-actions"><button data-picker-fav data-fav="'+esc(g.id)+'" aria-pressed="'+fav+'">'+'즐겨찾기'+'</button><button data-picker-direct>독립 실행</button><button data-picker-hide>'+ (hidden?'다시 표시':'숨기기')+'</button></div></section></div>';
+ libraryPickerBody.innerHTML='<div class="library-choice" role="document"><div class="library-pull-art"><div class="library-pull-box" style="--spine-color:'+spineTone(g)+'"><div class="library-pull-front cover-image">'+coverImage(g)+'</div><div class="library-pull-side" aria-hidden="true">'+spineLabel(g)+'</div></div></div><section class="library-choice-panel"><button type="button" class="library-choice-close bare" data-picker-close aria-label="닫기"></button><div class="library-choice-info"><h2 id="library-picked-title">'+esc(g.nameKo)+'</h2><p class="muted">'+esc(people)+(g.nameEn?' · '+esc(g.nameEn):'')+(g.launchMode==='standalone'?' · 로컬 전용':'')+'</p>'+bggStripHtml(g)+'</div><button class="primary library-play" id="library-play" type="button">게임 시작</button><div class="library-choice-actions"><button data-picker-fav data-fav="'+esc(g.id)+'" aria-pressed="'+fav+'">'+'즐겨찾기'+'</button><button data-picker-direct>독립 실행</button><button data-picker-hide>'+ (hidden?'다시 표시':'숨기기')+'</button></div></section></div>';
  libraryPicker.showModal();source.classList.add('is-pulled');mountCoverImages(libraryPickerBody);mountSpineImages(libraryPickerBody);
  const box=libraryPickerBody.querySelector('.library-pull-box'),target=box.getBoundingClientRect();
  if(box.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -85,16 +100,29 @@ function openLibraryPicker(g,source){
 }
 function renderLibrary(){
  const hidden=new Set(state.settings.hidden),fav=new Set(state.settings.favorites),q=libQuery.trim().toLowerCase();
- let list=games.filter(g=>(libFilter==='hidden'?hidden.has(g.id):!hidden.has(g.id))&&(libFilter!=='favorites'||fav.has(g.id))&&(libFilter!=='recent'||state.settings.recent[g.id])&&(libPlayers==='all'||g.supportedPlayers.includes(Number(libPlayers)))&&(!q||(g.nameKo+' '+g.nameEn+' '+g.id).toLowerCase().includes(q)));
- if(libSort==='recent'||libFilter==='recent')list.sort((a,b)=>(state.settings.recent[b.id]||'').localeCompare(state.settings.recent[a.id]||'')||a.nameKo.localeCompare(b.nameKo,'ko'));else if(libSort==='name')list.sort((a,b)=>a.nameKo.localeCompare(b.nameKo,'ko'));
+ const selectedCount=libPlayers==='all'?null:Number(libPlayers);
+ const fitRank=g=>{const f=selectedCount?bggFitForCount(bggOf(g.id),selectedCount):null;return f==='best'?0:f==='rec'?1:f==='ok'?2:3;};
+ let list=games.filter(g=>(libFilter==='hidden'?hidden.has(g.id):!hidden.has(g.id))&&(libFilter!=='favorites'||fav.has(g.id))&&(libFilter!=='recent'||state.settings.recent[g.id])&&(libPlayers==='all'||g.supportedPlayers.includes(selectedCount))&&(!q||(g.nameKo+' '+g.nameEn+' '+g.id).toLowerCase().includes(q)));
+ if(libSort==='recent'||libFilter==='recent')list.sort((a,b)=>(state.settings.recent[b.id]||'').localeCompare(state.settings.recent[a.id]||'')||a.nameKo.localeCompare(b.nameKo,'ko'));
+ else if(libSort==='name')list.sort((a,b)=>a.nameKo.localeCompare(b.nameKo,'ko'));
+ else if(libSort==='rating')list.sort((a,b)=>(bggOf(b.id)?.rating??-1)-(bggOf(a.id)?.rating??-1)||a.nameKo.localeCompare(b.nameKo,'ko'));
+ else if(libSort==='weight-asc')list.sort((a,b)=>(bggOf(a.id)?.weight??99)-(bggOf(b.id)?.weight??99)||a.nameKo.localeCompare(b.nameKo,'ko'));
+ else if(libSort==='weight-desc')list.sort((a,b)=>(bggOf(b.id)?.weight??-1)-(bggOf(a.id)?.weight??-1)||a.nameKo.localeCompare(b.nameKo,'ko'));
+ else if(libSort==='best')list.sort((a,b)=>fitRank(a)-fitRank(b)||(bggOf(b.id)?.rating??-1)-(bggOf(a.id)?.rating??-1)||a.nameKo.localeCompare(b.nameKo,'ko'));
+ const fitAttr=g=>{if(!selectedCount)return '';const f=bggFitForCount(bggOf(g.id),selectedCount);return f==='best'||f==='rec'?' data-bgg-fit="'+f+'"':'';};
+ const spineTitle=g=>{const b=bggOf(g.id);if(!b)return g.nameKo;const parts=[g.nameKo];if(b.rating!=null)parts.push('★'+b.rating.toFixed(1));if(b.weight!=null)parts.push('W'+b.weight.toFixed(2));const rec=playerRecSummary(b,g.supportedPlayers||[]);if(rec)parts.push(rec);return parts.join(' · ');};
  const filterHtml=[['all','전체'],['favorites','즐겨찾기'],['recent','최근 플레이'],['hidden','숨김']].map(([v,t])=>'<button class="filter '+(libFilter===v?'selected':'')+'" data-filter="'+v+'">'+t+'</button>').join('');
  const favoriteList=list.filter(g=>fav.has(g.id)),playerChoices=[['all','전체 인원'],...[...new Set(games.flatMap(g=>g.supportedPlayers))].sort((a,b)=>a-b).map(n=>[String(n),n+'인'])];
- const favorites=(libFilter==='all'&&!q||libFilter==='favorites')&&favoriteList.length?'<section class="library-shelf-group favorites-shelf"><header class="shelf-heading"><h2 class="favorite-heading">즐겨찾기</h2><span>'+favoriteList.length+'개</span></header><div class="face-shelf">'+favoriteList.map(g=>'<article class="game-card face-slot"><button type="button" class="shelf-face cover-image" data-game="'+esc(g.id)+'" aria-label="'+esc(g.nameKo)+' 선택">'+coverImage(g)+'</button></article>').join('')+'</div><div class="wood-plank" aria-hidden="true"></div></section>':'';
- const spines=libFilter==='favorites'?'':'<section class="library-shelf-group spine-shelf"><header class="shelf-heading"><h2>'+({all:'전체 게임',recent:'최근 플레이',hidden:'숨긴 게임'}[libFilter]||'전체 게임')+'</h2><span>'+list.length+'개</span></header><div class="spine-grid">'+list.map(g=>'<article class="game-card spine-slot"><button type="button" class="library-spine" style="--spine-color:'+spineTone(g)+'" data-game="'+esc(g.id)+'" aria-label="'+esc(g.nameKo)+' 선택" title="'+esc(g.nameKo)+'">'+spineLabel(g)+'</button></article>').join('')+'</div></section>';
- main.innerHTML='<div class="library-page">'+page('라이브러리',games.filter(g=>!hidden.has(g.id)).length+'개 게임')+'<div class="library-search-row"><div class="search"><input id="game-search" type="search" aria-label="게임 검색" placeholder="게임 검색" value="'+esc(libQuery)+'"></div>'+selection('game-players',playerChoices,libPlayers)+'</div><div class="toolbar"><div class="filters">'+filterHtml+'</div>'+selection('game-sort',[['title','등록 순'],['name','이름 순'],['recent','최근 실행']],libSort)+'</div>'+
+ const hasFitLegend=selectedCount&&list.some(g=>['best','rec'].includes(bggFitForCount(bggOf(g.id),selectedCount)));
+ const legend=hasFitLegend?'<p class="bgg-legend" aria-hidden="true"><span><i class="dot-best"></i>'+selectedCount+'인 베스트</span><span><i class="dot-rec"></i>'+selectedCount+'인 추천</span></p>':'';
+ const favorites=(libFilter==='all'&&!q||libFilter==='favorites')&&favoriteList.length?'<section class="library-shelf-group favorites-shelf"><header class="shelf-heading"><h2 class="favorite-heading">즐겨찾기</h2><span>'+favoriteList.length+'개</span></header><div class="face-shelf">'+favoriteList.map(g=>'<article class="game-card face-slot"'+fitAttr(g)+'><button type="button" class="shelf-face cover-image" data-game="'+esc(g.id)+'" aria-label="'+esc(g.nameKo)+' 선택">'+coverImage(g)+'</button></article>').join('')+'</div><div class="wood-plank" aria-hidden="true"></div></section>':'';
+ const spines=libFilter==='favorites'?'':'<section class="library-shelf-group spine-shelf"><header class="shelf-heading"><h2>'+({all:'전체 게임',recent:'최근 플레이',hidden:'숨긴 게임'}[libFilter]||'전체 게임')+'</h2><span>'+list.length+'개</span></header><div class="spine-grid">'+list.map(g=>'<article class="game-card spine-slot"'+fitAttr(g)+'><button type="button" class="library-spine" style="--spine-color:'+spineTone(g)+'" data-game="'+esc(g.id)+'" aria-label="'+esc(g.nameKo)+' 선택" title="'+esc(spineTitle(g))+'">'+spineLabel(g)+'</button></article>').join('')+'</div></section>';
+ const sortChoices=[['title','등록 순'],['name','이름 순'],['recent','최근 실행'],['rating','평점 순'],['weight-asc','쉬운 순'],['weight-desc','무거운 순'],...(selectedCount?[['best',selectedCount+'인 추천']]:[])];
+ const sortValue=sortChoices.some(([v])=>v===libSort)?libSort:'title';
+ main.innerHTML='<div class="library-page">'+page('라이브러리',games.filter(g=>!hidden.has(g.id)).length+'개 게임')+'<div class="library-search-row"><div class="search"><input id="game-search" type="search" aria-label="게임 검색" placeholder="게임 검색" value="'+esc(libQuery)+'"></div>'+selection('game-players',playerChoices,libPlayers)+'</div><div class="toolbar"><div class="filters">'+filterHtml+'</div>'+selection('game-sort',sortChoices,sortValue)+'</div>'+legend+
  (catalogError?empty('목록을 읽을 수 없습니다',catalogError,btn('새로고침','id="reload"')):list.length?favorites+spines:empty(games.length?'표시할 게임이 없습니다':'아직 등록된 게임이 없습니다',games.length?'검색 또는 표시 조건을 변경하세요.':'완성된 독립 게임이 등록되면 이곳에서 바로 플레이할 수 있습니다.'))+'</div>';
  $('#game-search').oninput=e=>{libQuery=e.target.value;render(true);};
- $('#game-players').setAttribute('aria-label','플레이 인원');$('#game-players').onchange=e=>{libPlayers=e.target.value;render();};
+ $('#game-players').setAttribute('aria-label','플레이 인원');$('#game-players').onchange=e=>{libPlayers=e.target.value;if(libPlayers==='all'&&libSort==='best')libSort='title';render();};
  $('#game-sort').setAttribute('aria-label','게임 정렬');$('#game-sort').onchange=e=>{libSort=e.target.value;render();};
  main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{libFilter=b.dataset.filter;render();});
  mountCoverImages(main);mountSpineImages(main);
@@ -192,7 +220,9 @@ function openGame(g){if(!g)return;if(g.launchMode==='standalone'){void runStanda
   const usable=counts.filter(n=>kind==='solo'?n===1:kind==='competitive'?n>=2:true);if(!usable.includes(count))count=usable[0];
   if(seatChoice!=='random'&&Number(seatChoice)>=count)seatChoice='random';
   while(picked.length<count-1){const id=shuffle(characters.filter(c=>!picked.includes(c.id)),rng((Math.random()*2**32)>>>0))[0]?.id;if(!id)break;picked.push(id);}picked=picked.slice(0,count-1);
-  showModal(g.nameKo,'<div class="form"><label>플레이 방식'+selection('game-mode',availableKinds.map(x=>[x,({competitive:'경쟁전',solo:'솔로',coop:'협력전'})[x]]),kind)+'</label><label>참가 인원'+selection('game-count',usable.map(n=>[n,n+'인']),count)+'</label>'+(g.localSeatSelection&&count>1?'<label>내 순서'+selection('local-seat',[['random','무작위'],...Array.from({length:count},(_,i)=>[String(i),(i+1)+'P'])],seatChoice)+'</label>':'')+'<div id="opponents">'+picked.map((id,i)=>'<label>상대 '+(i+1)+selection('opponent-'+i,characters.map(c=>[c.id,c.name+' · Lv.'+c.skill]),id)+'</label>').join('')+'</div><button id="randomize">상대 무작위 선택</button>'+gameOptionSpecs(g).map(o=>'<label>'+esc(o.label)+selection('game-option-'+o.id,o.choices.map(c=>[c.value,c.label]),gameOptions[o.id])+'</label>').join('')+'<button id="launch" class="primary" '+(!count||storageError?'disabled':'')+'>경기 시작</button><div class="form-error" id="launch-error"></div></div>'+
+  const bgg=bggOf(g.id);
+  const countLabel=n=>{const f=bggFitForCount(bgg,n);return n+'인'+(f==='best'?' ★ 베스트':f==='rec'?' · 추천':'');};
+  showModal(g.nameKo,bggStripHtml(g,true)+'<div class="form"><label>플레이 방식'+selection('game-mode',availableKinds.map(x=>[x,({competitive:'경쟁전',solo:'솔로',coop:'협력전'})[x]]),kind)+'</label><label>참가 인원'+selection('game-count',usable.map(n=>[n,countLabel(n)]),count)+'</label>'+(g.localSeatSelection&&count>1?'<label>내 순서'+selection('local-seat',[['random','무작위'],...Array.from({length:count},(_,i)=>[String(i),(i+1)+'P'])],seatChoice)+'</label>':'')+'<div id="opponents">'+picked.map((id,i)=>'<label>상대 '+(i+1)+selection('opponent-'+i,characters.map(c=>[c.id,c.name+' · Lv.'+c.skill]),id)+'</label>').join('')+'</div><button id="randomize">상대 무작위 선택</button>'+gameOptionSpecs(g).map(o=>'<label>'+esc(o.label)+selection('game-option-'+o.id,o.choices.map(c=>[c.value,c.label]),gameOptions[o.id])+'</label>').join('')+'<button id="launch" class="primary" '+(!count||storageError?'disabled':'')+'>경기 시작</button><div class="form-error" id="launch-error"></div></div>'+
    (networkCounts(g).length?'<div class="button-row"><button class="primary" id="network-play">온라인 '+(g.networkVariant==='coop'?'협력전':'대전')+'</button></div>':'')+
    (saved.length?'<h3 style="margin-top:18px">진행 중 경기</h3>'+saved.map(m=>'<div class="record-row"><div><strong>'+esc(m.gameName)+'</strong><p class="muted">'+stamp(m.createdAt)+'</p></div><button data-resume="'+esc(m.id)+'" '+(m.gameVersion!==g.version?'disabled':'')+'>이어하기</button><button class="danger" data-discard="'+esc(m.id)+'">정리</button></div>').join(''):''));
   if($('#network-play'))$('#network-play').onclick=()=>showNetwork(g);

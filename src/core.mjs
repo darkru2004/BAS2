@@ -146,3 +146,59 @@ export function pendingRound(s){const ms=s.matches.filter(m=>m.stage===s.stage&&
 export function acceptLeague(s,id,result){const m=s.matches.find(m=>m.id===id);if(!m)throw Error('등록되지 않은 리그 경기');if(m.result){if(JSON.stringify(m.result)!==JSON.stringify(result))throw Error('이미 다른 결과가 저장되었습니다');return false;}if(!pendingRound(s).some(x=>x.id===id))throw Error('현재 라운드 경기만 등록 가능합니다');m.result=result;advance(s);return true;}
 export const label=(s,id)=>id===HUMAN?'나':s.roster.find(c=>c.id===id)?.name||id;
 export const resultLabel=(r)=>r.ranking?((r.ranking.find(x=>x.seat===r.players?.find(p=>p.type==='human')?.seat)?.rank??'–')+'위'):({win:'승리',lose:'패배',draw:'무승부',completed:'완료'})[r.result?.outcome]||'완료';
+// Offline BoardGameGeek metadata helpers (kept separate from BAG1 game.json so CASE hashes remain intact).
+export function validateBggMap(data){
+ if(!obj(data)||!obj(data.games))return {};
+ const out={};
+ const intArr=(a)=>Array.isArray(a)?[...new Set(a.filter(x=>validInt(x,1,20)))].sort((x,y)=>x-y):[];
+ for(const [id,v] of Object.entries(data.games)){
+  if(!isId(id)||!obj(v))continue;
+  const bggId=v.bggId==null?null:(validInt(v.bggId,1,10000000)?v.bggId:null);
+  const rating=typeof v.rating==='number'&&Number.isFinite(v.rating)&&v.rating>=1&&v.rating<=10?Math.round(v.rating*100)/100:null;
+  const weight=typeof v.weight==='number'&&Number.isFinite(v.weight)&&v.weight>=1&&v.weight<=5?Math.round(v.weight*100)/100:null;
+  const rank=v.rank==null?null:(validInt(v.rank,1,1000000)?v.rank:null);
+  const bestPlayers=intArr(v.bestPlayers);
+  const recPlayers=[...new Set([...intArr(v.recPlayers),...bestPlayers])].sort((x,y)=>x-y);
+  const note=typeof v.note==='string'&&v.note.trim()?v.note.trim().slice(0,120):null;
+  const updatedAt=typeof v.updatedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.updatedAt)?v.updatedAt:null;
+  out[id]={bggId,rating,weight,rank,bestPlayers,recPlayers,note,updatedAt};
+ }
+ return out;
+}
+export function weightTier(w){
+ if(typeof w!=='number'||!Number.isFinite(w))return '';
+ if(w<1.5)return '가벼움';
+ if(w<2.2)return '쉬움';
+ if(w<3.0)return '보통';
+ if(w<3.8)return '전략';
+ return '헤비';
+}
+export function formatPlayerList(nums){
+ const a=[...new Set((nums||[]).filter(n=>Number.isInteger(n)&&n>0))].sort((x,y)=>x-y);
+ if(!a.length)return '';
+ const parts=[];
+ for(let i=0;i<a.length;){
+  let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;
+  parts.push(i===j?String(a[i]):a[i]+'–'+a[j]);
+  i=j+1;
+ }
+ return parts.join(', ')+'인';
+}
+export function bggFitForCount(bgg,n){
+ if(!bgg||!Number.isInteger(n))return null;
+ if(bgg.bestPlayers?.includes(n))return 'best';
+ if(bgg.recPlayers?.includes(n))return 'rec';
+ return 'ok';
+}
+export function playerRecSummary(bgg,supported=[]){
+ if(!bgg)return '';
+ const allow=supported.length?new Set(supported):null;
+ const keep=arr=>(arr||[]).filter(n=>!allow||allow.has(n));
+ const best=keep(bgg.bestPlayers),rec=keep(bgg.recPlayers);
+ const parts=[];
+ if(best.length)parts.push('베스트 '+formatPlayerList(best));
+ if(rec.length&&JSON.stringify(rec)!==JSON.stringify(best))parts.push('추천 '+formatPlayerList(rec));
+ return parts.join(' · ');
+}
+export function bggUrl(bgg){return bgg?.bggId?'https://boardgamegeek.com/boardgame/'+bgg.bggId:null;}
+

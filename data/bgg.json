@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "source": "BoardGameGeek",
+  "updatedAt": "2026-12-30",
+  "games": {
+    "scout": {
+      "bggId": 291453,
+      "rating": 7.76,
+      "weight": 1.4,
+      "rank": 112,
+      "bestPlayers": [4],
+      "recPlayers": [3, 4, 5],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "for-sale": {
+      "bggId": 172,
+      "rating": 7.3,
+      "weight": 1.26,
+      "rank": 363,
+      "bestPlayers": [5],
+      "recPlayers": [],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "century-spice-road": {
+      "bggId": 209685,
+      "rating": 7.29,
+      "weight": 1.8,
+      "rank": 385,
+      "bestPlayers": [3, 4],
+      "recPlayers": [],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "jaipur": {
+      "bggId": 54043,
+      "rating": 7.48,
+      "weight": 1.46,
+      "rank": 205,
+      "bestPlayers": [2],
+      "recPlayers": [2],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "exploding-kittens": {
+      "bggId": 172225,
+      "rating": 6.07,
+      "weight": 1.08,
+      "rank": 4063,
+      "bestPlayers": [4],
+      "recPlayers": [],
+      "note": "기본판(2–5인) 기준",
+      "updatedAt": "2026-12-30"
+    },
+    "azul": {
+      "bggId": 230802,
+      "rating": 7.71,
+      "weight": 1.77,
+      "rank": 99,
+      "bestPlayers": [2],
+      "recPlayers": [],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "cartographers": {
+      "bggId": 263918,
+      "rating": 7.54,
+      "weight": 1.89,
+      "rank": 189,
+      "bestPlayers": [3, 4],
+      "recPlayers": [2, 3, 4, 5],
+      "note": "기본판 BGG 추천 1–8인 (아카이브 2–5인)",
+      "updatedAt": "2026-12-30"
+    },
+    "patchwork": {
+      "bggId": 163412,
+      "rating": 7.57,
+      "weight": 1.6,
+      "rank": 150,
+      "bestPlayers": [2],
+      "recPlayers": [2],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "ticket-to-ride-nordic": {
+      "bggId": 31627,
+      "rating": 7.6,
+      "weight": 1.96,
+      "rank": 219,
+      "bestPlayers": [],
+      "recPlayers": [2, 3],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "lobo-77": {
+      "bggId": null,
+      "rating": 5.6,
+      "weight": 1.1,
+      "rank": 17659,
+      "bestPlayers": [5],
+      "recPlayers": [],
+      "note": "영문판(Double Down) 기준 · BGG ID 미확인",
+      "updatedAt": "2026-12-30"
+    },
+    "quacks-of-quedlinburg": {
+      "bggId": 244521,
+      "rating": 7.8,
+      "weight": 1.95,
+      "rank": 82,
+      "bestPlayers": [4],
+      "recPlayers": [],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "7-wonders-duel": {
+      "bggId": 173346,
+      "rating": 8.1,
+      "weight": 2.23,
+      "rank": 24,
+      "bestPlayers": [2],
+      "recPlayers": [2],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "lama": {
+      "bggId": 266083,
+      "rating": 6.49,
+      "weight": 1.05,
+      "rank": 2000,
+      "bestPlayers": [4, 5],
+      "recPlayers": [3, 4, 5, 6],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    },
+    "castle-panic": {
+      "bggId": 43443,
+      "rating": 6.7,
+      "weight": 1.7,
+      "rank": 1442,
+      "bestPlayers": [4],
+      "recPlayers": [],
+      "note": "기본판(1–6인) 기준",
+      "updatedAt": "2026-12-30"
+    },
+    "faraway": {
+      "bggId": 385761,
+      "rating": 7.53,
+      "weight": 1.95,
+      "rank": 254,
+      "bestPlayers": [2, 3],
+      "recPlayers": [2, 3, 4, 5],
+      "note": "기본판(2–6인) 기준 · 아카이브 확장 7인 지원",
+      "updatedAt": "2026-12-30"
+    },
+    "splendor-full": {
+      "bggId": 148228,
+      "rating": 7.4,
+      "weight": 1.78,
+      "rank": 245,
+      "bestPlayers": [3],
+      "recPlayers": [],
+      "note": "기본판(Splendor) 기준",
+      "updatedAt": "2026-12-30"
+    },
+    "nidavellir": {
+      "bggId": 293014,
+      "rating": 7.6,
+      "weight": 2.21,
+      "rank": 261,
+      "bestPlayers": [3],
+      "recPlayers": [],
+      "note": null,
+      "updatedAt": "2026-12-30"
+    }
+  }
+}

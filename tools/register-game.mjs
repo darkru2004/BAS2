@@ -5,8 +5,8 @@ import {resolve,relative,join,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import {catalogEntry} from '../src/core.mjs';
 const [dir,url,...flags]=process.argv.slice(2);
-const pilot=flags.includes('--case-pilot');const reportIndex=flags.indexOf('--report');const report=reportIndex>=0?flags[reportIndex+1]:null;
-if(flags.some((f,i)=>f!=='--case-pilot'&&f!=='--report'&&i!==reportIndex+1)||reportIndex>=0&&!report)throw Error('지원 옵션: --case-pilot --report <archive-generated-report.json>');
+const pilot=flags.includes('--case-pilot');const fetchBgg=flags.includes('--fetch-bgg');const reportIndex=flags.indexOf('--report');const report=reportIndex>=0?flags[reportIndex+1]:null;
+if(flags.some((f,i)=>!['--case-pilot','--fetch-bgg','--report'].includes(f)&&i!==reportIndex+1)||reportIndex>=0&&!report)throw Error('지원 옵션: --case-pilot --fetch-bgg --report <archive-generated-report.json>');
 if(!dir||!url)throw Error('사용법: node tools/register-game.mjs 게임폴더 공개폴더URL');
 const root=await realpath(dir),base=new URL(url.endsWith('/')?url:url+'/');
 if(base.protocol!=='https:'||base.search||base.hash||base.username||base.password)throw Error('공개 HTTPS 게임 폴더 URL 필요');
@@ -54,3 +54,22 @@ if(archiveBytes+bytes>=850000000)throw Error('보관소 운영 기준 850MB 초�
 const item={...meta,entry:entry.entry,cover:entry.cover,spine:entry.spine,bytes,sha256:hash.digest('hex')};
 if(previous)catalog.games=catalog.games.map(g=>g.id===meta.id?item:g);else catalog.games.push(item);
 await writeFile(reg,JSON.stringify(catalog,null,2)+'\n');console.log('등록 목록 갱신:',meta.id,meta.version,bytes,'bytes');
+const bggUrl=new URL('../data/bgg.json',import.meta.url);
+try{
+ const bggDoc=JSON.parse(await readFile(bggUrl,'utf8'));
+ if(!bggDoc.games?.[meta.id]){
+  const bid=Number.isInteger(meta.bggId)&&meta.bggId>0?meta.bggId:null;
+  if(fetchBgg&&bid&&process.env.BGG_API_TOKEN){
+   const {fetchBggByIds}=await import('./update-bgg.mjs');
+   const data=(await fetchBggByIds([bid])).get(bid);
+   if(data){
+    const today=new Date().toISOString().slice(0,10);
+    bggDoc.updatedAt=today;bggDoc.games[meta.id]={...data,note:null,updatedAt:today};
+    await writeFile(bggUrl,JSON.stringify(bggDoc,null,2)+'\n');
+    console.log('BGG 자동 등록:',meta.id,'#'+bid,'★'+data.rating,'W'+data.weight);
+   }
+  }else{
+   console.warn(`[안내] ${meta.id}의 BGG 정보가 data/bgg.json에 없습니다. 실행: BGG_API_TOKEN=... node tools/update-bgg.mjs --add ${meta.id} ${bid||'<bggId>'}`);
+  }
+ }
+}catch{}

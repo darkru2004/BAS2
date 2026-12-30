@@ -64,3 +64,28 @@ test('native cooperative integration opts into multiplayer and never league',asy
  assert.equal(normalizeResult(p,m).endedAt,p.endedAt);
  assert.throws(()=>normalizeResult({...p,result:undefined,ranking:[{seat:0,rank:1,score:3}]},m));
 });
+test('BGG offline catalog covers all registered games and XML parser extracts stats',async()=>{
+ const {validateBggMap,weightTier,formatPlayerList,bggFitForCount,playerRecSummary}=await import('../src/core.mjs');
+ const {parseBggThingXml}=await import('../tools/update-bgg.mjs');
+ const gamesDoc=JSON.parse(await readFile(new URL('../data/games.json',import.meta.url),'utf8'));
+ const bggDoc=JSON.parse(await readFile(new URL('../data/bgg.json',import.meta.url),'utf8'));
+ const map=validateBggMap(bggDoc);
+ assert.equal(bggDoc.schemaVersion,1);
+ for(const g of gamesDoc.games){
+  const entry=map[g.id];
+  assert.ok(entry,`missing BGG entry for ${g.id}`);
+  assert.ok(entry.rating>=1&&entry.rating<=10,`invalid rating for ${g.id}`);
+  assert.ok(entry.weight>=1&&entry.weight<=5,`invalid weight for ${g.id}`);
+ }
+ assert.equal(weightTier(1.4),'가벼움');
+ assert.equal(weightTier(1.95),'쉬움');
+ assert.equal(weightTier(2.23),'보통');
+ assert.equal(formatPlayerList([2,3,4,6]),'2–4, 6인');
+ assert.equal(bggFitForCount(map.scout,4),'best');
+ assert.equal(bggFitForCount(map.scout,3),'rec');
+ assert.equal(bggFitForCount(map.scout,2),'ok');
+ assert.equal(playerRecSummary(map.scout,[2,3,4,5]),'베스트 4인 · 추천 3–5인');
+ const sample=`<items><item type="boardgame" id="291453"><poll name="suggested_numplayers"><results numplayers="2"><result value="Best" numvotes="1"/><result value="Recommended" numvotes="10"/><result value="Not Recommended" numvotes="30"/></results><results numplayers="3"><result value="Best" numvotes="20"/><result value="Recommended" numvotes="60"/><result value="Not Recommended" numvotes="5"/></results><results numplayers="4"><result value="Best" numvotes="100"/><result value="Recommended" numvotes="30"/><result value="Not Recommended" numvotes="1"/></results></poll><statistics><ratings><average value="7.76123"/><ranks><rank name="boardgame" value="112"/></ranks><averageweight value="1.4021"/></ratings></statistics></item></items>`;
+ const parsed=parseBggThingXml(sample).get(291453);
+ assert.deepEqual(parsed,{bggId:291453,rating:7.76,weight:1.4,rank:112,bestPlayers:[4],recPlayers:[3,4]});
+});
