@@ -548,6 +548,44 @@
       "spine": "https://darkru2004.github.io/BAG1/splendor-full/spine.png",
       "bgm": "bgm.ogg",
       "bytes": 5293210
+    },
+    {
+      "id": "nidavellir",
+      "nameKo": "니다벨리르",
+      "nameEn": "Nidavellir",
+      "version": "0.1.8",
+      "caseVersion": "0.1.1",
+      "uiRevision": 9,
+      "entry": "https://darkru2004.github.io/BAG1/nidavellir/index.html",
+      "players": {
+        "min": 2,
+        "max": 5
+      },
+      "supportedPlayers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "leaguePlayers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "onlineBots": true,
+      "cover": "https://darkru2004.github.io/BAG1/nidavellir/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/nidavellir/spine.png",
+      "bgm": "bgm.ogg",
+      "bytes": 6255898,
+      "sha256": "47164c7b882d02a15bd4b28c43fa1b9cfa72560771454a8abb1d15f9e8b1095a"
     }
   ]
 }
