@@ -109,10 +109,11 @@
       "networkVersion": 1,
       "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.png",
       "protocolVersion": 1,
-      "uiRevision": 9,
+      "uiRevision": 10,
       "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 4475782
+      "bytes": 4475782,
+      "caseVersion": "0.1.1"
     },
     {
       "id": "exploding-kittens",
@@ -372,8 +373,8 @@
       "nameKo": "라마",
       "nameEn": "L.A.M.A.",
       "version": "2.0.0",
-      "caseVersion": "0.1.0",
-      "uiRevision": 14,
+      "caseVersion": "0.1.1",
+      "uiRevision": 15,
       "entry": "https://darkru2004.github.io/BAG1/lama/index.html",
       "players": {
         "min": 2,
