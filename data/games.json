@@ -213,7 +213,7 @@
       "id": "patchwork",
       "nameKo": "패치워크",
       "nameEn": "Patchwork",
-      "version": "1.0.0-s2",
+      "version": "1.0.1",
       "players": {
         "min": 2,
         "max": 2
@@ -234,7 +234,8 @@
       "entry": "https://darkru2004.github.io/BAG1/patchwork/index.html",
       "bytes": 6352923,
       "spine": "https://darkru2004.github.io/BAG1/patchwork/assets/spine.png",
-      "uiRevision": 5
+      "uiRevision": 6,
+      "caseVersion": "0.1.1"
     },
     {
       "id": "ticket-to-ride-nordic",
