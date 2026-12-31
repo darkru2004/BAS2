@@ -318,7 +318,7 @@
       "id": "quacks-of-quedlinburg",
       "nameKo": "돌팔이 약장수들",
       "nameEn": "The Quacks of Quedlinburg",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "players": {
         "min": 2,
         "max": 4
@@ -341,11 +341,13 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "onlineBots": true,
-      "uiRevision": 5,
+      "uiRevision": 6,
       "cover": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/index.html",
-      "bytes": 9222814
+      "bytes": 9222814,
+      "caseVersion": "0.1.1",
+      "bgm": "assets/bgm.mp3"
     },
     {
       "id": "7-wonders-duel",
