@@ -68,7 +68,7 @@
       "id": "century-spice-road",
       "nameKo": "센추리: 향신료의 길",
       "nameEn": "Century: Spice Road",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "players": {
         "min": 2,
         "max": 5
@@ -87,11 +87,13 @@
       "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 10,
+      "uiRevision": 11,
       "spine": "https://darkru2004.github.io/BAG1/century-spice-road/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
-      "bytes": 4543201
+      "bytes": 4543201,
+      "caseVersion": "0.1.1",
+      "bgm": "assets/bgm.mp3"
     },
     {
       "id": "jaipur",
