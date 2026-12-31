@@ -245,7 +245,7 @@
       "id": "ticket-to-ride-nordic",
       "nameKo": "티켓 투 라이드: 북유럽",
       "nameEn": "Ticket to Ride: Nordic Countries",
-      "version": "0.10.25-s2",
+      "version": "0.10.26",
       "players": {
         "min": 2,
         "max": 3
@@ -263,10 +263,12 @@
       "cover": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/cover.png",
       "protocolVersion": 1,
       "spine": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/spine.png",
-      "uiRevision": 5,
+      "uiRevision": 6,
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/index.html",
-      "bytes": 9974002
+      "bytes": 9974002,
+      "caseVersion": "0.1.1",
+      "bgm": "assets/bgm.mp3"
     },
     {
       "id": "lobo-77",
