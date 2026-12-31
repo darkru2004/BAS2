@@ -5,7 +5,7 @@
       "id": "scout",
       "nameKo": "스카우트",
       "nameEn": "SCOUT",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "players": {
         "min": 2,
         "max": 5
@@ -24,12 +24,14 @@
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 11,
+      "uiRevision": 12,
       "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
       "bytes": 4081206,
-      "sha256": "59455031a221e9ac5610ecdfd1a08af74acc6f58e6578f3548d5551fc4cadadf"
+      "sha256": "59455031a221e9ac5610ecdfd1a08af74acc6f58e6578f3548d5551fc4cadadf",
+      "caseVersion": "0.1.1",
+      "bgm": "assets/bgm.mp3"
     },
     {
       "id": "for-sale",
