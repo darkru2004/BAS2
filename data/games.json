@@ -190,7 +190,7 @@
       "id": "cartographers",
       "nameKo": "지도제작자들",
       "nameEn": "Cartographers",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "players": {
         "min": 2,
         "max": 5
@@ -212,8 +212,10 @@
       "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
       "bytes": 3941648,
       "spine": "https://darkru2004.github.io/BAG1/cartographers/assets/spine.png",
-      "uiRevision": 5,
-      "onlineBots": true
+      "uiRevision": 6,
+      "onlineBots": true,
+      "caseVersion": "0.1.1",
+      "bgm": "assets/bgm.mp3"
     },
     {
       "id": "patchwork",
