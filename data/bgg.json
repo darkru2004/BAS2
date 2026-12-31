@@ -172,6 +172,16 @@
       "recPlayers": [],
       "note": null,
       "updatedAt": "2026-12-30"
+    },
+    "ra": {
+      "bggId": 12,
+      "rating": 7.7,
+      "weight": 2.3,
+      "rank": 113,
+      "bestPlayers": [3, 4],
+      "recPlayers": [2, 3, 4, 5],
+      "note": null,
+      "updatedAt": "2026-12-31"
     }
   }
 }

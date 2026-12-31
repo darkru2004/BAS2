@@ -586,6 +586,44 @@
       "bgm": "bgm.ogg",
       "bytes": 6305217,
       "sha256": "b7b31424d241bef01e0fab89a506d128e01f733e83e175d9249aa94356cd4b77"
+    },
+    {
+      "id": "ra",
+      "nameKo": "태양신 라",
+      "nameEn": "Ra",
+      "version": "0.1.0",
+      "caseVersion": "0.1.1",
+      "uiRevision": 14,
+      "entry": "https://darkru2004.github.io/BAG1/ra/index.html",
+      "players": {
+        "min": 2,
+        "max": 5
+      },
+      "supportedPlayers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "leaguePlayers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "onlineBots": true,
+      "cover": "https://darkru2004.github.io/BAG1/ra/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/ra/spine.png",
+      "bgm": "bgm.ogg",
+      "bytes": 6246985,
+      "sha256": "6a48bb91ffeff87930531e6232db87c8bdfdb21d5c1df487c36088d9a57c6766"
     }
   ]
 }
