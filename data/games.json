@@ -152,7 +152,7 @@
       "id": "azul",
       "nameKo": "아줄",
       "nameEn": "Azul",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "s1SourceVersion": "0.3.2",
       "players": {
         "min": 2,
@@ -181,10 +181,12 @@
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
       "onlineBots": true,
-      "uiRevision": 8,
+      "uiRevision": 9,
       "spine": "https://darkru2004.github.io/BAG1/azul/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 6822922
+      "bytes": 6822922,
+      "caseVersion": "0.1.1",
+      "bgm": "bgm.mp3"
     },
     {
       "id": "cartographers",
