@@ -189,13 +189,13 @@
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
       "onlineBots": true,
-      "uiRevision": 11,
+      "uiRevision": 12,
       "spine": "https://darkru2004.github.io/BAG1/azul/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 7080292,
+      "bytes": 7088090,
       "caseVersion": "0.1.1",
       "bgm": "bgm.mp3",
-      "sha256": "bc70c3346990f97c3f816d9ad9c649c06e32f860abcd8441c305045d5b5a0a3f"
+      "sha256": "449846bfc3b83888324102f29b3165b7a38c6352f73f3671c0274fa0a2855b6c"
     },
     {
       "id": "cartographers",
@@ -221,13 +221,13 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
-      "bytes": 4326731,
+      "bytes": 4331114,
       "spine": "https://darkru2004.github.io/BAG1/cartographers/assets/spine.png",
-      "uiRevision": 9,
+      "uiRevision": 10,
       "onlineBots": true,
       "caseVersion": "0.1.1",
       "bgm": "assets/bgm.mp3",
-      "sha256": "de8333865f39a571ae4c6e6ef67e1362029e781aaef80b1c1f2134f6b133b0e4"
+      "sha256": "6f90f62c8c650ec2187d76b08190eb4c1b0cfb2d23690ad069c80ec003c50f34"
     },
     {
       "id": "patchwork",
@@ -375,7 +375,7 @@
       "title": "7 Wonders Duel",
       "titleKo": "세븐 원더스 듀얼",
       "version": "1.0.2",
-      "uiRevision": 7,
+      "uiRevision": 8,
       "entry": "https://darkru2004.github.io/BAG1/7-wonders-duel/index.html",
       "supportedPlayers": [
         2
@@ -398,9 +398,9 @@
       "cover": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/spine.png",
       "bgm": "assets/bgm.mp3",
-      "bytes": 10799626,
+      "bytes": 10806743,
       "caseVersion": "0.1.1",
-      "sha256": "c60e47010004111f49bc059f170a541d1ca03a2b5ac34cd1ae5255d48c5041cb"
+      "sha256": "25b620ca8148eb19eb6bae15294254cf463301c621cf7cc186b03cfe9c935bbb"
     },
     {
       "id": "lama",
@@ -516,7 +516,7 @@
       "nameEn": "Faraway",
       "version": "1.6.2",
       "caseVersion": "0.1.1",
-      "uiRevision": 12,
+      "uiRevision": 13,
       "entry": "https://darkru2004.github.io/BAG1/faraway/index.html",
       "players": {
         "min": 2,
@@ -549,8 +549,8 @@
       "cover": "https://darkru2004.github.io/BAG1/faraway/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/faraway/assets/spine.png",
       "bgm": "assets/bgm.ogg",
-      "bytes": 6413741,
-      "sha256": "53cc26b12236eff5f07e8afc1262a941e2437e82831c6f23b7e35ff94c227449"
+      "bytes": 6418148,
+      "sha256": "840306ed494ab4030fac25ef975252944bf3cabd8d65ff8ca64faefce0fc2cb4"
     },
     {
       "id": "splendor-full",
@@ -594,7 +594,7 @@
       "nameEn": "Nidavellir",
       "version": "0.1.8",
       "caseVersion": "0.1.1",
-      "uiRevision": 14,
+      "uiRevision": 15,
       "entry": "https://darkru2004.github.io/BAG1/nidavellir/index.html",
       "players": {
         "min": 2,
@@ -623,8 +623,8 @@
       "cover": "https://darkru2004.github.io/BAG1/nidavellir/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/nidavellir/spine.png",
       "bgm": "bgm.ogg",
-      "bytes": 6485244,
-      "sha256": "4e0bd387fcb9492cad01de14f25c83d4131b655b41c75a22060e0593267a4a0e"
+      "bytes": 6490680,
+      "sha256": "30f41fa032cd20e2e3cc41655832499dc49e023e25b7561d61f1ef88a8c54d40"
     },
     {
       "id": "ra",
@@ -632,7 +632,7 @@
       "nameEn": "Ra",
       "version": "0.1.0",
       "caseVersion": "0.1.1",
-      "uiRevision": 15,
+      "uiRevision": 16,
       "entry": "https://darkru2004.github.io/BAG1/ra/index.html",
       "players": {
         "min": 2,
@@ -661,8 +661,8 @@
       "cover": "https://darkru2004.github.io/BAG1/ra/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/ra/spine.png",
       "bgm": "bgm.ogg",
-      "bytes": 6425736,
-      "sha256": "450046276c15c13b09e69fbf7bcf78e0a799d059b26209a4801970f5f3300300"
+      "bytes": 6430139,
+      "sha256": "95b713f12d8fb114362220c97bf969b5544a264356a411003bdb54fdbebc924a"
     }
   ]
 }
