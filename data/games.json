@@ -24,12 +24,12 @@
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 14,
+      "uiRevision": 15,
       "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 4081206,
-      "sha256": "59455031a221e9ac5610ecdfd1a08af74acc6f58e6578f3548d5551fc4cadadf",
+      "bytes": 6052963,
+      "sha256": "675f65c3fcf1c23e47fc57d4aea463ea841f99e207186a0090a7774df80f1eb2",
       "caseVersion": "0.1.1",
       "bgm": "assets/bgm.mp3"
     },
@@ -56,13 +56,14 @@
       "cover": "https://darkru2004.github.io/BAG1/for-sale/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 13,
+      "uiRevision": 14,
       "spine": "https://darkru2004.github.io/BAG1/for-sale/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/for-sale/index.html",
-      "bytes": 4537059,
+      "bytes": 6685836,
       "caseVersion": "0.1.1",
-      "bgm": "assets/bgm.m4a"
+      "bgm": "assets/bgm.m4a",
+      "sha256": "0827013a08e8a908e880d6dca431470957729e1b7ba3d3082253660f53df4876"
     },
     {
       "id": "century-spice-road",
@@ -87,13 +88,14 @@
       "cover": "https://darkru2004.github.io/BAG1/century-spice-road/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 13,
+      "uiRevision": 14,
       "spine": "https://darkru2004.github.io/BAG1/century-spice-road/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/century-spice-road/index.html",
-      "bytes": 4543201,
+      "bytes": 6628961,
       "caseVersion": "0.1.1",
-      "bgm": "assets/bgm.mp3"
+      "bgm": "assets/bgm.mp3",
+      "sha256": "1bd7518ca0c6c0c35e0d9dda3cb5642b580067128b4561eb82aa703afeac5f4a"
     },
     {
       "id": "jaipur",
@@ -115,11 +117,14 @@
       "networkVersion": 1,
       "cover": "https://darkru2004.github.io/BAG1/jaipur/assets/cover.png",
       "protocolVersion": 1,
-      "uiRevision": 12,
+      "uiRevision": 13,
       "spine": "https://darkru2004.github.io/BAG1/jaipur/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/jaipur/index.html",
-      "bytes": 4475782,
-      "caseVersion": "0.1.1"
+      "bytes": 6579799,
+      "caseVersion": "0.1.1",
+      "bgm": "assets/bgm.mp3",
+      "onlineBots": false,
+      "sha256": "a840bf5f892ee9983be69608391d0b9183473039a078da90a3a33c813f200559"
     },
     {
       "id": "exploding-kittens",
@@ -146,9 +151,10 @@
       "onlineBots": true,
       "spine": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
-      "bytes": 3923059,
+      "bytes": 8624946,
       "caseVersion": "0.1.1",
-      "bgm": "assets/bgm.mp3"
+      "bgm": "assets/bgm.mp3",
+      "sha256": "d1173caca08f3f170498ba96c96e190974dc06a2c1682cde855133b0f9143555"
     },
     {
       "id": "azul",
@@ -183,12 +189,13 @@
       ],
       "notes": "BAS2 postMessage V1 + online multiplayer V1 (host-authoritative). Bot profile PNG enlarged without circular frame.",
       "onlineBots": true,
-      "uiRevision": 10,
+      "uiRevision": 11,
       "spine": "https://darkru2004.github.io/BAG1/azul/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/azul/index.html",
-      "bytes": 6822922,
+      "bytes": 7080292,
       "caseVersion": "0.1.1",
-      "bgm": "bgm.mp3"
+      "bgm": "bgm.mp3",
+      "sha256": "bc70c3346990f97c3f816d9ad9c649c06e32f860abcd8441c305045d5b5a0a3f"
     },
     {
       "id": "cartographers",
@@ -214,12 +221,13 @@
       "protocolVersion": 1,
       "networkVersion": 1,
       "entry": "https://darkru2004.github.io/BAG1/cartographers/index.html",
-      "bytes": 3941648,
+      "bytes": 4326731,
       "spine": "https://darkru2004.github.io/BAG1/cartographers/assets/spine.png",
       "uiRevision": 9,
       "onlineBots": true,
       "caseVersion": "0.1.1",
-      "bgm": "assets/bgm.mp3"
+      "bgm": "assets/bgm.mp3",
+      "sha256": "de8333865f39a571ae4c6e6ef67e1362029e781aaef80b1c1f2134f6b133b0e4"
     },
     {
       "id": "patchwork",
@@ -244,10 +252,12 @@
       "networkVersion": 1,
       "orientation": "portrait",
       "entry": "https://darkru2004.github.io/BAG1/patchwork/index.html",
-      "bytes": 6352923,
+      "bytes": 9202876,
       "spine": "https://darkru2004.github.io/BAG1/patchwork/assets/spine.png",
       "uiRevision": 8,
-      "caseVersion": "0.1.1"
+      "caseVersion": "0.1.1",
+      "onlineBots": false,
+      "sha256": "70855dbdbdbd1e6d690a863cc817e95ecc065b6c7bfcf9442332023e38f88065"
     },
     {
       "id": "ticket-to-ride-nordic",
@@ -274,9 +284,10 @@
       "uiRevision": 8,
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/index.html",
-      "bytes": 9974002,
+      "bytes": 11906566,
       "caseVersion": "0.1.1",
-      "bgm": "assets/bgm.mp3"
+      "bgm": "assets/bgm.mp3",
+      "sha256": "98c0929be87bb4952508fc2f14045e6f57238e63aaf35f7f63220a2d33d39add"
     },
     {
       "id": "lobo-77",
@@ -314,11 +325,12 @@
       "relayId": "s2-lobo-77",
       "s1FrozenRef": "f07157073b7d38f3bbbe1a806d3bb2f57a0bf24e",
       "onlineBots": true,
-      "uiRevision": 8,
+      "uiRevision": 9,
       "entry": "https://darkru2004.github.io/BAG1/lobo-77/index.html",
-      "bytes": 2847631,
+      "bytes": 3277684,
       "caseVersion": "0.1.1",
-      "bgm": "bgm.mp3"
+      "bgm": "bgm.mp3",
+      "sha256": "976bde935d2de3d6fe7adb75daf32b9eb163f8df10f183c57b05c3869c97f4fa"
     },
     {
       "id": "quacks-of-quedlinburg",
@@ -351,9 +363,10 @@
       "cover": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/quacks-of-quedlinburg/index.html",
-      "bytes": 9222814,
+      "bytes": 9250170,
       "caseVersion": "0.1.1",
-      "bgm": "assets/bgm.mp3"
+      "bgm": "assets/bgm.mp3",
+      "sha256": "29551dbd4b9eefb7506f49bd89739612c6d6408be2cda309da78fee87c3553da"
     },
     {
       "id": "7-wonders-duel",
@@ -385,8 +398,9 @@
       "cover": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/spine.png",
       "bgm": "assets/bgm.mp3",
-      "bytes": 6701681,
-      "caseVersion": "0.1.1"
+      "bytes": 10799626,
+      "caseVersion": "0.1.1",
+      "sha256": "c60e47010004111f49bc059f170a541d1ca03a2b5ac34cd1ae5255d48c5041cb"
     },
     {
       "id": "lama",
@@ -425,7 +439,8 @@
       "cover": "https://darkru2004.github.io/BAG1/lama/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/lama/assets/spine.png",
       "bgm": "assets/bgm.ogg",
-      "bytes": 3957061
+      "bytes": 3958594,
+      "sha256": "1df99c133d2a254b5a9d6fbfb95bb54bd4a2144c4c4f5b2892c59f91eb208151"
     },
     {
       "id": "castle-panic",
@@ -492,7 +507,8 @@
       ],
       "resultScoreLabel": "남은 타워",
       "localSeatSelection": true,
-      "bytes": 9122902
+      "bytes": 9301725,
+      "sha256": "027662a901a5f402160a46c49d7538a61bc33c623446f33d67256ca04b416589"
     },
     {
       "id": "faraway",
@@ -533,7 +549,8 @@
       "cover": "https://darkru2004.github.io/BAG1/faraway/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/faraway/assets/spine.png",
       "bgm": "assets/bgm.ogg",
-      "bytes": 6234240
+      "bytes": 6413741,
+      "sha256": "53cc26b12236eff5f07e8afc1262a941e2437e82831c6f23b7e35ff94c227449"
     },
     {
       "id": "splendor-full",
@@ -568,7 +585,8 @@
       "cover": "https://darkru2004.github.io/BAG1/splendor-full/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/splendor-full/spine.png",
       "bgm": "bgm.ogg",
-      "bytes": 5293210
+      "bytes": 5478304,
+      "sha256": "741bd1cc7d6e405f752b70224bedcf29ea8d0c908aef95c8837bb1cd04ed06e7"
     },
     {
       "id": "nidavellir",
@@ -605,8 +623,8 @@
       "cover": "https://darkru2004.github.io/BAG1/nidavellir/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/nidavellir/spine.png",
       "bgm": "bgm.ogg",
-      "bytes": 6305217,
-      "sha256": "b7b31424d241bef01e0fab89a506d128e01f733e83e175d9249aa94356cd4b77"
+      "bytes": 6485244,
+      "sha256": "4e0bd387fcb9492cad01de14f25c83d4131b655b41c75a22060e0593267a4a0e"
     },
     {
       "id": "ra",
@@ -643,8 +661,8 @@
       "cover": "https://darkru2004.github.io/BAG1/ra/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/ra/spine.png",
       "bgm": "bgm.ogg",
-      "bytes": 6246985,
-      "sha256": "6a48bb91ffeff87930531e6232db87c8bdfdb21d5c1df487c36088d9a57c6766"
+      "bytes": 6425736,
+      "sha256": "450046276c15c13b09e69fbf7bcf78e0a799d059b26209a4801970f5f3300300"
     }
   ]
 }

@@ -13,7 +13,7 @@ function setup(game,players=[],mode='competitive'){
  vm.runInNewContext(src,{window:w});w.BADialogue.start({matchId:'test',mode,players});
  return [w.BADialogue,d];
 }
-test('all 50 identities, 15 registered games, new assist/draw, standalone and auto suppression',()=>{
+test('all 50 identities, all registered games, new assist/draw, standalone and auto suppression',()=>{
  for(const game of games){
    const [api,d]=setup(game.id);
    for(const c of roster){const actor={id:c.id};assert(d.characters[c.id].lines.start.length);for(const event of ['start','good','bad','win','lose','assist','draw'])assert(api.say(1,event,{actor}),game.id+'/'+c.id+'/'+event);}
