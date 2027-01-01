@@ -24,12 +24,12 @@
       "cover": "https://darkru2004.github.io/BAG1/scout/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 15,
+      "uiRevision": 16,
       "spine": "https://darkru2004.github.io/BAG1/scout/assets/spine.png",
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/scout/index.html",
-      "bytes": 6052963,
-      "sha256": "675f65c3fcf1c23e47fc57d4aea463ea841f99e207186a0090a7774df80f1eb2",
+      "bytes": 6066843,
+      "sha256": "5a202aa2b5d2130fdf5daaba5160b992fd290d19993c85dde0b5cfcd99986fd6",
       "caseVersion": "0.1.1",
       "bgm": "assets/bgm.mp3"
     },
@@ -147,14 +147,14 @@
       "cover": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 10,
+      "uiRevision": 11,
       "onlineBots": true,
       "spine": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
-      "bytes": 8624946,
+      "bytes": 8633526,
       "caseVersion": "0.1.1",
       "bgm": "assets/bgm.mp3",
-      "sha256": "d1173caca08f3f170498ba96c96e190974dc06a2c1682cde855133b0f9143555"
+      "sha256": "fb857cb460da2ae6babbeb23e321be42c281e2e1bb05b01613f679e7320ac811"
     },
     {
       "id": "azul",
@@ -281,13 +281,13 @@
       "cover": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/cover.png",
       "protocolVersion": 1,
       "spine": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/assets/spine.png",
-      "uiRevision": 8,
+      "uiRevision": 9,
       "onlineBots": true,
       "entry": "https://darkru2004.github.io/BAG1/ticket-to-ride-nordic/index.html",
-      "bytes": 11906566,
+      "bytes": 11920819,
       "caseVersion": "0.1.1",
       "bgm": "assets/bgm.mp3",
-      "sha256": "98c0929be87bb4952508fc2f14045e6f57238e63aaf35f7f63220a2d33d39add"
+      "sha256": "61239564833e84c60bd2082fc5fade9bb18c85b498bdb5441b57d702fb74ee1c"
     },
     {
       "id": "lobo-77",
@@ -447,7 +447,7 @@
       "nameKo": "캐슬 패닉",
       "nameEn": "Castle Panic",
       "version": "1.1.0",
-      "uiRevision": 8,
+      "uiRevision": 9,
       "entry": "https://darkru2004.github.io/BAG1/castle-panic/index.html",
       "players": {
         "min": 2,
@@ -507,8 +507,8 @@
       ],
       "resultScoreLabel": "남은 타워",
       "localSeatSelection": true,
-      "bytes": 9301725,
-      "sha256": "027662a901a5f402160a46c49d7538a61bc33c623446f33d67256ca04b416589"
+      "bytes": 9310442,
+      "sha256": "5e0c66bb69502e3381d168c722e60c5c7fcb3a6ea5f389cd724f7edc65f4c540"
     },
     {
       "id": "faraway",
