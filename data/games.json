@@ -282,7 +282,7 @@
       "id": "lobo-77",
       "nameKo": "로보 77",
       "nameEn": "Lobo 77",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "players": {
         "min": 2,
         "max": 8
@@ -314,9 +314,11 @@
       "relayId": "s2-lobo-77",
       "s1FrozenRef": "f07157073b7d38f3bbbe1a806d3bb2f57a0bf24e",
       "onlineBots": true,
-      "uiRevision": 5,
+      "uiRevision": 6,
       "entry": "https://darkru2004.github.io/BAG1/lobo-77/index.html",
-      "bytes": 2847631
+      "bytes": 2847631,
+      "caseVersion": "0.1.1",
+      "bgm": "bgm.mp3"
     },
     {
       "id": "quacks-of-quedlinburg",
