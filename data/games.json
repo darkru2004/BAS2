@@ -362,7 +362,7 @@
       "title": "7 Wonders Duel",
       "titleKo": "세븐 원더스 듀얼",
       "version": "1.0.2",
-      "uiRevision": 5,
+      "uiRevision": 6,
       "entry": "https://darkru2004.github.io/BAG1/7-wonders-duel/index.html",
       "supportedPlayers": [
         2
@@ -385,7 +385,7 @@
       "cover": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/7-wonders-duel/assets/spine.png",
       "bgm": "assets/bgm.mp3",
-      "bytes": 10595236,
+      "bytes": 6701681,
       "caseVersion": "0.1.1"
     },
     {
