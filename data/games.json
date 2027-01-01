@@ -142,11 +142,11 @@
       "cover": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/cover.png",
       "protocolVersion": 1,
       "networkVersion": 1,
-      "uiRevision": 7,
+      "uiRevision": 8,
       "onlineBots": true,
       "spine": "https://darkru2004.github.io/BAG1/exploding-kittens/assets/spine.png",
       "entry": "https://darkru2004.github.io/BAG1/exploding-kittens/index.html",
-      "bytes": 4756022,
+      "bytes": 3923059,
       "caseVersion": "0.1.1",
       "bgm": "assets/bgm.mp3"
     },
