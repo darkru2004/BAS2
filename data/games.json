@@ -447,7 +447,7 @@
       "nameKo": "캐슬 패닉",
       "nameEn": "Castle Panic",
       "version": "1.2.0",
-      "uiRevision": 11,
+      "uiRevision": 12,
       "entry": "https://darkru2004.github.io/BAG1/castle-panic/index.html",
       "players": {
         "min": 2,
@@ -522,8 +522,8 @@
       ],
       "resultScoreLabel": "남은 타워",
       "localSeatSelection": true,
-      "bytes": 10358026,
-      "sha256": "ac225353860a342f74bdb9da6052eef4ffdad27614aff90c3aa2cdc691e62f08"
+      "bytes": 10380730,
+      "sha256": "ca32bb8a1dc23a3ef8c75a1160e794ee575d1fa9e6e6d857bf1b77766863e5aa"
     },
     {
       "id": "faraway",
