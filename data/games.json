@@ -447,7 +447,7 @@
       "nameKo": "캐슬 패닉",
       "nameEn": "Castle Panic",
       "version": "1.2.0",
-      "uiRevision": 10,
+      "uiRevision": 11,
       "entry": "https://darkru2004.github.io/BAG1/castle-panic/index.html",
       "players": {
         "min": 2,
@@ -522,8 +522,8 @@
       ],
       "resultScoreLabel": "남은 타워",
       "localSeatSelection": true,
-      "bytes": 10356352,
-      "sha256": "ae843e1f52af600b26a95c5fae7dd446af94f42ff40aa40dc9ed7680b40909e0"
+      "bytes": 10358026,
+      "sha256": "ac225353860a342f74bdb9da6052eef4ffdad27614aff90c3aa2cdc691e62f08"
     },
     {
       "id": "faraway",
@@ -609,7 +609,7 @@
       "nameEn": "Nidavellir",
       "version": "0.1.9",
       "caseVersion": "0.1.1",
-      "uiRevision": 16,
+      "uiRevision": 17,
       "entry": "https://darkru2004.github.io/BAG1/nidavellir/index.html",
       "players": {
         "min": 2,
@@ -638,8 +638,8 @@
       "cover": "https://darkru2004.github.io/BAG1/nidavellir/cover.png",
       "spine": "https://darkru2004.github.io/BAG1/nidavellir/spine.png",
       "bgm": "bgm.ogg",
-      "bytes": 6502294,
-      "sha256": "5d4b4af8ccb13d6e8a3f686e9c887fb1809fc63ace62842ab5a51dcf0eba6d75"
+      "bytes": 6511845,
+      "sha256": "fcc92de489bead2acb9dea84e9f7e6d88d7dcc0810c6ec2ec0c1a06a220ea58c"
     },
     {
       "id": "ra",
