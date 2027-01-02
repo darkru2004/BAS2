@@ -663,6 +663,46 @@
       "bgm": "bgm.ogg",
       "bytes": 6430139,
       "sha256": "95b713f12d8fb114362220c97bf969b5544a264356a411003bdb54fdbebc924a"
+    },
+    {
+      "id": "acquire",
+      "nameKo": "어콰이어",
+      "nameEn": "Acquire",
+      "version": "1.2.2",
+      "caseVersion": "0.1.1",
+      "uiRevision": 6,
+      "entry": "https://darkru2004.github.io/BAG1/acquire/index.html",
+      "players": {
+        "min": 2,
+        "max": 6
+      },
+      "supportedPlayers": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "leaguePlayers": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "modes": [
+        "competitive",
+        "auto",
+        "multiplayer"
+      ],
+      "protocolVersion": 1,
+      "networkVersion": 1,
+      "onlineBots": true,
+      "cover": "https://darkru2004.github.io/BAG1/acquire/assets/cover.png",
+      "spine": "https://darkru2004.github.io/BAG1/acquire/assets/spine.png",
+      "bgm": "bgm.ogg",
+      "bytes": 4059210,
+      "sha256": "2c7f1c448ea89215439b2dbadf7392c90ac80b614e97e3d21214371c98ccfa28"
     }
   ]
 }
