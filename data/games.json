@@ -446,8 +446,8 @@
       "id": "castle-panic",
       "nameKo": "캐슬 패닉",
       "nameEn": "Castle Panic",
-      "version": "1.1.0",
-      "uiRevision": 9,
+      "version": "1.2.0",
+      "uiRevision": 10,
       "entry": "https://darkru2004.github.io/BAG1/castle-panic/index.html",
       "players": {
         "min": 2,
@@ -503,12 +503,27 @@
               "label": "어려움"
             }
           ]
+        },
+        {
+          "id": "expansion",
+          "label": "확장팩",
+          "default": "base",
+          "choices": [
+            {
+              "value": "base",
+              "label": "기본판"
+            },
+            {
+              "value": "wizards-tower",
+              "label": "마법사의 탑 확장"
+            }
+          ]
         }
       ],
       "resultScoreLabel": "남은 타워",
       "localSeatSelection": true,
-      "bytes": 9310442,
-      "sha256": "5e0c66bb69502e3381d168c722e60c5c7fcb3a6ea5f389cd724f7edc65f4c540"
+      "bytes": 10356352,
+      "sha256": "ae843e1f52af600b26a95c5fae7dd446af94f42ff40aa40dc9ed7680b40909e0"
     },
     {
       "id": "faraway",
